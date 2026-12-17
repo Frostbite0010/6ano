@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#ffffff" stroke="#b8c7da" stroke-width="3"/>
+  <line x1="69.3" y1="16.1" x2="102.9" y2="35.4" stroke="#218200" stroke-width="10" stroke-linecap="round"/>
+  <line x1="108.2" y1="44.6" x2="108.2" y2="83.4" stroke="#0b827c" stroke-width="10" stroke-linecap="round"/>
+  <line x1="102.9" y1="92.6" x2="69.3" y2="111.9" stroke="#0a76ba" stroke-width="10" stroke-linecap="round"/>
+  <line x1="58.7" y1="111.9" x2="25.1" y2="92.6" stroke="#d1176b" stroke-width="10" stroke-linecap="round"/>
+  <line x1="19.8" y1="83.4" x2="19.8" y2="44.6" stroke="#7c3aed" stroke-width="10" stroke-linecap="round"/>
+  <line x1="25.1" y1="35.4" x2="58.7" y2="16.1" stroke="#c94706" stroke-width="10" stroke-linecap="round"/>
+  <text x="64" y="72" text-anchor="middle" font-family="'Baloo 2','Trebuchet MS',sans-serif" font-weight="800" font-size="42" fill="#111923">6.º</text>
+  <text x="64" y="92" text-anchor="middle" font-family="'Baloo 2','Trebuchet MS',sans-serif" font-weight="800" font-size="15" letter-spacing="2" fill="#0a76ba">ANO</text>
+</svg>

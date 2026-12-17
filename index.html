@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#58cc02">
+<meta name="mobile-web-app-capable" content="yes">
+<title>6.º Ano — Estudo</title>
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('./shared/fonts/baloo2-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('./shared/fonts/baloo2-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./shared/fonts/lexend-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./shared/fonts/lexend-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #e6eef7;
+  --dot: rgba(13, 126, 196, 0.14);
+  --card: #ffffff;
+  --card-sheen: rgba(255, 255, 255, 0.85);
+  --fg: #111923;
+  --muted: #3b4b5c;
+  --accent: #0a76ba;
+  --accent-dark: #075587;
+  --accent-soft: #d6effe;
+  --accent-ink: #075384;
+  --on-accent: #ffffff;
+  --green: #218200;
+  --green-dark: #165900;
+  --green-soft: #dcf6c9;
+  --green-ink: #175c00;
+  --on-green: #ffffff;
+  --yellow: #ffc800;
+  --yellow-dark: #d99900;
+  --yellow-soft: #fff5cc;
+  --try: #b35800;
+  --try-dark: #8a4300;
+  --try-soft: #ffebd1;
+  --bad: #cf2020;
+  --bad-soft: #ffdcdc;
+  --pur: #7c3aed;
+  --pur-dark: #5b21b6;
+  --pur-soft: #ede3ff;
+  --pur-ink: #5521b5;
+  --teal: #0b827c;
+  --teal-dark: #08615d;
+  --teal-soft: #d1f4ef;
+  --coral: #c94706;
+  --coral-dark: #9a3404;
+  --coral-soft: #ffe3cc;
+  --rose: #d1176b;
+  --rose-dark: #9f1251;
+  --rose-soft: #fbdce9;
+  --line: #b8c7da;
+  --line-dark: #93a7c0;
+  --shadow: rgba(15, 23, 42, 0.11);
+  --font-display: "Baloo 2", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+  --font-body: "Lexend", "Verdana", system-ui, -apple-system, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --bg: #131f24;
+  --dot: rgba(255, 255, 255, 0.045);
+  --card: #1b2a32;
+  --card-sheen: rgba(255, 255, 255, 0.045);
+  --fg: #f1f7fa;
+  --muted: #9eb7c4;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --accent-soft: #153447;
+  --accent-ink: #7dd3fc;
+  --on-accent: #071923;
+  --green: #58cc02;
+  --green-dark: #3f9600;
+  --green-soft: #1a3b1f;
+  --green-ink: #89e219;
+  --on-green: #0a1b03;
+  --yellow: #ffc800;
+  --yellow-dark: #c99400;
+  --yellow-soft: #3a3012;
+  --try: #ffa424;
+  --try-dark: #c97800;
+  --try-soft: #3f2b12;
+  --bad: #ff6b6b;
+  --bad-soft: #482226;
+  --pur: #b77dff;
+  --pur-dark: #8645d6;
+  --pur-soft: #33234a;
+  --pur-ink: #d8b4fe;
+  --teal: #2dd4bf;
+  --teal-dark: #0f766e;
+  --teal-soft: #133834;
+  --coral: #fb923c;
+  --coral-dark: #c2410c;
+  --coral-soft: #3b2416;
+  --rose: #f472b6;
+  --rose-dark: #be185d;
+  --rose-soft: #3b1d2e;
+  --line: #2d424d;
+  --line-dark: #20313a;
+  --shadow: rgba(0, 0, 0, 0.32);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131f24;
+    --dot: rgba(255, 255, 255, 0.045);
+    --card: #1b2a32;
+    --card-sheen: rgba(255, 255, 255, 0.045);
+    --fg: #f1f7fa;
+    --muted: #9eb7c4;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --accent-soft: #153447;
+    --accent-ink: #7dd3fc;
+    --on-accent: #071923;
+    --green: #58cc02;
+    --green-dark: #3f9600;
+    --green-soft: #1a3b1f;
+    --green-ink: #89e219;
+    --on-green: #0a1b03;
+    --yellow: #ffc800;
+    --yellow-dark: #c99400;
+    --yellow-soft: #3a3012;
+    --try: #ffa424;
+    --try-dark: #c97800;
+    --try-soft: #3f2b12;
+    --bad: #ff6b6b;
+    --bad-soft: #482226;
+    --pur: #b77dff;
+    --pur-dark: #8645d6;
+    --pur-soft: #33234a;
+    --pur-ink: #d8b4fe;
+    --teal: #2dd4bf;
+    --teal-dark: #0f766e;
+    --teal-soft: #133834;
+    --coral: #fb923c;
+    --coral-dark: #c2410c;
+    --coral-soft: #3b2416;
+    --rose: #f472b6;
+    --rose-dark: #be185d;
+    --rose-soft: #3b1d2e;
+    --line: #2d424d;
+    --line-dark: #20313a;
+    --shadow: rgba(0, 0, 0, 0.32);
+    color-scheme: dark;
+  }
+}
+
+:root[data-space="wide"] body {
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+  line-height: 1.82;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
+  background-size: 24px 24px;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.65;
+  word-spacing: 0.05em;
+  letter-spacing: 0.01em;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+h1, h2, h3, .disp { font-family: var(--font-display); line-height: 1.22; margin: 0; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px max(14px, env(safe-area-inset-left)) max(72px, calc(48px + env(safe-area-inset-bottom))) max(14px, env(safe-area-inset-right));
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 14px 5px 7px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  box-shadow: 0 2px 0 var(--line-dark);
+  white-space: nowrap;
+}
+.brand-dot {
+  width: 28px; height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 var(--line-dark);
+}
+.chip-btn { cursor: pointer; transition: transform 0.1s ease, filter 0.12s ease; }
+.chip-btn:hover { filter: brightness(1.04); }
+.chip-btn:active { transform: translateY(2px); box-shadow: none; }
+.ui-ic { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex-shrink: 0; }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px var(--shadow), inset 0 1px 0 var(--card-sheen);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--green-soft) 0%, var(--card) 55%, var(--accent-soft) 100%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-badge {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 8px var(--shadow));
+}
+.hero-info { flex: 1; min-width: 0; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+.hero h1 { font-size: 27px; font-weight: 800; }
+.hero p { margin: 4px 0 0; font-size: 16px; color: var(--muted); }
+.name-inline {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.name-inline input {
+  flex: 1;
+  min-width: 170px;
+  max-width: 260px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  font-size: 16px;
+}
+.name-inline input:focus { outline: none; border-color: var(--accent); }
+
+.sec-h {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--muted);
+  margin: 18px 0 10px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Subject Grid */
+.sub-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 600px) {
+  .sub-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .sub-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.sub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 5px 0 var(--line-dark), 0 6px 18px var(--shadow);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+.sub-card.active:hover { transform: translateY(-2px); border-color: var(--sub-c, var(--accent)); }
+.sub-card.active:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--line-dark); }
+.sub-card.soon {
+  opacity: 0.78;
+  border-style: dashed;
+  box-shadow: 0 2px 10px var(--shadow);
+  cursor: default;
+}
+
+.sub-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.sub-emblem {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  background: var(--sub-s, var(--accent-soft));
+  border: 2px solid var(--sub-c, var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sub-meta { flex: 1; min-width: 0; }
+.sub-title { font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1.15; }
+.sub-mascot { font-size: 14px; color: var(--muted); margin-top: 2px; overflow-wrap: break-word; }
+
+.sub-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  color: var(--fg);
+}
+.mini-pill.soon-tag {
+  background: var(--yellow-soft);
+  border-color: var(--yellow);
+  color: var(--try-dark);
+}
+:root[data-theme="dark"] .mini-pill.soon-tag { color: var(--yellow); }
+
+.big {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 16px;
+  background: var(--sub-c, var(--accent));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--sub-d, var(--accent-dark));
+  text-decoration: none;
+  transition: transform 0.08s ease;
+}
+.big:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sub-d, var(--accent-dark)); }
+.big.sec-btn {
+  background: var(--card);
+  color: var(--fg);
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--line-dark);
+}
+.big.sec-btn:active { box-shadow: 0 1px 0 var(--line-dark); }
+
+.sm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line-dark);
+}
+.sm-btn:active { transform: translateY(2px); box-shadow: none; }
+.sm-btn.on {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green-ink);
+}
+
+/* Options drawer & Parents button */
+.optdrawer {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 16px;
+  margin: 18px 0 12px;
+  box-shadow: 0 3px 10px var(--shadow);
+}
+.optdrawer summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.optdrawer summary::-webkit-details-marker { display: none; }
+.optdrawer summary::after { content: '▾'; font-size: 18px; color: var(--muted); transition: transform 0.15s; }
+.optdrawer[open] summary::after { transform: rotate(180deg); }
+.opt-body { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.opt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.opt-row input[type="text"] {
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  font-size: 16px;
+  max-width: 220px;
+  width: 100%;
+}
+
+/* Modal (Parents Area) */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 60;
+}
+.modal {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: 20px;
+  max-width: 560px;
+  width: 100%;
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pin-input {
+  width: 160px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+}
+.stat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 10px 0 14px;
+}
+.stat-table th, .stat-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.stat-table th { color: var(--muted); font-size: 13px; text-transform: uppercase; }
+
+#toast-root {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  pointer-events: none;
+  max-width: min(92vw, 440px);
+}
+.toast-pop {
+  background: var(--fg);
+  color: var(--card);
+  padding: 10px 16px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+@media (max-width: 440px) {
+  html, body { font-size: 17px; }
+  .hero { flex-direction: column; text-align: center; }
+  .hero h1 { font-size: 24px; }
+  .name-inline { justify-content: center; }
+  .chip { padding: 4px 8px; font-size: 13px; }
+  .brand-pill { font-size: 15px; padding: 4px 10px 4px 5px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .card { padding: 12px 14px; }
+  .hero-badge { width: 66px; height: 66px; }
+  .hero-badge .num { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="toast-root" aria-live="polite"></div>
+<script src="./shared/profile.js"></script>
+<script>
+'use strict';
+
+const $ = (s) => document.querySelector(s);
+const app = $('#app');
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+const ICV = {
+  star: '<polygon points="12,2.5 14.9,8.4 21.4,9.3 16.7,13.9 17.8,20.4 12,17.3 6.2,20.4 7.3,13.9 2.6,9.3 9.1,8.4" fill="#ffc800" stroke="#cc7700" stroke-width="1.5" stroke-linejoin="round"/>',
+  flame: '<path d="M12 2.5C12 2.5 18 7.5 18 13.2A6 6 0 1 1 6 13.2C6 9.8 8.2 7.1 9.8 5.8C9.8 8 11.1 9 12 9C12 6.8 12 4.3 12 2.5Z" fill="#ff9600"/><path d="M12 10.5C13.9 12.2 14.8 13.8 14.8 15.3A2.8 2.8 0 1 1 9.2 15.3C9.2 13.6 10.6 11.9 12 10.5Z" fill="#ffc800"/>',
+  coin: '<circle cx="12" cy="12" r="9.5" fill="#ffc800" stroke="#cc7700" stroke-width="1.8"/><circle cx="12" cy="12" r="6" fill="#ffe156"/><rect x="10.8" y="8" width="2.4" height="8" rx="1.2" fill="#d98200"/>',
+  sun: '<circle cx="12" cy="12" r="5" fill="#ffc800" stroke="#d98200" stroke-width="1.6"/><path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.3 5.3L7.1 7.1M16.9 16.9L18.7 18.7M18.7 5.3L16.9 7.1M7.1 16.9L5.3 18.7" stroke="#ffc800" stroke-width="2" stroke-linecap="round"/>',
+  moon: '<path d="M19.5 14.5A8.2 8.2 0 0 1 9.5 4.5A8.5 8.5 0 1 0 19.5 14.5Z" fill="#a560e8" stroke="#7d3ec2" stroke-width="1.6" stroke-linejoin="round"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10.5" rx="3" fill="#ff9600" stroke="#995200" stroke-width="1.6"/><path d="M8.5 10.5V7.5A3.5 3.5 0 0 1 15.5 7.5V10.5" stroke="#995200" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.5" fill="#fff5cc"/>'
+};
+function iconSVG(name, size) {
+  const s = size || 18;
+  return `<span class="ui-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none">${ICV[name] || ''}</svg></span>`;
+}
+
+function logoSVG(dark, size, compact = false) {
+  const bg = dark ? '#1b2a32' : '#ffffff';
+  const stroke = dark ? '#2d424d' : '#b8c7da';
+  const numCol = dark ? '#f1f7fa' : '#111923';
+  const anoCol = dark ? '#7dd3fc' : '#0a76ba';
+  return `<svg viewBox="0 0 128 128" width="${size}" height="${size}" aria-hidden="true">
+    <rect x="4" y="4" width="120" height="120" rx="30" fill="${bg}" stroke="${stroke}" stroke-width="${compact ? 5 : 3}"/>
+    <line x1="69.3" y1="16.1" x2="102.9" y2="35.4" stroke="#218200" stroke-width="${compact ? 12 : 10}" stroke-linecap="round"/>
+    <line x1="108.2" y1="44.6" x2="108.2" y2="83.4" stroke="#0b827c" stroke-width="${compact ? 12 : 10}" stroke-linecap="round"/>
+    <line x1="102.9" y1="92.6" x2="69.3" y2="111.9" stroke="#0a76ba" stroke-width="${compact ? 12 : 10}" stroke-linecap="round"/>
+    <line x1="58.7" y1="111.9" x2="25.1" y2="92.6" stroke="#d1176b" stroke-width="${compact ? 12 : 10}" stroke-linecap="round"/>
+    <line x1="19.8" y1="83.4" x2="19.8" y2="44.6" stroke="#7c3aed" stroke-width="${compact ? 12 : 10}" stroke-linecap="round"/>
+    <line x1="25.1" y1="35.4" x2="58.7" y2="16.1" stroke="#c94706" stroke-width="${compact ? 12 : 10}" stroke-linecap="round"/>
+    ${compact
+      ? `<text x="64" y="81" text-anchor="middle" font-family="'Baloo 2','Trebuchet MS',sans-serif" font-weight="800" font-size="52" fill="${numCol}">6.º</text>`
+      : `<text x="64" y="72" text-anchor="middle" font-family="'Baloo 2','Trebuchet MS',sans-serif" font-weight="800" font-size="42" fill="${numCol}">6.º</text>
+         <text x="64" y="92" text-anchor="middle" font-family="'Baloo 2','Trebuchet MS',sans-serif" font-weight="800" font-size="15" letter-spacing="2" fill="${anoCol}">ANO</text>`}
+  </svg>`;
+}
+
+function mascotSVG(id, gender) {
+  const boy = gender !== 'f';
+  if (id === 'matematica') {
+    return `<svg width="58" height="58" viewBox="0 0 110 110" aria-hidden="true">
+      <g><ellipse cx="89" cy="84" rx="16" ry="10" transform="rotate(-24 89 84)" fill="#5c3518" stroke="#3f230e" stroke-width="1.6"/>
+        <path d="M78 86 L97 77 M81 90 L99 81 M84 78 L92 90 M90 75 L98 86" stroke="#3f230e" stroke-width="1.2" opacity="0.7"/></g>
+      <ellipse cx="55" cy="92" rx="25" ry="16" fill="#995c2b"/>
+      <ellipse cx="55" cy="94" rx="14" ry="12" fill="#f7e6cf"/>
+      <g>
+        <circle cx="28" cy="34" r="10.5" fill="#854d22"/><circle cx="28" cy="34" r="5.5" fill="#e8c5a0"/>
+        <circle cx="82" cy="34" r="10.5" fill="#854d22"/><circle cx="82" cy="34" r="5.5" fill="#e8c5a0"/>
+        <ellipse cx="55" cy="58" rx="33" ry="27" fill="#995c2b"/>
+        <ellipse cx="55" cy="40" rx="18" ry="8" fill="#b2703a" opacity="0.55"/>
+        <ellipse cx="47" cy="69" rx="13" ry="11" fill="#f7e6cf"/>
+        <ellipse cx="63" cy="69" rx="13" ry="11" fill="#f7e6cf"/>
+        <ellipse cx="55" cy="72" rx="16" ry="11" fill="#f7e6cf"/>
+        <ellipse cx="32" cy="66" rx="5.2" ry="3" fill="#ff9482" opacity="0.58"/>
+        <ellipse cx="78" cy="66" rx="5.2" ry="3" fill="#ff9482" opacity="0.58"/>
+        <path d="M35 43 Q40 40 45 43" fill="none" stroke="#4a2b13" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M65 43 Q70 40 75 43" fill="none" stroke="#4a2b13" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="40" cy="54" r="4.8" fill="#1d2238"/><circle cx="38.5" cy="52.3" r="1.7" fill="#fff"/>
+        <circle cx="70" cy="54" r="4.8" fill="#1d2238"/><circle cx="68.5" cy="52.3" r="1.7" fill="#fff"/>
+        <rect x="50.5" y="70" width="4.3" height="7.5" rx="1.4" fill="#ffffff" stroke="#2b1e16" stroke-width="1.3"/>
+        <rect x="55.2" y="70" width="4.3" height="7.5" rx="1.4" fill="#ffffff" stroke="#2b1e16" stroke-width="1.3"/>
+        <path d="M44 65 Q49.5 72 55 67 Q60.5 72 66 65" fill="none" stroke="#2b1e16" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="55" cy="61" rx="6" ry="4.2" fill="#2b1e16"/>
+        <circle cx="40" cy="54" r="10.5" fill="rgba(255,255,255,0.28)" stroke="#1d2238" stroke-width="2.8"/>
+        <circle cx="70" cy="54" r="10.5" fill="rgba(255,255,255,0.28)" stroke="#1d2238" stroke-width="2.8"/>
+        <line x1="50.5" y1="54" x2="59.5" y2="54" stroke="#1d2238" stroke-width="2.8"/>
+        <line x1="23" y1="52" x2="29.5" y2="54" stroke="#1d2238" stroke-width="2.2"/>
+        <line x1="80.5" y1="54" x2="87" y2="52" stroke="#1d2238" stroke-width="2.2"/>
+        <path d="M34 49 Q37 46 41 47" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M64 49 Q67 46 71 47" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="36" cy="96" rx="7" ry="4.5" transform="rotate(-14 36 96)" fill="#854d22" stroke="#5c3518" stroke-width="1.2"/>
+      <ellipse cx="74" cy="96" rx="7" ry="4.5" transform="rotate(14 74 96)" fill="#854d22" stroke="#5c3518" stroke-width="1.2"/>
+    </svg>`;
+  }
+  if (id === 'ciencias') {
+    return `<svg width="58" height="58" viewBox="0 0 110 110" aria-hidden="true">
+      <path d="M16 76 L6 73 L15 82 Z" fill="#58b86a" stroke="#1f6331" stroke-width="1.5"/>
+      <path d="M16 78 C16 48 56 44 64 78 Z" fill="#15803d" stroke="#14532d" stroke-width="2.2"/>
+      <path d="M25 65 L35 55 L46 65 L40 75 L29 75 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+      <path d="M46 57 L55 62 L58 75 L46 75 Z" fill="#4ade80" stroke="#14532d" stroke-width="1.5"/>
+      <ellipse cx="40" cy="79" rx="26" ry="7" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+      <ellipse cx="26" cy="87" rx="10" ry="7" fill="#58b86a" stroke="#1f6331" stroke-width="1.6"/>
+      <g>
+        <ellipse cx="76" cy="48" rx="22" ry="19" fill="#6ee787" stroke="#1f6331" stroke-width="2"/>
+        <ellipse cx="64" cy="53" rx="4.2" ry="2.5" fill="#fb7185" opacity="0.55"/>
+        <ellipse cx="90" cy="53" rx="4.2" ry="2.5" fill="#fb7185" opacity="0.55"/>
+        <circle cx="67" cy="44" r="4.2" fill="#183029"/><circle cx="65.7" cy="42.5" r="1.5" fill="#fff"/>
+        <circle cx="87" cy="44" r="4.2" fill="#183029"/><circle cx="85.7" cy="42.5" r="1.5" fill="#fff"/>
+        <path d="M68 54 Q77 62 86 54" fill="none" stroke="#183029" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="78" cy="87" rx="10" ry="7" transform="rotate(10 78 87)" fill="#58b86a" stroke="#1f6331" stroke-width="1.6"/>
+    </svg>`;
+  }
+  if (id === 'hgp') {
+    return `<svg width="54" height="57" viewBox="0 0 66 70" aria-hidden="true">
+      <path d="M46 58Q65 56 61 36Q57 46 46 49Z" fill="#e67e30"/>
+      <path d="M61 36Q63 42 59.5 46Q57 43 58 39Z" fill="#fff"/>
+      <ellipse cx="33" cy="52" rx="18" ry="16" fill="#e67e30"/>
+      <ellipse cx="33" cy="55" rx="11" ry="11" fill="#fff3e6"/>
+      <path d="M11 24L15 5L27 16Q33 14 39 16L51 5L55 24Q55 41 33 46Q11 41 11 24Z" fill="#e67e30"/>
+      <path d="M15.5 10L18 19L23 15.5Z" fill="#ffd2b0"/><path d="M50.5 10L48 19L43 15.5Z" fill="#ffd2b0"/>
+      <path d="M26 15.5Q33 12.5 40 15.5Q37.5 21.5 33 23Q28.5 21.5 26 15.5Z" fill="#f59a54" opacity=".85"/>
+      <path d="M14 31Q33 27 52 31Q47 44 33 46Q19 44 14 31Z" fill="#fff3e6"/>
+      <path d="M19.5 22q4.5-2 9 0M37.5 22q4.5-2 9 0" stroke="#8a4b22" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="24" cy="30" r="6.5" fill="#ffffff"/><circle cx="42" cy="30" r="6.5" fill="#ffffff"/>
+      <circle cx="24.5" cy="30.5" r="3.6" fill="#2b3a42"/><circle cx="42.5" cy="30.5" r="3.6" fill="#2b3a42"/>
+      <circle cx="26" cy="29" r="1.2" fill="#ffffff"/><circle cx="44" cy="29" r="1.2" fill="#ffffff"/>
+      ${boy === false ? `<path d="M17.5 27.5l-4-2M19 24.5l-3-3M48.5 27.5l4-2M47 24.5l3-3" stroke="#2b3a42" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+      <ellipse cx="33" cy="36" rx="3.4" ry="2.4" fill="#2b3a42"/>
+      <path d="M29.5 40q3.5 3 7 0" stroke="#2b3a42" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="25" cy="67" rx="5.5" ry="2.6" fill="#8a4b22"/><ellipse cx="41" cy="67" rx="5.5" ry="2.6" fill="#8a4b22"/>
+    </svg>`;
+  }
+  if (id === 'portugues') {
+    return `<svg width="58" height="58" viewBox="0 0 110 110" aria-hidden="true">
+      <path d="M34 81 Q20 75 19 66" fill="none" stroke="#d97736" stroke-width="7" stroke-linecap="round"/><circle cx="19" cy="65" r="3.6" fill="#2d1912"/>
+      <ellipse cx="55" cy="76" rx="22" ry="20" fill="#ea8c45" stroke="#7c3e18" stroke-width="2"/>
+      <ellipse cx="55" cy="79" rx="13" ry="14" fill="#fde4cf"/>
+      <ellipse cx="40" cy="87" rx="8.5" ry="6.5" fill="#f3a257" stroke="#7c3e18" stroke-width="1.8"/>
+      <g>
+        <polygon points="33,34 26,14 45,25" fill="#ea8c45" stroke="#7c3e18" stroke-width="2"/>
+        <polygon points="77,34 84,14 65,25" fill="#ea8c45" stroke="#7c3e18" stroke-width="2"/>
+        <line x1="26" y1="14" x2="22" y2="8" stroke="#2d1912" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="84" y1="14" x2="88" y2="8" stroke="#2d1912" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="55" cy="45" rx="24" ry="21" fill="#f3a257" stroke="#7c3e18" stroke-width="2"/>
+        <path d="M31 49 Q34 62 44 61 Q39 54 37 49 Z" fill="#fde4cf"/>
+        <path d="M79 49 Q76 62 66 61 Q71 54 73 49 Z" fill="#fde4cf"/>
+        <ellipse cx="55" cy="54" rx="11" ry="8" fill="#fde4cf"/>
+        <polygon points="51,50 59,50 55,54" fill="#e11d74"/>
+        <ellipse cx="41" cy="52" rx="3.8" ry="2.2" fill="#fb7185" opacity="0.5"/>
+        <ellipse cx="69" cy="52" rx="3.8" ry="2.2" fill="#fb7185" opacity="0.5"/>
+        <circle cx="45" cy="44" r="4.3" fill="#2d1912"/><circle cx="43.5" cy="42.5" r="1.5" fill="#fff"/>
+        <circle cx="65" cy="44" r="4.3" fill="#2d1912"/><circle cx="63.5" cy="42.5" r="1.5" fill="#fff"/>
+        <path d="M48 56 Q55 63 62 56" fill="none" stroke="#2d1912" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="70" cy="87" rx="8.5" ry="6.5" fill="#f3a257" stroke="#7c3e18" stroke-width="1.8"/>
+    </svg>`;
+  }
+  if (id === 'ingles') {
+    return `<svg width="54" height="57" viewBox="0 0 66 70" aria-hidden="true">
+      <ellipse cx="33" cy="40" rx="25" ry="27" fill="#9b7fe0"/>
+      <ellipse cx="33" cy="50" rx="15" ry="15" fill="#d9cdf7"/>
+      <path d="M27 52q3 2 6 0M33 56q3 2 6 0M27 60q3 2 6 0" stroke="#b9a5ec" stroke-width="2" fill="none"/>
+      <path d="M8 42q-4 10 6 16" stroke="#7d62cf" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M58 42q4 10-6 16" stroke="#7d62cf" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M12 16l4 10M54 16l-4 10" stroke="#6b4fb8" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="24" cy="30" r="9" fill="#ffffff"/><circle cx="42" cy="30" r="9" fill="#ffffff"/>
+      <circle cx="25" cy="31" r="4.5" fill="#2b3a42"/><circle cx="43" cy="31" r="4.5" fill="#2b3a42"/>
+      <circle cx="26.5" cy="29" r="1.4" fill="#ffffff"/><circle cx="44.5" cy="29" r="1.4" fill="#ffffff"/>
+      ${boy === false ? `<path d="M15.4 26.0L10.4 23.7M18.2 22.5L14.8 18.2M22.0 20.7L20.9 15.3M50.6 26.0L55.6 23.7M47.8 22.5L51.2 18.2M44.0 20.7L45.1 15.3" stroke="#2b3a42" stroke-width="2.8" stroke-linecap="round"/>` : ''}
+      <path d="M30 38h6l-3 5z" fill="#f5b70a"/>
+      <path d="M24 68h6M36 68h6" stroke="#f59a3c" stroke-width="4" stroke-linecap="round"/>
+    </svg>`;
+  }
+  return `<svg width="58" height="58" viewBox="0 0 110 110" aria-hidden="true">
+    <path d="M46 88 L40 103 L52 94 L62 103 L60 88 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+    <ellipse cx="55" cy="75" rx="21" ry="19" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>
+    <ellipse cx="55" cy="77" rx="13" ry="14" fill="#fde047"/>
+    <ellipse cx="37" cy="75" rx="8" ry="15" transform="rotate(8 37 75)" fill="#0284c7" stroke="#075985" stroke-width="1.8"/>
+    <path d="M43 92 V98 M40 97 L43 94 L46 97 M67 92 V98 M64 97 L67 94 L70 97" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+    <g>
+      <path d="M49 23 Q52 10 56 22 Q60 11 63 23" fill="#facc15" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="55" cy="43" rx="23" ry="20" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/>
+      <ellipse cx="45" cy="43" rx="8" ry="7.5" fill="#ffffff"/>
+      <ellipse cx="65" cy="43" rx="8" ry="7.5" fill="#ffffff"/>
+      <ellipse cx="37" cy="51" rx="3.5" ry="2.2" fill="#dc2626" opacity="0.45"/>
+      <ellipse cx="73" cy="51" rx="3.5" ry="2.2" fill="#dc2626" opacity="0.45"/>
+      <circle cx="45" cy="42" r="4.2" fill="#18202c"/><circle cx="43.5" cy="40.5" r="1.5" fill="#fff"/>
+      <circle cx="65" cy="42" r="4.2" fill="#18202c"/><circle cx="63.5" cy="40.5" r="1.5" fill="#fff"/>
+      <path d="M49 47 Q55 43 61 47 Q59 58 55 61 Q51 58 49 47 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/>
+      <path d="M51 51 Q55 55 59 51" fill="none" stroke="#92400e" stroke-width="1.6"/>
+    </g>
+    <ellipse cx="73" cy="75" rx="8" ry="15" transform="rotate(-8 73 75)" fill="#0284c7" stroke="#075985" stroke-width="1.8"/>
+  </svg>`;
+}
+
+const SUBJECTS = [
+  {
+    id: 'matematica',
+    name: 'Matemática',
+    sub: (g) => g === 'f' ? 'com a Benta' : g === 'm' ? 'com o Bento' : 'com a Benta / o Bento',
+    href: './matematica/',
+    active: true,
+    c: 'var(--green)', d: 'var(--green-dark)', s: 'var(--green-soft)'
+  },
+  {
+    id: 'ciencias',
+    name: 'Ciências Naturais',
+    sub: (g) => g === 'f' ? 'com a Tica' : g === 'm' ? 'com o Tico' : 'com a Tica / o Tico',
+    href: './ciencias/',
+    active: true,
+    c: 'var(--teal)', d: 'var(--teal-dark)', s: 'var(--teal-soft)'
+  },
+  {
+    id: 'hgp',
+    name: 'HGP',
+    sub: (g) => g === 'f' ? 'com a Lusa' : g === 'm' ? 'com o Luso' : 'com a Lusa / o Luso',
+    href: './hgp/',
+    active: true,
+    c: 'var(--accent)', d: 'var(--accent-dark)', s: 'var(--accent-soft)'
+  },
+  {
+    id: 'portugues',
+    name: 'Português',
+    sub: (g) => g === 'f' ? 'com a Lina' : g === 'm' ? 'com o Lino' : 'com a Lina / o Lino',
+    href: './portugues/',
+    active: true,
+    c: 'var(--rose)', d: 'var(--rose-dark)', s: 'var(--rose-soft)'
+  },
+  {
+    id: 'ingles',
+    name: 'Inglês',
+    sub: (g) => g === 'f' ? 'com a Pip' : g === 'm' ? 'com o Pip' : 'com a / o Pip',
+    href: './ingles/',
+    active: true,
+    c: 'var(--pur)', d: 'var(--pur-dark)', s: 'var(--pur-soft)'
+  },
+  {
+    id: 'espanhol',
+    name: 'Espanhol',
+    sub: (g) => g === 'f' ? 'com a Paca' : g === 'm' ? 'com o Paco' : 'com a Paca / o Paco',
+    href: './espanhol/',
+    active: true,
+    c: 'var(--coral)', d: 'var(--coral-dark)', s: 'var(--coral-soft)'
+  }
+];
+
+let toastTimer = null;
+function showToast(msg) {
+  const root = $('#toast-root');
+  if (!root) return;
+  root.innerHTML = `<div class="toast-pop">${esc(msg)}</div>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2400);
+}
+
+let parentsOpen = false;
+let parentsUnlocked = false;
+let pinError = '';
+
+function render() {
+  const prof = window.Ano6Profile.applyDom();
+  const dark = window.Ano6Profile.isDark(prof);
+  const stats = window.Ano6Profile.getSubjectStats() || {};
+  const emptyStat = () => ({ started: false, gender: null, stars: 0, coins: 0, streak: 0, badges: 0, sessions: 0 });
+  const getSt = (id) => Object.assign(emptyStat(), stats[id] || {});
+  const totalStars = ['matematica', 'ciencias', 'hgp', 'portugues', 'ingles', 'espanhol'].reduce((sum, id) => sum + getSt(id).stars, 0);
+  const bestStreak = Math.max(...['matematica', 'ciencias', 'hgp', 'portugues', 'ingles', 'espanhol'].map(id => getSt(id).streak));
+  const hello = prof.studentName ? `Olá, ${esc(prof.studentName)}!` : 'Olá! Vamos estudar!';
+
+  app.innerHTML = `
+    <div class="topbar">
+      <div class="brand-pill">
+        <span class="brand-dot">${logoSVG(dark, 28, true)}</span>
+        <span>6.º Ano</span>
+      </div>
+      <div class="chips">
+        <span class="chip" title="Total de estrelas nas disciplinas">${iconSVG('star', 18)} <span>${totalStars}</span></span>
+        <span class="chip" title="Melhor sequência de dias">${iconSVG('flame', 18)} <span>${bestStreak}d</span></span>
+        <button type="button" class="chip chip-btn" id="themeBtn" aria-label="${dark ? 'Mudar para modo claro' : 'Mudar para modo escuro'}">${iconSVG(dark ? 'sun' : 'moon', 18)}</button>
+      </div>
+    </div>
+
+    <div class="card hero">
+      <div class="hero-badge" aria-hidden="true">${logoSVG(dark, 88)}</div>
+      <div class="hero-info">
+        <span class="pill">Estudo Calmo &amp; Offline</span>
+        <h1 id="heroHello">${hello}</h1>
+        <p>Escolhe a disciplina que queres praticar hoje — sem pressas e sem temporizadores.</p>
+        <div class="name-inline">
+          <input type="text" id="hubName" maxlength="24" autocomplete="given-name" placeholder="O teu nome (opcional)" value="${esc(prof.studentName)}" aria-label="O teu nome">
+          <button type="button" class="sm-btn" id="saveHubName">Guardar nome</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sec-h">Disciplinas</h2>
+    <div class="sub-grid">
+      ${SUBJECTS.map((sub) => {
+        const st = getSt(sub.id);
+        const subText = typeof sub.sub === 'function' ? sub.sub(st && st.gender) : sub.sub;
+        const style = `--sub-c:${sub.c};--sub-d:${sub.d};--sub-s:${sub.s}`;
+        if (!sub.active) {
+          return `<div class="sub-card soon" style="${style}">
+            <div class="sub-top">
+              <div class="sub-emblem">${mascotSVG(sub.id, st && st.gender)}</div>
+              <div class="sub-meta">
+                <div class="sub-title">${esc(sub.name)}</div>
+                <div class="sub-mascot">${esc(subText)}</div>
+              </div>
+            </div>
+            <div class="sub-stats">
+              <span class="mini-pill soon-tag">Em breve</span>
+            </div>
+          </div>`;
+        }
+        return `<div class="sub-card active" style="${style}">
+          <div class="sub-top">
+            <div class="sub-emblem">${mascotSVG(sub.id, st && st.gender)}</div>
+            <div class="sub-meta">
+              <div class="sub-title">${esc(sub.name)}</div>
+              <div class="sub-mascot">${esc(subText)}</div>
+            </div>
+          </div>
+          <div class="sub-stats">
+            <span class="mini-pill">${iconSVG('star', 15)} ${st.stars}</span>
+            <span class="mini-pill">${iconSVG('coin', 15)} ${st.coins}</span>
+            <span class="mini-pill">${iconSVG('flame', 15)} ${st.streak}d</span>
+          </div>
+          <a class="big" href="${sub.href}">${st.started ? 'Continuar →' : 'Começar →'}</a>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <details class="optdrawer" id="optDrawer">
+      <summary>⚙️ Opções partilhadas (todas as disciplinas)</summary>
+      <div class="opt-body">
+        <div class="opt-row">
+          <span>🐢 Velocidade da voz</span>
+          <button type="button" class="sm-btn ${prof.slow ? 'on' : ''}" data-opt="slow">${prof.slow ? 'Lenta' : 'Normal'}</button>
+        </div>
+        <div class="opt-row">
+          <span>🔊 Ler perguntas automaticamente</span>
+          <button type="button" class="sm-btn ${prof.autoRead ? 'on' : ''}" data-opt="autoRead">${prof.autoRead ? 'Ligado' : 'Desligado'}</button>
+        </div>
+        <div class="opt-row">
+          <span>💡 Ajuda sempre aberta</span>
+          <button type="button" class="sm-btn ${prof.alwaysHint ? 'on' : ''}" data-opt="alwaysHint">${prof.alwaysHint ? 'Ligada' : 'Ao tocar'}</button>
+        </div>
+        <div class="opt-row">
+          <span>🔔 Sons de acerto e erro</span>
+          <button type="button" class="sm-btn ${prof.sfx ? 'on' : ''}" data-opt="sfx">${prof.sfx ? 'Ligados' : 'Desligados'}</button>
+        </div>
+        <div class="opt-row">
+          <span>↔️ Espaçamento de leitura extra</span>
+          <button type="button" class="sm-btn ${prof.wideSpace ? 'on' : ''}" data-opt="wideSpace">${prof.wideSpace ? 'Extra' : 'Normal'}</button>
+        </div>
+      </div>
+    </details>
+
+    <button type="button" class="big sec-btn" id="parentsBtn">${iconSVG('lock', 18)} Área dos pais (resumo 6.º Ano)</button>
+
+    ${parentsOpen ? renderParentsModal(prof, stats) : ''}
+  `;
+
+  bindEvents();
+}
+
+function renderParentsModal(prof, stats) {
+  const curPin = prof.pin || '1234';
+  if (!parentsUnlocked) {
+    return `<div class="modal-bg" id="modalBg">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+        <div class="modal-head">
+          <h2 id="pTitle">🔒 Área dos pais</h2>
+          <button type="button" class="sm-btn" id="closeParents">Fechar</button>
+        </div>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:16px">Introduz o PIN de 4 dígitos (predefinido: <b>1234</b>).</p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input type="password" inputmode="numeric" maxlength="4" class="pin-input" id="pinField" placeholder="••••" aria-label="PIN de 4 dígitos">
+          <button type="button" class="big" style="width:auto;flex:1" id="pinCheckBtn">Entrar</button>
+        </div>
+        ${pinError ? `<p style="color:var(--bad);margin:10px 0 0;font-size:15px">${esc(pinError)}</p>` : ''}
+      </div>
+    </div>`;
+  }
+
+  const sMat = Object.assign({ stars: 0, coins: 0, badges: 0, sessions: 0 }, (stats && stats.matematica) || {});
+  const sCie = Object.assign({ stars: 0, coins: 0, badges: 0, sessions: 0 }, (stats && stats.ciencias) || {});
+  const sHgp = Object.assign({ stars: 0, coins: 0, badges: 0, sessions: 0 }, (stats && stats.hgp) || {});
+  const sPor = Object.assign({ stars: 0, coins: 0, badges: 0, sessions: 0 }, (stats && stats.portugues) || {});
+  const sIng = Object.assign({ stars: 0, coins: 0, badges: 0, sessions: 0 }, (stats && stats.ingles) || {});
+  const sEsp = Object.assign({ stars: 0, coins: 0, badges: 0, sessions: 0 }, (stats && stats.espanhol) || {});
+  return `<div class="modal-bg" id="modalBg">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+      <div class="modal-head">
+        <h2 id="pTitle">Progresso 6.º Ano${prof.studentName ? ` · ${esc(prof.studentName)}` : ''}</h2>
+        <button type="button" class="sm-btn" id="closeParents">Fechar</button>
+      </div>
+      <table class="stat-table">
+        <thead>
+          <tr><th>Disciplina</th><th>Estrelas</th><th>Moedas</th><th>Medalhas</th><th>Sessões</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="./matematica/">Matemática</a></td>
+            <td>${sMat.stars}</td>
+            <td>${sMat.coins}</td>
+            <td>${sMat.badges}</td>
+            <td>${sMat.sessions}</td>
+          </tr>
+          <tr>
+            <td><a href="./ciencias/">Ciências Naturais</a></td>
+            <td>${sCie.stars}</td>
+            <td>${sCie.coins}</td>
+            <td>${sCie.badges}</td>
+            <td>${sCie.sessions}</td>
+          </tr>
+          <tr>
+            <td><a href="./hgp/">HGP</a></td>
+            <td>${sHgp.stars}</td>
+            <td>${sHgp.coins}</td>
+            <td>${sHgp.badges}</td>
+            <td>${sHgp.sessions}</td>
+          </tr>
+          <tr>
+            <td><a href="./portugues/">Português</a></td>
+            <td>${sPor.stars}</td>
+            <td>${sPor.coins}</td>
+            <td>${sPor.badges}</td>
+            <td>${sPor.sessions}</td>
+          </tr>
+          <tr>
+            <td><a href="./ingles/">Inglês</a></td>
+            <td>${sIng.stars}</td>
+            <td>${sIng.coins}</td>
+            <td>${sIng.badges}</td>
+            <td>${sIng.sessions}</td>
+          </tr>
+          <tr>
+            <td><a href="./espanhol/">Espanhol</a></td>
+            <td>${sEsp.stars}</td>
+            <td>${sEsp.coins}</td>
+            <td>${sEsp.badges}</td>
+            <td>${sEsp.sessions}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="opt-row" style="border-top:1px solid var(--line);padding-top:12px">
+        <span>Alterar PIN partilhado (atual: <b>${esc(curPin)}</b>)</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="password" inputmode="numeric" maxlength="4" id="newPinField" placeholder="Novo PIN" style="width:115px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg)">
+          <button type="button" class="sm-btn" id="savePinBtn">Guardar PIN</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function bindEvents() {
+  const themeBtn = $('#themeBtn');
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const dark = window.Ano6Profile.isDark();
+      window.Ano6Profile.set({ theme: dark ? 'light' : 'dark' });
+      render();
+    };
+  }
+
+  const saveName = () => {
+    const inp = $('#hubName');
+    if (!inp) return;
+    const p = window.Ano6Profile.set({ studentName: inp.value });
+    const h = $('#heroHello');
+    if (h) h.textContent = p.studentName ? `Olá, ${p.studentName}!` : 'Olá! Vamos estudar!';
+    inp.value = p.studentName;
+    showToast(p.studentName ? `Nome guardado: ${p.studentName}` : 'Nome limpo.');
+  };
+
+  const saveBtn = $('#saveHubName');
+  if (saveBtn) saveBtn.onclick = saveName;
+  const nameInp = $('#hubName');
+  if (nameInp) {
+    nameInp.onkeydown = (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); saveName(); }
+    };
+  }
+
+  app.querySelectorAll('[data-opt]').forEach((btn) => {
+    btn.onclick = () => {
+      const key = btn.getAttribute('data-opt');
+      const cur = window.Ano6Profile.get();
+      const patch = {};
+      patch[key] = !cur[key];
+      window.Ano6Profile.set(patch);
+      render();
+      const d = $('#optDrawer');
+      if (d) d.open = true;
+    };
+  });
+
+  const pBtn = $('#parentsBtn');
+  if (pBtn) {
+    pBtn.onclick = () => {
+      parentsOpen = true;
+      pinError = '';
+      render();
+      const pf = $('#pinField');
+      if (pf) pf.focus();
+    };
+  }
+
+  const closeParents = $('#closeParents');
+  if (closeParents) {
+    closeParents.onclick = () => {
+      parentsOpen = false;
+      parentsUnlocked = false;
+      pinError = '';
+      render();
+    };
+  }
+
+  const modalBg = $('#modalBg');
+  if (modalBg) {
+    modalBg.onclick = (e) => {
+      if (e.target === modalBg) {
+        parentsOpen = false;
+        parentsUnlocked = false;
+        pinError = '';
+        render();
+      }
+    };
+  }
+
+  const checkPin = () => {
+    const pf = $('#pinField');
+    if (!pf) return;
+    const prof = window.Ano6Profile.get();
+    const expected = prof.pin || '1234';
+    if (pf.value.trim() === expected) {
+      parentsUnlocked = true;
+      pinError = '';
+      render();
+    } else {
+      pinError = 'PIN incorreto. Tenta outra vez.';
+      render();
+      const pf2 = $('#pinField');
+      if (pf2) pf2.focus();
+    }
+  };
+
+  const pinCheckBtn = $('#pinCheckBtn');
+  if (pinCheckBtn) pinCheckBtn.onclick = checkPin;
+  const pinField = $('#pinField');
+  if (pinField) {
+    pinField.onkeydown = (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); checkPin(); }
+    };
+  }
+
+  const savePinBtn = $('#savePinBtn');
+  if (savePinBtn) {
+    savePinBtn.onclick = () => {
+      const np = $('#newPinField');
+      if (!np) return;
+      const val = np.value.trim();
+      if (!/^\d{4}$/.test(val)) {
+        showToast('O PIN deve ter exatamente 4 dígitos.');
+        return;
+      }
+      window.Ano6Profile.set({ pin: val });
+      showToast('Novo PIN guardado para todas as disciplinas!');
+      render();
+    };
+  }
+}
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+  });
+}
+
+render();
+</script>
+</body>
+</html>
