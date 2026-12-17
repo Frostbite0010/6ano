@@ -606,7 +606,7 @@ button.big:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .mbar-row .mbar { flex: 1; margin-top: 0; }
 .mbar-txt { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 
-/* Stars (exact mx6 match) */
+/* Stars (exact Mat6 match) */
 .stars { font-size: 20px; letter-spacing: 2px; white-space: nowrap; }
 .st-on { color: var(--yellow); }
 .st-off { color: var(--star-off); }
@@ -1003,7 +1003,7 @@ details.cheatdrawer[open] > summary::after { content: '▴'; }
 .helprow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .help { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin: 10px 0; }
 
-/* Quiz options (mx6 exact .opt-wrap + .opt + .opt-num) */
+/* Quiz options (Mat6 exact .opt-wrap + .opt + .opt-num) */
 .opts { margin-top: 4px; }
 .opt-wrap, .optrow { display: flex; align-items: stretch; gap: 8px; margin-bottom: 10px; }
 .opt {
@@ -1111,7 +1111,7 @@ textarea.field { font-size: 19px; line-height: 1.6; min-height: 150px; resize: v
 .tile.bad { background: var(--try-soft) !important; border-color: var(--try) !important; color: var(--try) !important; }
 .tiles.letters .tile, .build.letters .tile { min-width: 44px; font-size: 22px; text-align: center; }
 
-/* Feedback & Sticky Next (mx6 exact style) */
+/* Feedback & Sticky Next (Mat6 exact style) */
 .fb {
   border-radius: 16px;
   padding: 14px 16px;
@@ -1302,7 +1302,7 @@ textarea.field { font-size: 19px; line-height: 1.6; min-height: 150px; resize: v
 .wprize { background: var(--yellow-soft); border: 2px solid var(--yellow); border-radius: 18px; padding: 14px 16px; margin: 10px 0; }
 .wprize.win { text-align: center; }
 
-/* Results, Reward Games, Wardrobe, Room, Cards, Badges (mx6 exact match) */
+/* Results, Reward Games, Wardrobe, Room, Cards, Badges (Mat6 exact match) */
 .result { text-align: center; }
 .rsum { margin: 8px auto; max-width: 32ch; }
 .rscore { font-size: 1.15rem; }
@@ -1428,7 +1428,7 @@ textarea.field { font-size: 19px; line-height: 1.6; min-height: 150px; resize: v
 .sugg .pair { align-items: flex-start; }
 .sugcard { width: 34px; height: 44px; border-radius: 6px; border: 3px solid var(--pur-text); display: grid; place-items: center; font-family: var(--display); font-weight: 800; color: var(--pur-text); flex: 0 0 auto; }
 
-/* Badges (exact mx6 2-col horizontal match) */
+/* Badges (exact Mat6 2-col horizontal match) */
 .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 12px; }
 .bdg {
   background: var(--card); border: 2px solid var(--line); border-radius: 15px;
@@ -1655,7 +1655,7 @@ function scene(pos){
   return `<svg viewBox="0 0 200 132" role="img" aria-label="A ball and a table or box">${floor}${s}</svg>`;
 }
 
-/* ---------- flat UI icons + monochrome white unit icons (mx6 parity) ---------- */
+/* ---------- flat UI icons + monochrome white unit icons (Mat6 parity) ---------- */
 function uiIcon(name,size=20){
   const s=`<span class="ui-ic" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">`;
   const e='</svg></span>';
@@ -2376,7 +2376,7 @@ const UNITS=[
  ]},
 {id:'sb-thao',sb:1,ic:'6',en:'Reading: My New Year journey',pt:'Leitura: a viagem do Thao',
  story:['My name is Thao. Every year we travel from Ho Chi Minh City to Hanoi for Tet, the Vietnamese New Year.','We visit my grandparents. Normally we fly, but last year we took the train, because it was cheaper.','The plane takes two hours. The train takes 30 hours!','Our room on the train was very small. There wasn\'t much space with all our bags.','We slept on the train for two nights. We played games, read books and listened to music.','The best thing was looking out of the window. I saw forests, beaches and rivers.','My favourite part was the Hai Van Pass. The mountains and the sea were amazing!','At the end, the train went along "Train Street" in the centre of Hanoi. It was strange and cool!','My grandparents met us at the station.'],
- intro:{html:`<p>Ouve e lê o texto do manual. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ intro:{html:`<p>Ouve e lê o texto de leitura. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
  qs:[
   {q:'Why did they take the train?',pt:'Porque foram de comboio?',o:['because it was faster','because it was cheaper','because they don\'t like planes'],a:1,ex:'<b>because it was cheaper</b> (mais barato).'},
   {q:'What was the room on the train like?',pt:'Como era o quarto?',o:['crowded','big','empty'],a:0,ex:'<b>crowded</b>: pouco espaço.'},
@@ -3490,7 +3490,7 @@ function showTutorial(){
   const steps=[
     {sel:'.card.hero',askName:true,t:`Olá! Eu sou ${PG.a} Pip! 🦉`,d:'Sou a tua coruja companheira para treinar Inglês do 6.º ano! Vou mostrar-te onde está tudo — sempre sem pressas e sem temporizador.'},
     {sel:'.topbar .chips',t:'A tua barra de progresso',d:'Aqui em cima vês os teus dias seguidos com escudo, as tuas moedas, as medalhas e o botão 🌙 / ☀️ para mudar entre modo claro e escuro.'},
-    {sel:'#unitsList',t:'Unidades do manual Shining Lights',d:'Escolhe uma unidade para ver lições visuais, ouvir diálogos e praticar. Em cada pergunta tens "Ver a regra", botão "Ajuda" e podes ouvir tudo em voz alta!'},
+    {sel:'#unitsList',t:'Unidades de Inglês',d:'Escolhe uma unidade para ver lições visuais, ouvir diálogos e praticar. Em cada pergunta tens "Ver a regra", botão "Ajuda" e podes ouvir tudo em voz alta!'},
     {sel:'#moreGrid',t:'Os teus prémios!',d:`Usa as moedas que ganhares a treinar (e a corrigir erros!) para vestir ${PG.a} Pip no Guarda-roupa, decorar o Quarto, abrir Cartas de Curiosidades e ganhar Medalhas!`},
     {sel:'#optDrawer',t:'Opções de ajuda e som',d:'Aqui podes escolher voz lenta 🐢, leitura automática das perguntas, ajuda sempre aberta, mudar o teu nome ou rever este tutorial quando quiseres!'}
   ].filter(st=>document.querySelector(st.sel));
@@ -3563,7 +3563,7 @@ function home(){
             <button type="button" class="pip-tap" id="pipTap" aria-label="Cumprimentar ${PG.a} Pip" title="Toca em mim!">${pip('happy',84,WR.wear)}</button>
           </div>
           <div class="hero-info">
-            <span class="pill">6.º Ano • Shining Lights 1</span>
+            <span class="pill">6.º Ano • Inglês</span>
             <h1>Inglês com ${PG.a} Pip</h1>
             <div class="greet" id="herogreet">Olá${hiName()}! Sou ${PG.a} <b>Pip</b>. Vamos treinar inglês com calma e sem pressas!</div>
           </div>

@@ -2513,7 +2513,7 @@ function svgFracPizza(num, den) {
   return `<div class="vis-box"><svg width="130" height="130" viewBox="0 0 130 130" aria-label="Pizza com ${num} de ${den} fatias">${slices}</svg></div>`;
 }
 /* ==========================================================
-   5. CURRICULUM DATA — MX6 MATEMÁTICA 6.º ANO (PT-PT)
+   5. CURRICULUM DATA — MATEMÁTICA 6.º ANO (PT-PT)
    ========================================================== */
 const UNITS = [
   /* ===================== UNIDADE 1 ===================== */
@@ -2776,7 +2776,7 @@ const UNITS = [
             say: 'Dois ângulos são complementares quando a sua soma é noventa graus. São suplementares quando a sua soma é cento e oitenta graus. Truque: C vem antes de S, tal como noventa vem antes de cento e oitenta!',
             html: `${svgAnglePair(35, '55°', 'comp')}
                    ${svgAnglePair(60, '120°', 'sup')}
-                   <div class="rule"><p class="t">💡 Truque do Matias (do teu manual MX6!)</p><p>No alfabeto, <b>C</b> vem antes de <b>S</b>.<br><b>C</b>omplementares = <b>90°</b> &nbsp;|&nbsp; <b>S</b>uplementares = <b>180°</b>!</p></div>`
+                   <div class="rule"><p class="t">💡 Truque fácil para não esquecer!</p><p>No alfabeto, <b>C</b> vem antes de <b>S</b>.<br><b>C</b>omplementares = <b>90°</b> &nbsp;|&nbsp; <b>S</b>uplementares = <b>180°</b>!</p></div>`
           },
           {
             title: 'Polígonos regulares e número de lados',
@@ -3117,13 +3117,13 @@ const SHOP_WARDROBE = [
   { id: 'gl_star', slot: 'glasses', name: 'Óculos Índigo', sub: 'Estilo geometria', price: 20, emo: '🕶️' },
   { id: 'scarf_indigo', slot: 'scarf', name: 'Cachecol Índigo', sub: 'Quentinho para estudar', price: 15, emo: '🧣' },
   { id: 'scarf_gold', slot: 'scarf', name: 'Cachecol Dourado', sub: 'Brilha com estrelas', price: 24, emo: '🧣' },
-  { id: 'bag_star', slot: 'bag', name: 'Mochila Estrela', sub: 'Guarda o caderno MX6', price: 18, emo: '🎒' },
+  { id: 'bag_star', slot: 'bag', name: 'Mochila Estrela', sub: 'Guarda o caderno de Matemática', price: 18, emo: '🎒' },
   { id: 'bag_geo', slot: 'bag', name: 'Mochila Triângulo', sub: 'Esquadro e transferidor', price: 24, emo: '📐' }
 ];
 
 const SHOP_ROOM = [
   { id: 'lamp', name: 'Candeeiro Amarelo', sub: 'Luz calma para ler', price: 14, emo: '💡' },
-  { id: 'poster', name: 'Póster π & MX6', sub: 'Fórmulas na parede', price: 16, emo: '🖼️' },
+  { id: 'poster', name: 'Póster de Fórmulas π', sub: 'Fórmulas na parede', price: 16, emo: '🖼️' },
   { id: 'plant', name: 'Planta Verde', sub: 'Ar fresco no quarto', price: 15, emo: '🪴' },
   { id: 'shelf', name: 'Estante de Livros', sub: 'Cheia de desafios', price: 25, emo: '📚' },
   { id: 'dream_aqua', name: 'Aquário Mágico', sub: 'Item de Sonho!', price: 55, emo: '🐠', dream: true },
@@ -3177,7 +3177,7 @@ const BADGES = [
   { id: 'b21', emo: '✨', t: 'Sonho Realizado', s: 'Compra 1 Item de Sonho' },
   { id: 'b22', emo: '🃏', t: 'Colecionador', s: 'Abre 1 pacote de cartas' },
   { id: 'b23', emo: '🏆', t: 'Unidade 1 Completa', s: 'Conclui toda a Unidade 1' },
-  { id: 'b24', emo: '👑', t: 'Lenda MX6', s: 'Acumula 150 moedas no total' }
+  { id: 'b24', emo: '👑', t: 'Lenda da Matemática', s: 'Acumula 150 moedas no total' }
 ];
 
 const GAME_PAIRS = [
@@ -4461,7 +4461,7 @@ function renderHome() {
         <button type="button" class="bento-tap" onclick="pokeBento(this,'home')" aria-label="Cumprimentar ${m.art} ${m.name}" title="Toca em mim!">${beaverSVG('happy', 84, true)}</button>
       </div>
       <div class="hero-info">
-        <span class="pill">6.º Ano • MX6</span>
+        <span class="pill">6.º Ano • Matemática</span>
         <h1>Matemática ${m.com}</h1>
         <div class="greet" id="herogreet">Olá${hiName()}! Sou ${m.art} <b>${m.name}</b>. Vamos construir e treinar com calma e sem pressas!</div>
       </div>
@@ -5509,7 +5509,7 @@ function showTutorial() {
     },
     {
       sel: '#unitsList',
-      t: 'Unidades do manual MX6',
+      t: 'Unidades de Matemática',
       d: 'Escolhe uma unidade para ver mini-lições visuais com desenhos e praticar. Em cada pergunta tens "Ver a regra", botão "Ajuda" e podes ouvir tudo em voz alta!'
     },
     {

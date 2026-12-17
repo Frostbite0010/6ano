@@ -1151,7 +1151,7 @@ function svgHayEsta() {
 }
 
 /* ==========================================================
-   5. CURRICULUM DATA (4 UNITS FROM AP6 PORTO EDITORA)
+   5. CURRICULUM DATA (4 UNITS — ESPANHOL 6.º ANO)
    ========================================================== */
 const UNITS = [
   {
@@ -1212,11 +1212,11 @@ const UNITS = [
         rule: '<b>Tú</b> = informal (amigos). <b>Usted</b> = formal (adultos/desconhecidos, conjuga como 3.ª pessoa: <i>¿Cómo está usted?</i>). <b>Pontuação:</b> usa sempre <i>¿...?</i> e <i>¡...!</i> no início e fim!',
         slides: [
           { pill: 'Alfabeto e Pronúncia', h: 'Os sons especiais do Espanhol', b: '• <b>¿...? e ¡...!</b> abrem perguntas e exclamações.<br>• <b>ñ</b> lê-se como <i>nh</i> (<i>España, año</i>); <b>ll</b> lê-se como <i>lh</i> ou <i>i</i> (<i>me llamo, calle</i>).<br>• <b>j</b> (e <i>ge/gi</i>) têm som forte na garganta (<i>jueves, colegio</i>).<br>• <b>z</b> e <i>ce/ci</i> fazem som interdental (como o "th" inglês ou s suave!).', say: 'Em espanhol abrimos sempre perguntas com o ponto de interrogação ao contrário e dizemos nh para o ene com til.' },
-          { pill: 'Tú vs. Usted & Nombres familiares', h: 'Tratamento, países e alcunhas tradicionais', b: '• Informal: <i>¿Cómo te llamas? — Me llamo Paco.</i><br>• Formal: <i>¿Cómo se llama usted?</i><br>• <b>Nacionalidades</b> (minúsculas!): <i>portugués / portuguesa, español / española, brasileño / brasileña.</i><br>• <b>Nombres familiares (AP6 p. 118):</b> <i>Francisco → Paco / Pancho; José → Pepe; Dolores → Lola.</i>', say: 'Usamos tú com amigos e usted por cortesia. Lembra-te: Paco é Francisco e Pepe é José.' }
+          { pill: 'Tú vs. Usted & Nombres familiares', h: 'Tratamento, países e alcunhas tradicionais', b: '• Informal: <i>¿Cómo te llamas? — Me llamo Paco.</i><br>• Formal: <i>¿Cómo se llama usted?</i><br>• <b>Nacionalidades</b> (minúsculas!): <i>portugués / portuguesa, español / española, brasileño / brasileña.</i><br>• <b>Nombres familiares:</b> <i>Francisco → Paco / Pancho; José → Pepe; Dolores → Lola.</i>', say: 'Usamos tú com amigos e usted por cortesia. Lembra-te: Paco é Francisco e Pepe é José.' }
         ],
         qc: { q: 'Como perguntas formalmente a uma professora como se chama?', o: ['¿Cómo se llama usted?', '¿Cómo te llamas tú?', '¿Quién eres nosotros?'], a: 0, optLang: 'es-ES', ex: 'O tratamento formal usa <b>usted</b> e verbo na 3.ª pessoa: <b>¿Cómo se llama usted?</b>' },
         qs: [
-          { q: 'Qual é o nome completo tradicional que corresponde à alcunha familiar <b>Paco</b> (ou <i>Pancho</i>)?', pt: 'Está na pág. 118 do teu livro AP6!', o: ['Francisco', 'Pedro', 'Fernando'], a: 0, ex: 'Em espanhol, <b>Paco</b> (ou Curro/Pancho) é a alcunha de <b>Francisco</b> — daí o nosso papagaio!' },
+          { q: 'Qual é o nome completo tradicional que corresponde à alcunha familiar <b>Paco</b> (ou <i>Pancho</i>)?', pt: 'É uma alcunha tradicional muito usada em Espanha!', o: ['Francisco', 'Pedro', 'Fernando'], a: 0, ex: 'Em espanhol, <b>Paco</b> (ou Curro/Pancho) é a alcunha de <b>Francisco</b> — daí o nosso papagaio!' },
           { q: 'E que nome oficial corresponde a <b>Pepe</b>?', pt: 'Começa por J...', o: ['José', 'Juan', 'Joaquín'], a: 0, ex: '<b>José → Pepe</b> (e Pepita).' },
           { q: 'Qual é o feminino correto da nacionalidade <b>portugués</b>?', pt: 'Sem acento gráfico no feminino!', o: ['portuguesa', 'portuguesona', 'portugal'], a: 0, optLang: 'es-ES', ex: '<b>Portugués → portuguesa</b>.' },
           { q: 'Qual destas frases está escrita com a <b>pontuação correta</b> em espanhol?', pt: 'Tem de abrir e fechar o ponto!', o: ['¡Hola! ¿Cómo estás?', 'Hola! Cómo estás?', '¡Hola ¿Cómo estás!'], a: 0, optLang: 'es-ES', ex: 'Em espanhol abrimos com <b>¡</b> e <b>¿</b> antes da frase!' },
@@ -1534,7 +1534,7 @@ const UNITS = [
             ]
           },
           {
-            title: 'Bloco 2 de 2 · ¡Ojo! Falsos amigos (AP6)',
+            title: 'Bloco 2 de 2 · ¡Ojo! Falsos amigos',
             terms: [
               ['embarazada', 'grávida (envergonhada = avergonzada!)'],
               ['la oficina', 'o escritório (oficina de carros = el taller)'],
@@ -1587,7 +1587,7 @@ const UNITS = [
         rule: '<b>Falsos amigos</b> escrevem-se quase igual em português e espanhol, mas têm sentidos diferentes! Ex.: <i>exquisito = delicioso</i>; <i>largo = comprido</i>; <i>vaso = copo</i>; <i>pronto = em breve/cedo</i>; <i>aceite = óleo alimentar</i>; <i>tienda = loja</i>.',
         slides: [
           { pill: 'Laboratório Interativo', h: 'Vira as cartas e ouve a pronúncia!', html: '<div id="labFalsos"></div>', b: 'Toca em cada carta acima para ouvir em espanhol e descobrir o verdadeiro significado em português!', say: 'Toca em cada carta para descobrir os falsos amigos mais famosos entre português e espanhol.' },
-          { pill: 'Mais Falsos Amigos do Manual AP6', h: 'Não caias nestas armadilhas!', b: '• <b>El aceite</b> = óleo alimentar (azeite puro é <i>aceite de oliva</i>!).<br>• <b>La tienda</b> = loja (tenda de campismo é <i>tienda de campaña</i>).<br>• <b>Borrar</b> = apagar com borracha (borrar tinta é <i>manchar</i>).<br>• <b>Acordarse</b> = lembrar-se (acordar = <i>despertarse</i>!).', say: 'Lembra-te: acordarse significa lembrar-se, mientras acordar do sono diz-se despertarse.' }
+          { pill: 'Mais Falsos Amigos', h: 'Não caias nestas armadilhas!', b: '• <b>El aceite</b> = óleo alimentar (azeite puro é <i>aceite de oliva</i>!).<br>• <b>La tienda</b> = loja (tenda de campismo é <i>tienda de campaña</i>).<br>• <b>Borrar</b> = apagar com borracha (borrar tinta é <i>manchar</i>).<br>• <b>Acordarse</b> = lembrar-se (acordar = <i>despertarse</i>!).', say: 'Lembra-te: acordarse significa lembrar-se, mientras acordar do sono diz-se despertarse.' }
         ],
         qc: { q: 'Se um espanhol disser "<i>¡Este pastel está exquisito!</i>", o que quer dizer?', o: ['Está delicioso / saboroso!', 'Está muito estranho e mau!', 'Está estragado!'], a: 0, ex: '<b>Exquisito</b> = delicioso! (Estranho = <i>raro/extraño</i>).' },
         qs: [
@@ -1654,7 +1654,7 @@ const SHOP_ROOM = [
   { id: 'lamp', name: 'Lámpara Cálida', sub: 'Luz acolhedora', price: 14, emo: '💡' },
   { id: 'poster', name: 'Póster ¡HOLA!', sub: 'Decoração da parede', price: 16, emo: '🖼️' },
   { id: 'plant', name: 'Cactus Verde', sub: 'Planta resistente ao sol', price: 15, emo: '🌵' },
-  { id: 'shelf', name: 'Estantería AP6', sub: 'Cheia de livros de espanhol', price: 25, emo: '📚' },
+  { id: 'shelf', name: 'Estantería de Español', sub: 'Cheia de livros de espanhol', price: 25, emo: '📚' },
   { id: 'dream_guitarra', name: 'Guitarra Española', sub: 'Item de Sonho!', price: 55, emo: '🎸', dream: true },
   { id: 'dream_globo', name: 'Globo Hispano', sub: 'Item de Sonho!', price: 65, emo: '🌍', dream: true },
   { id: 'dream_paella', name: 'Sartén de Paella', sub: 'Item de Sonho!', price: 75, emo: '🥘', dream: true },
@@ -3206,7 +3206,7 @@ function showTutorial() {
   const steps = [
     { sel: '.card.hero', askName: true, t: `Olá! Eu sou ${m.art} ${m.name}! 🦜`, d: 'Sou a tua papagaio viajante para aprender Espanhol do 6.º ano! Vou mostrar-te onde está tudo — sempre sem pressas e sem temporizador.' },
     { sel: '.topbar .chips', t: 'A tua barra de progresso', d: 'Aqui em cima vês os teus dias seguidos com escudo, as tuas moedas, as medalhas e o botão 🌙 / ☀️ para mudar entre modo claro e escuro.' },
-    { sel: '#unitsList', t: 'Unidades do manual', d: 'Escolhe uma unidade para ver lições visuais com desenhos e praticar. Em cada pergunta tens "Ver a regra", botão "Ajuda" e podes ouvir tudo em voz alta!' },
+    { sel: '#unitsList', t: 'Unidades de Espanhol', d: 'Escolhe uma unidade para ver lições visuais com desenhos e praticar. Em cada pergunta tens "Ver a regra", botão "Ajuda" e podes ouvir tudo em voz alta!' },
     { sel: '#moreGrid', t: 'Os teus prémios!', d: `Usa as moedas que ganhares para vestir ${m.art} ${m.name} no Guarda-roupa (podes experimentar antes de comprar!), decorar o Quarto e abrir Cartas!` },
     { sel: '#optDrawer', t: 'Opções de ajuda e som', d: 'Aqui podes escolher voz lenta 🦜, leitura automática das perguntas, ajuda sempre aberta, mudar o teu nome ou rever este tutorial!' }
   ].filter(st => document.querySelector(st.sel));

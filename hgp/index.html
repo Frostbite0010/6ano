@@ -992,7 +992,7 @@ button.big:disabled { background: var(--line); color: var(--muted); box-shadow: 
   .topbar .chip .ui-ic svg { width: 15px; height: 15px; }
 }
 
-/* Section headings (.sec-h, matching MX6) */
+/* Section headings (.sec-h, matching Mat6) */
 .sec-h {
   font-family: var(--font-display);
   font-size: 19px;
@@ -1017,7 +1017,7 @@ button.big:disabled { background: var(--line); color: var(--muted); box-shadow: 
   .home-side { position: sticky; top: 14px; }
 }
 
-/* Illustrated Hero Banner (matching MX6) */
+/* Illustrated Hero Banner (matching Mat6) */
 .card.hero.explorer {
   position: relative;
   overflow: hidden;
@@ -1174,7 +1174,7 @@ button.big:disabled { background: var(--line); color: var(--muted); box-shadow: 
 .etab:hover { border-color: var(--accent); color: var(--fg); }
 .etab.on { background: var(--accent); border-color: var(--accent-dark); color: var(--on-accent); box-shadow: 0 3px 0 var(--accent-dark); }
 
-/* Color-Coded Unit Cards (#unitsList, matching MX6) */
+/* Color-Coded Unit Cards (#unitsList, matching Mat6) */
 #unitsList { display: flex; flex-direction: column; gap: 12px; }
 .sec {
   display: flex;
@@ -1253,7 +1253,7 @@ button.big:disabled { background: var(--line); color: var(--muted); box-shadow: 
   border-radius: 999px;
 }
 
-/* Glossy Mini Progress Bar (.mbar, matching MX6) */
+/* Glossy Mini Progress Bar (.mbar, matching Mat6) */
 .mbar-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; width: 100%; }
 .mbar {
   flex: 1;
@@ -1283,7 +1283,7 @@ button.big:disabled { background: var(--line); color: var(--muted); box-shadow: 
 }
 .mbar-txt { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 
-/* Sidebar Live Room Mini-Preview & 2x2 More Grid (matching MX6) */
+/* Sidebar Live Room Mini-Preview & 2x2 More Grid (matching Mat6) */
 .room-mini {
   background: var(--card);
   border: 2px solid var(--line);
@@ -1339,7 +1339,7 @@ button.big:disabled { background: var(--line); color: var(--muted); box-shadow: 
 .mtile .sub { font-size: 13px; color: var(--muted); }
 
 /* ============================================================================
-   CONNECTED VERTICAL DUOLINGO JOURNEY RAIL (Unit Screen, matching MX6)
+   CONNECTED VERTICAL DUOLINGO JOURNEY RAIL (Unit Screen, matching Mat6)
    ============================================================================ */
 .unit-banner {
   background: var(--ug, linear-gradient(135deg, #58cc02 0%, #3aa800 100%));
@@ -3820,7 +3820,7 @@ function burstCoins(n){
 const addCoins=n=>{coins=Math.max(0,coins+n);store.set('coins',coins);if(n>0)burstCoins(n)};
 const coinSvg=(s=22)=>`<svg viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true" style="flex:0 0 auto"><circle cx="16" cy="16" r="14" fill="${C.yel}" stroke="#c98a00" stroke-width="2.5"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#ffe08a" stroke-width="2"/><path d="${starPath(16,16,5,2.2)}" fill="#c98a00"/></svg>`;
 
-/* Ícones vetoriais coesos (estilo exato do MX6: contorno nítido, sem IDs de gradiente) */
+/* Ícones vetoriais coesos (estilo exato do Mat6: contorno nítido, sem IDs de gradiente) */
 const ICV={
  flame:`<path d="M12 2.5C12 2.5 18 7.5 18 13.2A6 6 0 1 1 6 13.2C6 9.8 8.2 7.1 9.8 5.8C9.8 8 11.1 9 12 9C12 6.8 12 4.3 12 2.5Z" fill="#ff9600"/><path d="M12 10.5C13.9 12.2 14.8 13.8 14.8 15.3A2.8 2.8 0 1 1 9.2 15.3C9.2 13.6 10.6 11.9 12 10.5Z" fill="#ffc800"/>`,
  flameoff:`<path d="M12 2.5C12 2.5 18 7.5 18 13.2A6 6 0 1 1 6 13.2C6 9.8 8.2 7.1 9.8 5.8C9.8 8 11.1 9 12 9C12 6.8 12 4.3 12 2.5Z" fill="#a9b6c3"/><path d="M12 10.5C13.9 12.2 14.8 13.8 14.8 15.3A2.8 2.8 0 1 1 9.2 15.3C9.2 13.6 10.6 11.9 12 10.5Z" fill="#d5dde5"/>`,
@@ -4177,7 +4177,7 @@ function heroCTA(units){
   return null;
 }
 
-/* Home — Caderno de Explorador (estilo MX6 Duolingo) */
+/* Home — Caderno de Explorador (estilo Mat6 Duolingo) */
 function home(){
   stopSpeak();stopRec();
   const got=BADGES.filter(b=>BG[b.id]).length,nch=chCount(),rk=getRank();
@@ -5622,7 +5622,7 @@ function showTutorial(){
   const steps=[
     {sel:'.card.hero', pad:10, askName:true, t:`Olá! Eu sou ${PG.a} ${PG.n}! 🦊`, d:'Sou a tua raposa exploradora na Viagem por Portugal! Vou mostrar-te rapidamente onde está tudo e como jogar — sempre sem pressas e sem temporizador.'},
     {sel:'.topbar .chips', pad:8, t:'A tua barra de progresso', d:'Aqui em cima vês os teus dias seguidos, as tuas moedas, as medalhas e o botão para mudar entre modo claro e escuro!'},
-    {sel:'.factbar', pad:10, t:'Curiosidade do dia', d:'Aqui descobres factos divertidos do manual de HGP. Toca no altifalante para ouvir ou em ↻ para ver outra curiosidade!'},
+    {sel:'.factbar', pad:10, t:'Curiosidade do dia', d:'Aqui descobres factos divertidos de HGP. Toca no altifalante para ouvir ou em ↻ para ver outra curiosidade!'},
     {sel:'.expduo', pad:10, t:'Linha do Tempo e Mapa de Portugal', d:'Explora datas de 1706 a 2002 na Linha do Tempo e lugares no Mapa de Portugal! Cada um tem um mini-jogo de +3 moedas.'},
     {sel:'.etabs', pad:10, t:'Escolhe a época', d:'Usa estes botões para filtrar as unidades por época: Sécs. XVIII–XIX, Século XX ou Portugal Hoje.'},
     {sel:'#unitsList .unit-card', pad:10, t:'Toca numa unidade para jogar!', d:'Dentro de cada unidade tens cartões 3D de palavras-chave, resumos com imagens, leitura, escrita guiada e teste final — sempre sem temporizador e com dicas!'},
