@@ -1,4 +1,4 @@
-const VERSION = 'ano6-v12';
+const VERSION = 'ano6-v13';
 
 const PRECACHE = [
   './',

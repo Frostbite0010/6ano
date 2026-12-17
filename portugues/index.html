@@ -2600,10 +2600,6 @@ function renderHome() {
           <button type="button" class="sm-btn" onclick="chime(true)">🔔 Testar</button>
         </div>
       </div>
-      <div class="opt-row">
-        <span>Tutorial de apresentação</span>
-        <button type="button" class="sm-btn" onclick="showTutorial()">🐱 Ver tutorial inicial</button>
-      </div>
     </div>
   </details>`;
 
@@ -3206,7 +3202,7 @@ function renderParents() {
   return html;
 }
 
-function chooseMascot(g) { S.mascotGender = g; saveState(); applyTheme(); render(); if (!S.tutDone) setTimeout(showTutorial, 260); }
+function chooseMascot(g) { S.mascotGender = g; saveState(); applyTheme(); render(); }
 function updateStudentNameOpt(val) {
   setStudentName(val);
   const gEl = document.getElementById('herogreet'), m = M();
@@ -3357,7 +3353,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
 applyTheme();
 render();
-if (S.mascotGender && !S.tutDone) setTimeout(showTutorial, 350);
 </script>
 </body>
 </html>

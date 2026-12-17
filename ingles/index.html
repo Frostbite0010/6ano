@@ -3630,7 +3630,6 @@ function home(){
           <div class="opt-row"><span>Ajuda sempre aberta</span><button type="button" class="sm-btn ${alwaysPt?'on':''}" id="optApt">${alwaysPt?'✅ Ligada':'Desligada'}</button></div>
           <div class="opt-row"><span>Espaçamento de leitura extra</span><button type="button" class="sm-btn ${wideSpace?'on':''}" id="optWid">${wideSpace?'📖 Largo':'Normal'}</button></div>
           <div class="opt-row"><span>Sons de acerto e erro</span><div class="row" style="gap:6px"><button type="button" class="sm-btn ${soundOn?'on':''}" id="optSnd">${soundOn?'🔊 Ligados':'🔇 Desligados'}</button><button type="button" class="sm-btn" id="optTst">🔔 Testar</button></div></div>
-          <div class="opt-row"><span>Tutorial de apresentação</span><button type="button" class="sm-btn" id="optTut">🦉 Ver tutorial inicial</button></div>
         </div>
       </details>
 
@@ -3659,10 +3658,8 @@ function home(){
   const ow=$('#optWid');if(ow)ow.onclick=()=>{wideSpace=!wideSpace;store.set('widespace',wideSpace);applyTheme();ow.classList.toggle('on',wideSpace);ow.textContent=wideSpace?'📖 Largo':'Normal'};
   const snd=$('#optSnd');if(snd)snd.onclick=()=>{soundOn=!soundOn;store.set('quizsound',soundOn);snd.classList.toggle('on',soundOn);snd.textContent=soundOn?'🔊 Ligados':'🔇 Desligados';if(soundOn)chime(true)};
   const tst=$('#optTst');if(tst)tst.onclick=()=>{const prev=soundOn;soundOn=true;chime(true);soundOn=prev};
-  const tut=$('#optTut');if(tut)tut.onclick=showTutorial;
-  app.querySelectorAll('.modal-bg button[data-boy]').forEach(b=>b.onclick=()=>{setPipBoy(b.dataset.boy==='true');chime(true);home();if(!tutDone)setTimeout(showTutorial,260)});
+  app.querySelectorAll('.modal-bg button[data-boy]').forEach(b=>b.onclick=()=>{setPipBoy(b.dataset.boy==='true');chime(true);home()});
   top0();
-  if(pipBoy!==null&&!tutDone)setTimeout(showTutorial,350);
 }
 
 const qsaveKey=(uid,sid)=>'qsave:'+uid+':'+sid;

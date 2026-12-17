@@ -4277,7 +4277,6 @@ function home(){
           </select>
           <button type="button" class="helpbtn" id="vtest" style="padding:6px 12px;font-size:.86rem">${iconSVG('speaker',16)} Testar</button>
         </div>
-        <button type="button" class="helpbtn" id="retut" style="align-self:flex-start;margin-top:4px">${iconSVG('compass',16)} Ver tutorial inicial</button>
       </div>
     </details>
     <div class="footrow" style="justify-content:center;margin-top:12px">
@@ -4307,7 +4306,6 @@ function home(){
   $('#sname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveNameOpt()}};
   $('#vsel').onchange=e=>{customVoice=e.target.value;store.set('voiceuri',customVoice)};
   $('#vtest').onclick=()=>speak(`Olá! Eu sou ${PG.a} ${PG.n}. Vamos viajar por Portugal!`);
-  $('#retut').onclick=()=>showTutorial(true);
   $('#par').onclick=parentGate;
   const pc=$('#pipch');if(pc)pc.onclick=startChallenges;
   $('#ward').onclick=()=>wardrobe(home);
@@ -5731,7 +5729,6 @@ function showTutorial(){
 }
 
 home();
-if(!store.get('tutdone',false))setTimeout(showTutorial,450);
 if(window.PWA_BUILD&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{})}
 
 </script>
