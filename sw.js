@@ -1,4 +1,4 @@
-const VERSION = 'ano6-v16';
+const VERSION = 'ano6-v17';
 
 const PRECACHE = [
   './',
@@ -6,6 +6,7 @@ const PRECACHE = [
   './manifest.webmanifest',
   './shared/profile.js',
   './shared/tests.js',
+  './shared/games.js',
   './shared/fonts/baloo2-latin.woff2',
   './shared/fonts/baloo2-latin-ext.woff2',
   './shared/fonts/lexend-latin.woff2',

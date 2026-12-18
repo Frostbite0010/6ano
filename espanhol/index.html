@@ -669,6 +669,7 @@ body.tour-open { padding-bottom: 300px; }
 <div id="toast-root" aria-live="polite"></div>
 <script src="../shared/profile.js"></script>
 <script src="../shared/tests.js"></script>
+<script src="../shared/games.js"></script>
 <script>
 'use strict';
 
@@ -2206,6 +2207,25 @@ function openEvidence(evIdx) {
    ========================================================== */
 function launchRewardGame(type) {
   const gameKey = V.lastRes ? V.lastRes.gameKey : `free:${todayKey()}`;
+  if (window.Ano6Games && window.Ano6Games.has(type)) {
+    window.Ano6Games.open({
+      gameId: type,
+      subject: 'espanhol',
+      onReward: (won) => {
+        S.gamePlayed[gameKey] = true;
+        S.coins += won;
+        S.gamesWon = (S.gamesWon || 0) + 1;
+        checkBadges();
+        saveState();
+        fanfare(3);
+        spawnConfetti(28);
+        if (V.lastRes) V.lastRes.canPlayGame = false;
+        render();
+        showToast(`🎉 +${won} moedas ganhas no jogo!`);
+      }
+    });
+    return;
+  }
   S.gamePlayed[gameKey] = true; saveState();
   V.screen = 'game'; V.gameType = type;
   if (type === 'mem') {
@@ -2896,12 +2916,12 @@ function renderResult() {
   if (r.canPlayGame) {
     html += `<div class="card soft center">
       <h3>🎁 Jogo de Prémio Desbloqueado!</h3>
-      <p class="muted">Sem temporizador, sem perder — escolhe o teu jogo (+5 🪙):</p>
-      <div class="row mt8">
+      <p class="muted">Sem temporizador, sem perder — escolhe o teu jogo (ganha +5 a +9 🪙):</p>
+      ${window.Ano6Games ? window.Ano6Games.pickerHtml('launchRewardGame') : `<div class="row mt8">
         <button class="big" onclick="launchRewardGame('mem')">🧩 Pares</button>
         <button class="big" onclick="launchRewardGame('balloon')">🎈 Balões</button>
         <button class="big" onclick="launchRewardGame('wheel')">🎡 Roda</button>
-      </div>
+      </div>`}
     </div>`;
   }
   html += `<div class="row mt12"><button class="big green" onclick="${V.unitId ? `openUnit('${V.unitId}')` : 'goHome()'}">Continuar →</button></div>`;
