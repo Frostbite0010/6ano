@@ -316,6 +316,40 @@
     return storeObj;
   }
 
+  function injectHubBackStyles() {
+    if (typeof document === 'undefined' || !document.head) return;
+    if (document.getElementById('ano6-hub-back-css')) return;
+    var st = document.createElement('style');
+    st.id = 'ano6-hub-back-css';
+    st.textContent =
+      '.hub-back{display:inline-flex;align-items:center;gap:7px;padding:4px 13px 4px 9px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--fg);font-family:var(--font-display,var(--display,"Baloo 2",system-ui,sans-serif));font-size:15px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 var(--line-dark,var(--line));transition:transform .12s ease,box-shadow .12s ease,border-color .15s ease}' +
+      '.hub-back:hover{border-color:var(--accent);transform:translateY(-1px)}' +
+      '.hub-back:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line-dark,var(--line))}' +
+      '.hub-back-chev{display:inline-flex;color:var(--accent);transition:transform .16s cubic-bezier(.22,1,.36,1)}' +
+      '.hub-back:hover .hub-back-chev{transform:translateX(-3px)}' +
+      '.hub-back-hex{display:inline-flex;flex-shrink:0}' +
+      '@media (max-width:440px){.hub-back{padding:4px 10px 4px 8px;gap:5px}.hub-back-lbl{display:none}}';
+    document.head.appendChild(st);
+  }
+
+  function hubBackBtnHtml(href) {
+    injectHubBackStyles();
+    var targetHref = href || '../';
+    return '<a class="hub-back" href="' + targetHref + '" aria-label="Voltar às disciplinas (6.º Ano)" title="Voltar às disciplinas (6.º Ano)">' +
+      '<span class="hub-back-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '<span class="hub-back-hex" aria-hidden="true"><svg viewBox="0 0 128 128" width="26" height="26">' +
+      '<line x1="69.3" y1="16.1" x2="102.9" y2="35.4" stroke="#218200" stroke-width="14" stroke-linecap="round"/>' +
+      '<line x1="108.2" y1="44.6" x2="108.2" y2="83.4" stroke="#0b827c" stroke-width="14" stroke-linecap="round"/>' +
+      '<line x1="102.9" y1="92.6" x2="69.3" y2="111.9" stroke="#0a76ba" stroke-width="14" stroke-linecap="round"/>' +
+      '<line x1="58.7" y1="111.9" x2="25.1" y2="92.6" stroke="#d1176b" stroke-width="14" stroke-linecap="round"/>' +
+      '<line x1="19.8" y1="83.4" x2="19.8" y2="44.6" stroke="#7c3aed" stroke-width="14" stroke-linecap="round"/>' +
+      '<line x1="25.1" y1="35.4" x2="58.7" y2="16.1" stroke="#c94706" stroke-width="14" stroke-linecap="round"/>' +
+      '<text x="64" y="81" text-anchor="middle" font-family="\'Baloo 2\',\'Trebuchet MS\',sans-serif" font-weight="800" font-size="52" fill="currentColor">6.º</text>' +
+      '</svg></span>' +
+      '<span class="hub-back-lbl">Início</span>' +
+      '</a>';
+  }
+
   applyDom();
 
   window.Ano6Profile = {
@@ -325,6 +359,7 @@
     isDark: isDark,
     applyDom: applyDom,
     getSubjectStats: getSubjectStats,
-    wrapStore: wrapStore
+    wrapStore: wrapStore,
+    hubBackBtnHtml: hubBackBtnHtml
   };
 })();

@@ -3870,7 +3870,7 @@ const greetHtml=()=>`Olá${hiName()}! Sou ${PG.a} <b>${PG.n}</b>. Escolhe uma é
 function renderTopChips(showBack){
   const sk=streakNow(),got=BADGES.filter(b=>BG[b.id]).length,dark=isDarkTheme();
   return `<div class="topbar">
-    ${showBack?`<button class="sm-btn" id="bk">← Voltar</button>`:'<a class="sm-btn" href="../" style="text-decoration:none" aria-label="Voltar às disciplinas">← 6.º Ano</a>'}
+    ${showBack?`<button class="sm-btn" id="bk">← Voltar</button>`:(window.Ano6Profile&&window.Ano6Profile.hubBackBtnHtml?window.Ano6Profile.hubBackBtnHtml('../'):'<a class="sm-btn" href="../" style="text-decoration:none" aria-label="Voltar às disciplinas">← 6.º Ano</a>')}
     <div class="chips">
       <button class="chip chip-btn ${sk.today?'on':''}" id="hstk" title="Dias seguidos e escudos" aria-label="${sk.count} ${sk.count===1?'dia seguido':'dias seguidos'}">${iconSVG(sk.today||sk.count>0?'flame':'flameoff',18)} <span>${sk.count}d</span>${STK.shields?` ${iconSVG('shield',18)} <span>${STK.shields}</span>`:''}</button>
       <button class="chip chip-btn" id="hcoin" title="Moedas" aria-label="${coins} moedas">${iconSVG('coin',18)} <span>${coins}</span></button>

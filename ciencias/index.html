@@ -2810,7 +2810,7 @@ function showStreakToast() {
 function renderTopChips(showBack, backFn = 'goHome()') {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   return `<div class="topbar">
-    ${showBack ? `<button class="sm-btn" onclick="${backFn}">← Voltar</button>` : '<a class="sm-btn" href="../" style="text-decoration:none" aria-label="Voltar às disciplinas">← 6.º Ano</a>'}
+    ${showBack ? `<button class="sm-btn" onclick="${backFn}">← Voltar</button>` : (window.Ano6Profile && window.Ano6Profile.hubBackBtnHtml ? window.Ano6Profile.hubBackBtnHtml('../') : '<a class="sm-btn" href="../" style="text-decoration:none" aria-label="Voltar às disciplinas">← 6.º Ano</a>')}
     <div class="chips">
       <button type="button" class="chip chip-btn" onclick="showStreakToast()" title="Dias seguidos e escudos">${iconSVG('flame', 18)} <span>${S.streak}d</span> ${S.shields ? `${iconSVG('shield', 18)} <span>${S.shields}</span>` : ''}</button>
       <button type="button" class="chip chip-btn" onclick="V.screen='wardrobe';V.confirmBuyId=null;render()" title="Abrir Guarda-roupa">${iconSVG('coin', 18)} <span id="coinVal">${S.coins}</span></button>

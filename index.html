@@ -981,13 +981,11 @@ function render() {
 
   app.innerHTML = `
     <div class="topbar">
-      <div class="brand-pill">
-        <span class="brand-dot">${logoSVG(dark, 28, true)}</span>
-        <span>6.º Ano</span>
-      </div>
       <div class="chips">
         <span class="chip" title="Total de estrelas nas disciplinas">${iconSVG('star', 18)} <span>${totalStars}</span></span>
         <span class="chip" title="Melhor sequência de dias">${iconSVG('flame', 18)} <span>${bestStreak}d</span></span>
+      </div>
+      <div class="chips">
         <button type="button" class="chip chip-btn" id="tourBtn" title="Ver tutorial do Pip" aria-label="Ver tutorial do Pip">${iconSVG('help', 18)}</button>
         <button type="button" class="chip chip-btn" id="themeBtn" aria-label="${dark ? 'Mudar para modo claro' : 'Mudar para modo escuro'}">${iconSVG(dark ? 'sun' : 'moon', 18)}</button>
       </div>
@@ -996,7 +994,6 @@ function render() {
     <div class="card hero">
       <div class="hero-badge" aria-hidden="true">${logoSVG(dark, 88)}</div>
       <div class="hero-info">
-        <span class="pill">Estudo Calmo &amp; Offline</span>
         <h1 id="heroHello">${hello}</h1>
         <p>Escolhe a disciplina que queres praticar hoje — sem pressas e sem temporizadores.</p>
         <div class="name-inline">
@@ -1335,7 +1332,7 @@ function showHubTutorial() {
       d: 'Cada disciplina tem um amigo para estudar contigo. Toca em qualquer cartão para entrar:'
     },
     {
-      sel: '.topbar .chips',
+      sel: '.topbar',
       t: 'Estrelas, dias seguidos e tema',
       d: 'Aqui em cima vês o total de estrelas que já ganhaste, a tua melhor sequência de dias e o botão 🌙 / ☀️ para alternar entre modo escuro e modo claro.'
     },
