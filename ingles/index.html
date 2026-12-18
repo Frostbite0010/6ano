@@ -1185,6 +1185,8 @@ textarea.field { font-size: 19px; line-height: 1.6; min-height: 150px; resize: v
 .lwhat .lst b { color: var(--green-ink); } .ltrick .lst b { color: var(--accent-ink); } .lwarn .lst b { color: var(--try); }
 .lfig { display: flex; justify-content: center; color: var(--fg); }
 .lfig svg { width: min(260px, 80%); height: auto; }
+.vis-box { background: var(--bg); border: 2px solid var(--line); border-radius: 16px; padding: 12px; margin: 10px 0; display: flex; justify-content: center; align-items: center; overflow-x: auto; color: var(--fg); }
+.vis-box svg { max-width: 100%; height: auto; display: block; }
 .lrows { display: flex; flex-direction: column; gap: 9px; }
 .lrow { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 10px 10px 10px 14px; }
 .lrow .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -1632,6 +1634,7 @@ body.tour-open { padding-bottom: 300px; }
 <script src="../shared/profile.js"></script>
 <script src="../shared/tests.js"></script>
 <script src="../shared/games.js"></script>
+<script src="../shared/illus-ingles.js"></script>
 <script>
 
 window.PWA_BUILD=true;
@@ -4359,23 +4362,25 @@ Object.assign(LESSONS,{
 
 const plain=h=>h.replace(/<s>.*?<\/s>/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 function lessonWords(s){return [...(s.intro.html||'').matchAll(/<div class="w"><b>(.*?)<\/b><i>(.*?)<\/i><\/div>/g)].map(m=>[m[1],m[2]])}
-function lessonStep(st,s,L){
+function lessonStep(st,s,L,lesKey,stepIdx){
   if(st.check){const c=st.check;return `<div class="lstep"><h3>Vamos ver?</h3><p class="lwhat">Uma pergunta rápida. Não conta para as estrelas.</p>
     <div class="lq"><p class="lqq">${c.q.replace(/(\S+ <span class="gap"><\/span>\S*|\S*<span class="gap"><\/span>\S*)/,'<span style="white-space:nowrap">$1</span>')}</p><p class="sub">${c.pt}</p></div>
     <div class="opts">${c.o.map((o,k)=>`<div class="opt-wrap"><button class="opt lopt" data-k="${k}"><span class="k">${k+1}</span><span>${o}</span></button></div>`).join('')}</div><div id="lfb"></div>
     ${L.howto?`<p class="sub lhow">${L.howto}</p>`:''}</div>`}
+  const illName=stepIdx===0&&window.InglesIllus&&lesKey?window.InglesIllus.FOR_LESSON[lesKey]:'';
+  const illHtml=illName&&window.InglesIllus[illName]?window.InglesIllus[illName]():'';
   const fig=st.fig?`<div class="lfig"><svg viewBox="0 0 120 70" aria-hidden="true">${LF[st.fig]}</svg></div>`:'';
   const form=st.formula?`<div class="lform"><div class="formula">${st.formula.map(([w,k])=>`<span class="f-${k}">${w}</span>`).join('')}</div>
     <div class="flegend">${[...new Set(st.formula.map(x=>x[1]))].filter(k=>k!=='r').map(k=>`<span><i class="f-${k}"></i>${FKIND[k]||st.formula.filter(x=>x[1]===k).map(x=>x[0]).join(' / ')}</span>`).join('')}</div></div>`:'';
   const words=st.words?`<div class="wgrid lwords">${lessonWords(s).map(([e,p])=>`<button class="w" data-say="${e.replace(/"/g,'&quot;')}"><b>${e}</b><i>${p}</i></button>`).join('')}</div>`:'';
   const rows=st.rows?`<div class="lrows">${st.rows.map(([e,p,sym,f])=>`<div class="lrow">${f?`<span class="lmini"><svg viewBox="0 0 120 70" aria-hidden="true">${LF[f]}</svg></span>`:sym?`<span class="lsym${sym.length>2&&sym[0]!=='<'?' sm':''}">${sym}</span>`:''}
     <span class="tx"><span class="en">${e}</span><span class="pt">${p}</span></span><button class="lsay" data-say="${plain(e).replace(/"/g,'&quot;')}" aria-label="Ouvir">${SPK}</button></div>`).join('')}</div>`:'';
-  return `<div class="lstep"><h3>${st.t}</h3>${fig}${st.what?`<div class="lwhat">${st.what}</div>`:''}${form}${words}${rows}
+  return `<div class="lstep"><h3>${st.t}</h3>${illHtml}${fig}${st.what?`<div class="lwhat">${st.what}</div>`:''}${form}${words}${rows}
     ${st.trick?`<div class="lbox ltrick">${pip('happy',40)}<div><b class="bt">Truque ${PG.da} Pip</b><div>${st.trick}</div></div></div>`:''}
     ${st.warn?`<div class="lbox lwarn"><span class="lwi">!</span><div><b class="bt">Cuidado!</b><div>${st.warn}</div></div></div>`:''}</div>`;
 }
 function lessonIntro(L){
-  const s=S.sec,steps=[...L.steps,{check:L.check}];let i=0;
+  const s=S.sec,lesKey=S.unit.id+'|'+s.id,steps=[...L.steps,{check:L.check}];let i=0;
   const draw=()=>{const st=steps[i];
     app.innerHTML=`
     ${topBarHtml(true)}
@@ -4385,7 +4390,7 @@ function lessonIntro(L){
         <button type="button" class="sm-btn" id="skip">Saltar →</button>
       </div>
       <div class="ldots" aria-label="Passo ${i+1} de ${steps.length}">${steps.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}</div>
-      ${lessonStep(st,s,L)}
+      ${lessonStep(st,s,L,lesKey,i)}
       <div class="lnav">${i?'<button type="button" class="big sec-btn" id="pv" style="flex:0 0 auto;width:auto;padding-inline:16px">← Anterior</button>':''}${st.check?'':`<button type="button" class="big" id="nx">Seguinte →</button>`}</div>
     </div>`;
     bindTopBar(()=>unitMenu(S.unit.id));
@@ -4430,9 +4435,12 @@ function intro(){
 
 function ruleCheatHtml(sec,uid){
   if(!sec||sec.story||sec.listen||sec.vocab)return '';
-  const L=LESSONS[uid+'|'+sec.id];
+  const lesKey=uid+'|'+sec.id;
+  const L=LESSONS[lesKey];
   if(L){
-    return L.steps.map(st=>{
+    const illName=window.InglesIllus?window.InglesIllus.FOR_LESSON[lesKey]:'';
+    const illHtml=illName&&window.InglesIllus[illName]?window.InglesIllus[illName]():'';
+    return illHtml+L.steps.map(st=>{
       const form=st.formula?`<div class="formula">${st.formula.map(([w,k])=>`<span class="f-${k}">${w}</span>`).join('')}</div>`:'';
       const rows=st.rows?`<div class="lrows">${st.rows.slice(0,4).map(([e,p])=>`<div class="lrow"><span class="tx"><span class="en">${e}</span><span class="pt">${p}</span></span><button type="button" class="lsay" data-say="${plain(e).replace(/"/g,'&quot;')}" aria-label="Ouvir">${SPK}</button></div>`).join('')}</div>`:'';
       return `<div class="rule"><p class="t">${st.t}</p>${st.what?`<div>${st.what}</div>`:''}${form}${rows}${st.trick?`<p class="sub"><b>Truque:</b> ${st.trick}</p>`:''}</div>`;

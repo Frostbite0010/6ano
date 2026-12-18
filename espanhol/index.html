@@ -670,6 +670,7 @@ body.tour-open { padding-bottom: 300px; }
 <script src="../shared/profile.js"></script>
 <script src="../shared/tests.js"></script>
 <script src="../shared/games.js"></script>
+<script src="../shared/illus-espanhol.js"></script>
 <script>
 'use strict';
 
@@ -1140,15 +1141,15 @@ function svgGustar() {
 }
 
 function svgHayEsta() {
-  return `<div class="vis-box"><svg width="275" height="118" viewBox="0 0 275 118" aria-label="Diferença entre hay e está">
-    <rect x="10" y="12" width="122" height="94" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-    <text x="71" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">HAY (há / existe)</text>
-    <text x="71" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">+ un / una / dos / muchos</text>
-    <text x="71" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Hay un sofá en la sala.</text>
-    <rect x="143" y="12" width="122" height="94" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
-    <text x="204" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#075985">ESTÁ / ESTÁN</text>
-    <text x="204" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">+ el / la / mi / Paco</text>
-    <text x="204" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0c4a6e">El sofá está al lado.</text>
+  return `<div class="vis-box"><svg width="346" height="118" viewBox="0 0 346 118" aria-label="Diferença entre hay e está">
+    <rect x="10" y="12" width="156" height="94" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <text x="88" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">HAY (há / existe)</text>
+    <text x="88" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">+ un / una / dos / muchos</text>
+    <text x="88" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Hay un sofá en la sala.</text>
+    <rect x="180" y="12" width="156" height="94" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+    <text x="258" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985">ESTÁ / ESTÁN</text>
+    <text x="258" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">+ el / la / mi / Paco</text>
+    <text x="258" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">El sofá está al lado.</text>
   </svg></div>`;
 }
 
@@ -1213,8 +1214,8 @@ const UNITS = [
         id: 'u1_s1', ic: '🌍', en: 'Saudações, Pronúncia e Nombres', pt: 'Tú vs. Usted, letras ñ/j/ll e nacionalidades',
         rule: '<b>Tú</b> = informal (amigos). <b>Usted</b> = formal (adultos/desconhecidos, conjuga como 3.ª pessoa: <i>¿Cómo está usted?</i>). <b>Pontuação:</b> usa sempre <i>¿...?</i> e <i>¡...!</i> no início e fim!',
         slides: [
-          { pill: 'Alfabeto e Pronúncia', h: 'Os sons especiais do Espanhol', b: '• <b>¿...? e ¡...!</b> abrem perguntas e exclamações.<br>• <b>ñ</b> lê-se como <i>nh</i> (<i>España, año</i>); <b>ll</b> lê-se como <i>lh</i> ou <i>i</i> (<i>me llamo, calle</i>).<br>• <b>j</b> (e <i>ge/gi</i>) têm som forte na garganta (<i>jueves, colegio</i>).<br>• <b>z</b> e <i>ce/ci</i> fazem som interdental (como o "th" inglês ou s suave!).', say: 'Em espanhol abrimos sempre perguntas com o ponto de interrogação ao contrário e dizemos nh para o ene com til.' },
-          { pill: 'Tú vs. Usted & Nombres familiares', h: 'Tratamento, países e alcunhas tradicionais', b: '• Informal: <i>¿Cómo te llamas? — Me llamo Paco.</i><br>• Formal: <i>¿Cómo se llama usted?</i><br>• <b>Nacionalidades</b> (minúsculas!): <i>portugués / portuguesa, español / española, brasileño / brasileña.</i><br>• <b>Nombres familiares:</b> <i>Francisco → Paco / Pancho; José → Pepe; Dolores → Lola.</i>', say: 'Usamos tú com amigos e usted por cortesia. Lembra-te: Paco é Francisco e Pepe é José.' }
+          { pill: 'Alfabeto e Pronúncia', h: 'Os sons especiais do Espanhol', vis: EspanholIllus.soundsEs(), b: '• <b>¿...? e ¡...!</b> abrem perguntas e exclamações.<br>• <b>ñ</b> lê-se como <i>nh</i> (<i>España, año</i>); <b>ll</b> lê-se como <i>lh</i> ou <i>i</i> (<i>me llamo, calle</i>).<br>• <b>j</b> (e <i>ge/gi</i>) têm som forte na garganta (<i>jueves, colegio</i>).<br>• <b>z</b> e <i>ce/ci</i> fazem som interdental (como o "th" inglês ou s suave!).', say: 'Em espanhol abrimos sempre perguntas com o ponto de interrogação ao contrário e dizemos nh para o ene com til.' },
+          { pill: 'Tú vs. Usted & Nombres familiares', h: 'Tratamento, países e alcunhas tradicionais', vis: EspanholIllus.tuUsted(), b: '• Informal: <i>¿Cómo te llamas? — Me llamo Paco.</i><br>• Formal: <i>¿Cómo se llama usted?</i><br>• <b>Nacionalidades</b> (minúsculas!): <i>portugués / portuguesa, español / española, brasileño / brasileña.</i><br>• <b>Nombres familiares:</b> <i>Francisco → Paco / Pancho; José → Pepe; Dolores → Lola.</i>', say: 'Usamos tú com amigos e usted por cortesia. Lembra-te: Paco é Francisco e Pepe é José.' }
         ],
         qc: { q: 'Como perguntas formalmente a uma professora como se chama?', o: ['¿Cómo se llama usted?', '¿Cómo te llamas tú?', '¿Quién eres nosotros?'], a: 0, optLang: 'es-ES', ex: 'O tratamento formal usa <b>usted</b> e verbo na 3.ª pessoa: <b>¿Cómo se llama usted?</b>' },
         qs: [
@@ -1230,8 +1231,8 @@ const UNITS = [
         id: 'u1_s2', ic: '🏫', en: 'El Cole, Presente e Artigos', pt: 'Verbos -ar/-er/-ir, tener, ir, hay e contrações al/del',
         rule: '<b>Artigos definidos:</b> <i>el, la, los, las</i>. <b>Contrações (só há 2!):</b> <i>a + el = al</i>; <i>de + el = del</i> (nunca *da ou *na!). <b>Presente regular:</b> <i>hablo/hablas/habla</i>; <i>como/comes/come</i>; <i>vivo/vives/vive</i>.',
         slides: [
-          { pill: 'Artigos e Contrações', h: 'Apenas al e del!', b: '• Artigos: <i>el libro, la mesa, los chicos, las chicas.</i><br>• Em português contraímos tudo (<i>no, na, pelo, da</i>), mas em espanhol só existem <b>DUAS contrações</b>: <b>al</b> (<i>a + el</i>) e <b>del</b> (<i>de + el</i>).<br>• Para "na/no" dizemos separado: <b>en la / en el</b>!', say: 'Em espanhol só existem duas contrações: al e del. Para dizer na aula dizemos en la clase.' },
-          { pill: 'Presente de Indicativo', h: 'Falar, comer, viver e tener/ir', b: '• <i>yo habl<b>o</b> / tú habl<b>as</b> / él habl<b>a</b> / nosotros habl<b>amos</b> / vosotros habl<b>áis</b> / ellos habl<b>an</b>.</i><br>• <i>tener:</i> <b>tengo, tienes, tiene, tenemos, tenéis, tienen</b>.<br>• <i>ir:</i> <b>voy, vas, va, vamos, vais, van</b>.<br>• Disciplinas: <i>Lengua, Mates, Ciencias, Educación Física, Plástica.</i>', say: 'Lembra-te das irregularidades em yo tengo e yo voy no presente do indicativo.' }
+          { pill: 'Artigos e Contrações', h: 'Apenas al e del!', vis: EspanholIllus.articulosAlDel(), b: '• Artigos: <i>el libro, la mesa, los chicos, las chicas.</i><br>• Em português contraímos tudo (<i>no, na, pelo, da</i>), mas em espanhol só existem <b>DUAS contrações</b>: <b>al</b> (<i>a + el</i>) e <b>del</b> (<i>de + el</i>).<br>• Para "na/no" dizemos separado: <b>en la / en el</b>!', say: 'Em espanhol só existem duas contrações: al e del. Para dizer na aula dizemos en la clase.' },
+          { pill: 'Presente de Indicativo', h: 'Falar, comer, viver e tener/ir', vis: EspanholIllus.presenteEs(), b: '• <i>yo habl<b>o</b> / tú habl<b>as</b> / él habl<b>a</b> / nosotros habl<b>amos</b> / vosotros habl<b>áis</b> / ellos habl<b>an</b>.</i><br>• <i>tener:</i> <b>tengo, tienes, tiene, tenemos, tenéis, tienen</b>.<br>• <i>ir:</i> <b>voy, vas, va, vamos, vais, van</b>.<br>• Disciplinas: <i>Lengua, Mates, Ciencias, Educación Física, Plástica.</i>', say: 'Lembra-te das irregularidades em yo tengo e yo voy no presente do indicativo.' }
         ],
         qc: { q: 'Como dizes "na sala de aula" em espanhol?', o: ['en la clase', 'na clase', 'en al clase'], a: 0, optLang: 'es-ES', ex: 'Não existe contração com <i>en</i>! Diz-se sempre separado: <b>en la clase</b>.' },
         qs: [
@@ -1247,7 +1248,7 @@ const UNITS = [
         id: 'u1_s3', ic: '👨‍👩‍👧', en: 'Ser vs. Estar, Llevar e Comparativos', pt: 'Descrever amigos e família sem erros',
         rule: '<b>Ser:</b> identidade, caráter, nacionalidade (<i>Soy alto, es portugués</i>). <b>Estar:</b> estado passageiro e localização (<i>Estoy contento, Madrid está en España</i>). <b>Tener</b> (olhos/cabelo) vs. <b>Llevar</b> (roupa/óculos/barba).',
         slides: [
-          { pill: 'Ser, Estar, Tener e Llevar', h: 'Descrever pessoas como um nativo', b: '• <i>El pelo / los ojos</i> usa <b>TENER</b>: <i><b>Tiene</b> el pelo rizado y los ojos verdes.</i><br>• <i>Gafas / bigote / ropa</i> usa <b>LLEVAR</b>: <i>Paco <b>lleva</b> gafas doradas.</i><br>• Comparativos: <b>más</b> grande <b>que</b> / <b>tan</b> simpático <b>como</b> / <b>menos</b> tímido <b>que</b>.', say: 'Usamos tener para olhos e cabelo, llevar para roupa e óculos, e más que ou tan como para comparar.' }
+          { pill: 'Ser, Estar, Tener e Llevar', h: 'Descrever pessoas como um nativo', vis: EspanholIllus.serEstarLlevar(), b: '• <i>El pelo / los ojos</i> usa <b>TENER</b>: <i><b>Tiene</b> el pelo rizado y los ojos verdes.</i><br>• <i>Gafas / bigote / ropa</i> usa <b>LLEVAR</b>: <i>Paco <b>lleva</b> gafas doradas.</i><br>• Comparativos: <b>más</b> grande <b>que</b> / <b>tan</b> simpático <b>como</b> / <b>menos</b> tímido <b>que</b>.', say: 'Usamos tener para olhos e cabelo, llevar para roupa e óculos, e más que ou tan como para comparar.' }
         ],
         qc: { q: 'Como dizes "A minha amiga usa óculos" usando o verbo correto?', o: ['Mi amiga lleva gafas.', 'La mía amiga usa óculos.', 'Mi amiga es gafas.'], a: 0, optLang: 'es-ES', ex: 'Para roupa, óculos e acessórios usamos <b>llevar</b>: <b>Mi amiga lleva gafas</b>.' },
         qs: [
@@ -1261,6 +1262,7 @@ const UNITS = [
       {
         id: 'u1_read', ic: '📖', en: 'Lectura: El primer día en el cole', pt: 'Ouve o texto em espanhol e responde',
         lang: 'es-ES',
+        vis: EspanholIllus.storyCole(),
         story: [
           '¡Hola! Me llamo Sofía, soy portuguesa pero estudio en un colegio de Madrid.',
           'Tengo once años, el pelo castaño y los ojos verdes, y hoy llevo gafas nuevas.',
@@ -1350,7 +1352,7 @@ const UNITS = [
         rule: '<b>HAY</b> (com artigos indefinidos/números: <i>Hay dos sillas</i>). <b>ESTÁ/N</b> (definido/possessivo: <i>La silla está ahí</i>). <b>Ordinais antes de masc. sing.:</b> <i>primer, tercer</i> (sem -o!). <b>Demonstrativos:</b> <i>este (aqui), ese (aí), aquel (ali)</i> + neutros <i>esto, eso, aquello</i>.',
         slides: [
           { pill: 'Hay vs. Está(n)', h: 'Existência ou localização?', vis: svgHayEsta(), b: '• Usa <b>hay</b> (invariável!) com <i>un/una, unos/unas</i>, números ou sem artigo: <i>En mi cuarto <b>hay</b> una cama y dos estanterías.</i><br>• Usa <b>está / están</b> com <i>el/la/los/las</i>, <i>mi/tu</i> ou nomes próprios: <i><b>Mi</b> ordenador <b>está</b> sobre la mesa.</i>', say: 'Hay indica que algo existe; está indica onde se encontra algo específico.' },
-          { pill: 'Ordinais e Demonstrativos', h: 'Primer piso, tercer grado & este/ese/aquel', b: '• <b>Primero</b> e <b>tercero</b> perdem o <i>-o</i> antes de nome masculino singular: <i>el <b>primer</b> piso, el <b>tercer</b> cajón</i>.<br>• Demonstrativos: <b>este/esta</b> (perto de mim), <b>ese/esa</b> (perto de ti), <b>aquel/aquella</b> (longe dos dois). Neutros invariáveis: <b>esto, eso, aquello</b> (<i>¿Qué es esto?</i> — nunca *esto libro!).', say: 'Antes de nome masculino singular dizemos primer e tercer sem o no fim. Os demonstrativos neutros esto, eso e aquello nunca acompanham um nome.' }
+          { pill: 'Ordinais e Demonstrativos', h: 'Primer piso, tercer grado & este/ese/aquel', vis: EspanholIllus.ordDemo(), b: '• <b>Primero</b> e <b>tercero</b> perdem o <i>-o</i> antes de nome masculino singular: <i>el <b>primer</b> piso, el <b>tercer</b> cajón</i>.<br>• Demonstrativos: <b>este/esta</b> (perto de mim), <b>ese/esa</b> (perto de ti), <b>aquel/aquella</b> (longe dos dois). Neutros invariáveis: <b>esto, eso, aquello</b> (<i>¿Qué es esto?</i> — nunca *esto libro!).', say: 'Antes de nome masculino singular dizemos primer e tercer sem o no fim. Os demonstrativos neutros esto, eso e aquello nunca acompanham um nome.' }
         ],
         qc: { q: 'Completa: "<i>En el comedor ___ una mesa grande y seis sillas.</i>"', o: ['hay', 'están', 'es'], a: 0, optLang: 'es-ES', ex: 'Depois vem <i>una mesa</i> (indefinido) → usamos <b>hay</b>!' },
         qs: [
@@ -1379,6 +1381,7 @@ const UNITS = [
       {
         id: 'u2_read', ic: '📖', en: 'Lectura: Mi casa y el menú escolar', pt: 'Lê e ouve em espanhol',
         lang: 'es-ES',
+        vis: EspanholIllus.storyCasa(),
         story: [
           'Vivo en un piso luminoso con mis padres en el tercer piso de una calle tranquila.',
           'En mi dormitorio hay una cama azul, un escritorio y un armario al lado de la puerta.',
@@ -1452,8 +1455,8 @@ const UNITS = [
         id: 'u3_s1', ic: '👕', en: 'Ropa, Colores e En la tienda', pt: 'Ponerse vs. llevar, cores e frases úteis na loja',
         rule: '<b>Ponerse:</b> ação de vestir (<i>me pongo el abrigo</i>). <b>Llevar:</b> já estar vestido (<i>llevo un abrigo rojo</i>). <b>Cores:</b> <i>rojo</i> (vermelho!), <i>morado</i> (roxo!), <i>marrón</i> (castanho), <i>gris</i> (cinzento).',
         slides: [
-          { pill: 'Cores e Vestir', h: 'Atenção às cores "traiçoeiras"!', b: '• <b>Rojo</b> = vermelho (e <i>morado/lila</i> = roxo!).<br>• <b>Marrón</b> = castanho; <b>naranja</b> = cor de laranja; <b>gris</b> = cinzento.<br>• <b>Me pongo</b> la chaqueta (estou a vestir) vs. <b>Llevo</b> la chaqueta (já estou com ela vestida).', say: 'Atenção às cores: rojo é vermelho e morado é roxo.' },
-          { pill: 'Diálogo na Loja', h: 'Comprar roupa como um especialista', b: '• Dependiente: <i>¿Puedo ayudarle? / ¿Qué talla lleva?</i><br>• Cliente: <i>Busco una camiseta verde. ¿Cuánto cuesta? / ¿Puedo probármela?</i><br>• Decisão: <i>Me queda un poco grande. / ¡Me queda perfecta, me la llevo!</i>', say: 'Na loja perguntamos cuanto cuesta, que talla lleva e me la llevo quando queremos comprar.' }
+          { pill: 'Cores e Vestir', h: 'Atenção às cores "traiçoeiras"!', vis: EspanholIllus.ropaColores(), b: '• <b>Rojo</b> = vermelho (e <i>morado/lila</i> = roxo!).<br>• <b>Marrón</b> = castanho; <b>naranja</b> = cor de laranja; <b>gris</b> = cinzento.<br>• <b>Me pongo</b> la chaqueta (estou a vestir) vs. <b>Llevo</b> la chaqueta (já estou com ela vestida).', say: 'Atenção às cores: rojo é vermelho e morado é roxo.' },
+          { pill: 'Diálogo na Loja', h: 'Comprar roupa como um especialista', vis: EspanholIllus.enLaTienda(), b: '• Dependiente: <i>¿Puedo ayudarle? / ¿Qué talla lleva?</i><br>• Cliente: <i>Busco una camiseta verde. ¿Cuánto cuesta? / ¿Puedo probármela?</i><br>• Decisão: <i>Me queda un poco grande. / ¡Me queda perfecta, me la llevo!</i>', say: 'Na loja perguntamos cuanto cuesta, que talla lleva e me la llevo quando queremos comprar.' }
         ],
         qc: { q: 'Se queres dizer que levas uma mochila <b>roxa</b> às costas, que palavra usas?', o: ['morada', 'roja', 'gris'], a: 0, optLang: 'es-ES', ex: 'Roxo em espanhol é <b>morado / morada</b> (<i>rojo</i> é vermelho!).' },
         qs: [
@@ -1468,8 +1471,8 @@ const UNITS = [
         id: 'u3_s2', ic: '🗺️', en: 'Direcciones, Números e Pronomes lo/la/los/las', pt: 'Orientar-se na cidade e substituir o complemento direto',
         rule: '<b>Pronomes CD:</b> masc. sing. → <b>lo</b>; fem. sing. → <b>la</b>; masc. pl. → <b>los</b>; fem. pl. → <b>las</b> (vão <b>antes</b> do verbo conjugado: <i>¿Compras el vestido? → Sí, <b>lo</b> compro</i>). <b>Centenas:</b> <i>100 cien, 200 doscientos, 500 quinientos, 700 setecientos, 900 novecientos.</i>',
         slides: [
-          { pill: 'Pronomes de Complemento Direto', h: 'lo, la, los, las — antes do verbo!', b: 'Em espanhol não escrevemos *compro-o: o pronome vem <b>ANTES</b> do verbo conjugado!<br>• <i>¿Compras <b>el</b> abrigo? → Sí, <b>lo</b> compro.</i><br>• <i>¿Llevas <b>la</b> falda? → Sí, <b>la</b> llevo.</i><br>• <i>¿Ves <b>los</b> zapatos? → Sí, <b>los</b> veo.</i><br>• <i>¿Guardas <b>las</b> llaves? → Sí, <b>las</b> guardo.</i>', say: 'Os pronomes lo, la, los e las colocam-se antes do verbo conjugado, ao contrário do português.' },
-          { pill: 'Números 100–1000 & Direções', h: 'Andar na cidade e contar em grande', b: '• Direções: <i>Sigue todo recto</i> (vai em frente), <i>gira a la derecha / izquierda</i>, <i>cruza la plaza</i>.<br>• Números especiais: <b>cien</b> (100 exato), <b>ciento diez</b> (110), <b>quinientos</b> (500!), <b>setecientos</b> (700), <b>novecientos</b> (900), <b>mil</b> (1000).', say: 'Atenção aos números quinientos, setecientos e novecientos, e também à expressão sigue todo recto.' }
+          { pill: 'Pronomes de Complemento Direto', h: 'lo, la, los, las — antes do verbo!', vis: EspanholIllus.pronombresCD(), b: 'Em espanhol não escrevemos *compro-o: o pronome vem <b>ANTES</b> do verbo conjugado!<br>• <i>¿Compras <b>el</b> abrigo? → Sí, <b>lo</b> compro.</i><br>• <i>¿Llevas <b>la</b> falda? → Sí, <b>la</b> llevo.</i><br>• <i>¿Ves <b>los</b> zapatos? → Sí, <b>los</b> veo.</i><br>• <i>¿Guardas <b>las</b> llaves? → Sí, <b>las</b> guardo.</i>', say: 'Os pronomes lo, la, los e las colocam-se antes do verbo conjugado, ao contrário do português.' },
+          { pill: 'Números 100–1000 & Direções', h: 'Andar na cidade e contar em grande', vis: EspanholIllus.ciudadDirecciones(), b: '• Direções: <i>Sigue todo recto</i> (vai em frente), <i>gira a la derecha / izquierda</i>, <i>cruza la plaza</i>.<br>• Números especiais: <b>cien</b> (100 exato), <b>ciento diez</b> (110), <b>quinientos</b> (500!), <b>setecientos</b> (700), <b>novecientos</b> (900), <b>mil</b> (1000).', say: 'Atenção aos números quinientos, setecientos e novecientos, e também à expressão sigue todo recto.' }
         ],
         qc: { q: 'Responde substituindo pelo pronome CD: "<i>¿Tienes la mochila nueva? — Sí, ___ tengo.</i>"', o: ['la', 'lo', 'las'], a: 0, optLang: 'es-ES', ex: '<i>La mochila</i> (fem. sing.) → <b>la tengo</b>.' },
         qs: [
@@ -1483,6 +1486,7 @@ const UNITS = [
       {
         id: 'u3_read', ic: '📖', en: 'Lectura: De compras por el centro', pt: 'Lê o passeio pela cidade',
         lang: 'es-ES',
+        vis: EspanholIllus.storyCentro(),
         story: [
           'El sábado por la mañana, Pablo y su hermana Elena salen al centro comercial.',
           'Primero giran a la derecha junto a la panadería y siguen todo recto hasta la plaza.',
@@ -1556,8 +1560,8 @@ const UNITS = [
         id: 'u4_s1', ic: '🕒', en: 'Rutinas, Horas, Teléfono e Estar + Gerundio', pt: 'Que horas são, atender o telefone e ações no momento',
         rule: '<b>Horas:</b> <i>Es la una y media</i> (singular para 1h); <i>Son las tres y cuarto</i> (15m) / <i>menos diez</i> (50m). <b>Estar + gerúndio:</b> <i>-ando / -iendo / -yendo</i> (<i>Estoy leyendo, está comiendo</i>).',
         slides: [
-          { pill: 'Horas e Telefone', h: 'A marcar a hora e a atender chamadas', b: '• <b>1:00</b> → <i><b>Es</b> la una</i> (singular!). Todas as outras → <i><b>Son</b> las dos, las cinco y cuarto, las ocho menos veinte.</i><br>• <b>Al teléfono:</b> <i>¿Diga? / ¿Dígame?</i> (Estou?), <i>¿Está Lucas, por favor? — ¿De parte de quién? — Un momento, ahora se pone.</i>', say: 'Para a uma hora dizemos es la una no singular; para todas as outras dizemos son las.' },
-          { pill: 'Estar + Gerundio', h: 'O que estás a fazer agora mesmo?', b: 'Em português usamos <i>a + infinitivo</i> ("estou a estudar"), mas em espanhol usamos sempre <b>estar + gerúndio</b>:<br>• <i>hablar → estoy habl<b>ando</b></i><br>• <i>comer → estás com<b>iendo</b></i><br>• <i>leer → está le<b>yendo</b></i>; <i>dormir → durm<b>iendo</b></i>!', say: 'Em espanhol não dizemos estou a estudar, dizemos estoy estudiando com gerúndio.' }
+          { pill: 'Horas e Telefone', h: 'A marcar a hora e a atender chamadas', vis: EspanholIllus.horasTelefono(), b: '• <b>1:00</b> → <i><b>Es</b> la una</i> (singular!). Todas as outras → <i><b>Son</b> las dos, las cinco y cuarto, las ocho menos veinte.</i><br>• <b>Al teléfono:</b> <i>¿Diga? / ¿Dígame?</i> (Estou?), <i>¿Está Lucas, por favor? — ¿De parte de quién? — Un momento, ahora se pone.</i>', say: 'Para a uma hora dizemos es la una no singular; para todas as outras dizemos son las.' },
+          { pill: 'Estar + Gerundio', h: 'O que estás a fazer agora mesmo?', vis: EspanholIllus.estarGerundio(), b: 'Em português usamos <i>a + infinitivo</i> ("estou a estudar"), mas em espanhol usamos sempre <b>estar + gerúndio</b>:<br>• <i>hablar → estoy habl<b>ando</b></i><br>• <i>comer → estás com<b>iendo</b></i><br>• <i>leer → está le<b>yendo</b></i>; <i>dormir → durm<b>iendo</b></i>!', say: 'Em espanhol não dizemos estou a estudar, dizemos estoy estudiando com gerúndio.' }
         ],
         qc: { q: 'Como traduzes corretamente "<i>Estou a ler um livro divertido</i>"?', o: ['Estoy leyendo un libro divertido.', 'Estoy a leer un libro divertido.', 'Soy leyendo un libro.'], a: 0, optLang: 'es-ES', ex: 'Em espanhol usa-se <b>estar + gerúndio</b> (<i>leer → leyendo</i>).' },
         qs: [
@@ -1572,8 +1576,8 @@ const UNITS = [
         id: 'u4_s2', ic: '☀️', en: 'Pasado, Futuro con "ir a" e Clima', pt: 'Perfecto vs. Indefinido, planos de verão e estações',
         rule: '<b>Pret. Perfecto</b> (<i>he, has, ha, hemos... + participio</i>): com <i>hoy, esta semana, este mes</i>. <b>Pret. Indefinido</b> (<i>ayer jugué, fui, vi</i>): com <i>ayer, el año pasado, en 2024</i>. <b>Futuro:</b> <i>voy a + infinitivo</i>.',
         slides: [
-          { pill: 'Dois Passados em Espanhol', h: 'Hoy he jugado vs. Ayer jugué', b: '• Quando o tempo <b>ainda não acabou</b> (<i>hoy, esta mañana, este verano</i>) → <b>Pretérito Perfecto</b>: <i>Hoy <b>he ido</b> al parque. / Hemos <b>visto</b> la obra.</i><br>• Quando o momento está <b>terminado</b> (<i>ayer, el lunes pasado, el verano pasado</i>) → <b>Pretérito Indefinido</b>: <i>Ayer <b>fui</b> al cine; ella <b>estudió</b>.</i>', say: 'Usa he ido com hoy ou esta semana, e fui ou canté com ayer ou el año pasado.' },
-          { pill: 'Verano, Clima e Futuro Próximo', h: 'Planes e tempo meteorológico', b: '• Planos com <b>ir a + infinitivo</b>: <i>Este verano <b>voy a viajar</b> a Valencia.</i><br>• Clima: <b>hace sol, hace calor, hace frío, hace viento, llueve, nieva, está nublado</b>.<br>• Estações: <i>la primavera, el verano, el otoño, el invierno.</i>', say: 'Fazemos planos com voy a mais infinitivo e falamos do tempo com hace sol, llueve ou nieva.' }
+          { pill: 'Dois Passados em Espanhol', h: 'Hoy he jugado vs. Ayer jugué', vis: EspanholIllus.dosPasados(), b: '• Quando o tempo <b>ainda não acabou</b> (<i>hoy, esta mañana, este verano</i>) → <b>Pretérito Perfecto</b>: <i>Hoy <b>he ido</b> al parque. / Hemos <b>visto</b> la obra.</i><br>• Quando o momento está <b>terminado</b> (<i>ayer, el lunes pasado, el verano pasado</i>) → <b>Pretérito Indefinido</b>: <i>Ayer <b>fui</b> al cine; ella <b>estudió</b>.</i>', say: 'Usa he ido com hoy ou esta semana, e fui ou canté com ayer ou el año pasado.' },
+          { pill: 'Verano, Clima e Futuro Próximo', h: 'Planes e tempo meteorológico', vis: EspanholIllus.climaFuturo(), b: '• Planos com <b>ir a + infinitivo</b>: <i>Este verano <b>voy a viajar</b> a Valencia.</i><br>• Clima: <b>hace sol, hace calor, hace frío, hace viento, llueve, nieva, está nublado</b>.<br>• Estações: <i>la primavera, el verano, el otoño, el invierno.</i>', say: 'Fazemos planos com voy a mais infinitivo e falamos do tempo com hace sol, llueve ou nieva.' }
         ],
         qc: { q: 'Completa com o tempo certo para <b>Hoy</b>: "<i>Hoy ___ (comer, nosotros) paella deliciosa.</i>"', o: ['hemos comido', 'comimos ayer', 'vamos a comimos'], a: 0, optLang: 'es-ES', ex: 'Com <i>hoy</i> (tempo aberto) usa-se o Pretérito Perfecto: <b>hemos comido</b>.' },
         qs: [
@@ -1588,8 +1592,8 @@ const UNITS = [
         id: 'u4_s3', ic: '🃏', en: '¡Cuidado! Falsos Amigos (PT ↔ ES)', pt: 'Cartas interativas para nunca mais confundir!',
         rule: '<b>Falsos amigos</b> escrevem-se quase igual em português e espanhol, mas têm sentidos diferentes! Ex.: <i>exquisito = delicioso</i>; <i>largo = comprido</i>; <i>vaso = copo</i>; <i>pronto = em breve/cedo</i>; <i>aceite = óleo alimentar</i>; <i>tienda = loja</i>.',
         slides: [
-          { pill: 'Laboratório Interativo', h: 'Vira as cartas e ouve a pronúncia!', html: '<div id="labFalsos"></div>', b: 'Toca em cada carta acima para ouvir em espanhol e descobrir o verdadeiro significado em português!', say: 'Toca em cada carta para descobrir os falsos amigos mais famosos entre português e espanhol.' },
-          { pill: 'Mais Falsos Amigos', h: 'Não caias nestas armadilhas!', b: '• <b>El aceite</b> = óleo alimentar (azeite puro é <i>aceite de oliva</i>!).<br>• <b>La tienda</b> = loja (tenda de campismo é <i>tienda de campaña</i>).<br>• <b>Borrar</b> = apagar com borracha (borrar tinta é <i>manchar</i>).<br>• <b>Acordarse</b> = lembrar-se (acordar = <i>despertarse</i>!).', say: 'Lembra-te: acordarse significa lembrar-se, mientras acordar do sono diz-se despertarse.' }
+          { pill: 'Laboratório Interativo', h: 'Vira as cartas e ouve a pronúncia!', vis: EspanholIllus.falsosAmigos1(), html: '<div id="labFalsos"></div>', b: 'Toca em cada carta acima para ouvir em espanhol e descobrir o verdadeiro significado em português!', say: 'Toca em cada carta para descobrir os falsos amigos mais famosos entre português e espanhol.' },
+          { pill: 'Mais Falsos Amigos', h: 'Não caias nestas armadilhas!', vis: EspanholIllus.falsosAmigos2(), b: '• <b>El aceite</b> = óleo alimentar (azeite puro é <i>aceite de oliva</i>!).<br>• <b>La tienda</b> = loja (tenda de campismo é <i>tienda de campaña</i>).<br>• <b>Borrar</b> = apagar com borracha (borrar tinta é <i>manchar</i>).<br>• <b>Acordarse</b> = lembrar-se (acordar = <i>despertarse</i>!).', say: 'Lembra-te: acordarse significa lembrar-se, mientras acordar do sono diz-se despertarse.' }
         ],
         qc: { q: 'Se um espanhol disser "<i>¡Este pastel está exquisito!</i>", o que quer dizer?', o: ['Está delicioso / saboroso!', 'Está muito estranho e mau!', 'Está estragado!'], a: 0, ex: '<b>Exquisito</b> = delicioso! (Estranho = <i>raro/extraño</i>).' },
         qs: [
@@ -1604,6 +1608,7 @@ const UNITS = [
       {
         id: 'u4_read', ic: '📖', en: 'Lectura: Un sábado de verano', pt: 'Passado, futuro próximo e falsos amigos',
         lang: 'es-ES',
+        vis: EspanholIllus.storyVerano(),
         story: [
           'Hoy hace mucho sol y me he despertado pronto, a las ocho y media.',
           'Ayer por la tarde fui a una tienda del centro y compré un libro muy largo.',
@@ -2714,6 +2719,7 @@ function renderLesson() {
     html += `<div class="card">
       <span class="pill">📖 Leitura Interativa</span>
       <h2>${sec.en}</h2>
+      ${sec.vis || ''}
       <p class="muted">Toca em qualquer frase para a ouvir. Podes ativar o Foco de leitura!</p>
       <div class="row mb8">
         <button class="sm-btn ${V.storyPlaying ? 'on' : ''}" onclick="playAllStory()">${V.storyPlaying ? '⏹ Parar leitura' : '🔊 Ouvir tudo'}</button>
