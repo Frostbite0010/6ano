@@ -1188,7 +1188,7 @@ function svgFoodWheel() {
     ['Gorduras', 2, '#eab308']
   ];
   let acc = 0, paths = '', labels = '';
-  const cx = 135, cy = 110, R = 86;
+  const cx = 140, cy = 122, R = 84;
   segs.forEach(([name, pct, col]) => {
     const a1 = (acc / 100) * Math.PI * 2 - Math.PI / 2;
     acc += pct;
@@ -1198,11 +1198,11 @@ function svgFoodWheel() {
     const lg = pct > 50 ? 1 : 0;
     paths += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${R},${R} 0 ${lg} 1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${col}" stroke="#fff" stroke-width="2"/>`;
     const am = (a1 + a2) / 2;
-    const lr = pct >= 18 ? R * 0.65 : R + 22;
+    const lr = pct >= 18 ? R * 0.65 : R + 20;
     const lx = cx + lr * Math.cos(am), ly = cy + lr * Math.sin(am);
     labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${pct >= 18 ? 11.5 : 10}" font-weight="800" fill="${pct >= 18 ? '#fff' : 'currentColor'}">${pct}%</text>`;
   });
-  return `<div class="vis-box"><svg width="275" height="225" viewBox="0 0 275 225" aria-label="Roda dos Alimentos">
+  return `<div class="vis-box"><svg width="285" height="240" viewBox="0 0 285 240" aria-label="Roda dos Alimentos">
     ${paths}
     <circle cx="${cx}" cy="${cy}" r="24" fill="#0ea5a4" stroke="#fff" stroke-width="3"/>
     <text x="${cx}" y="${cy + 3}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Água</text>
@@ -1211,7 +1211,7 @@ function svgFoodWheel() {
 }
 
 function svgHealthyPlate() {
-  return `<div class="vis-box"><svg width="270" height="165" viewBox="0 0 270 165" aria-label="Prato equilibrado">
+  return `<div class="vis-box"><svg width="275" height="165" viewBox="0 0 275 165" aria-label="Prato equilibrado">
     <circle cx="95" cy="84" r="68" fill="#ffffff" stroke="#0f766e" stroke-width="4"/>
     <path d="M95,18 A66,66 0 0 0 95,150 Z" fill="#86efac"/>
     <path d="M95,18 A66,66 0 0 1 161,84 L95,84 Z" fill="#fca5a5"/>
@@ -1222,8 +1222,8 @@ function svgHealthyPlate() {
     <text x="124" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7f1d1d">Proteínas</text>
     <text x="124" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">25%</text>
     <text x="124" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Glícidos</text>
-    <rect x="195" y="48" width="42" height="58" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
-    <text x="216" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">Água</text>
+    <rect x="190" y="48" width="56" height="58" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+    <text x="218" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">Água</text>
   </svg></div>`;
 }
 
@@ -1268,29 +1268,29 @@ function svgBreathing(phase = 'in') {
 }
 
 function svgHeart() {
-  return `<div class="vis-box"><svg width="270" height="175" viewBox="0 0 270 175" aria-label="Coração humano">
-    <rect x="44" y="24" width="84" height="52" rx="14" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3"/>
-    <rect x="44" y="82" width="84" height="64" rx="16" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/>
-    <rect x="142" y="24" width="84" height="52" rx="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="3"/>
-    <rect x="142" y="82" width="84" height="64" rx="16" fill="#f87171" stroke="#b91c1c" stroke-width="3"/>
-    <rect x="130" y="20" width="10" height="130" rx="5" fill="#7c2d12"/>
-    <text x="86" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Aurícula Dir.</text>
-    <text x="86" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Ventrículo Dir.</text>
-    <text x="184" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">Aurícula Esq.</text>
-    <text x="184" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">Ventrículo Esq.</text>
-    <text x="86" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">Sangue venoso (CO₂)</text>
-    <text x="184" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">Sangue arterial (O₂)</text>
+  return `<div class="vis-box"><svg width="350" height="175" viewBox="0 0 350 175" aria-label="Coração humano">
+    <rect x="24" y="24" width="124" height="52" rx="14" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3"/>
+    <rect x="24" y="82" width="124" height="64" rx="16" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/>
+    <rect x="172" y="24" width="124" height="52" rx="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="3"/>
+    <rect x="172" y="82" width="124" height="64" rx="16" fill="#f87171" stroke="#b91c1c" stroke-width="3"/>
+    <rect x="155" y="20" width="10" height="130" rx="5" fill="#7c2d12"/>
+    <text x="86" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Aurícula Dir.</text>
+    <text x="86" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Ventrículo Dir.</text>
+    <text x="234" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7f1d1d">Aurícula Esq.</text>
+    <text x="234" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7f1d1d">Ventrículo Esq.</text>
+    <text x="84" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">Sangue venoso (CO₂)</text>
+    <text x="252" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">Sangue arterial (O₂)</text>
   </svg></div>`;
 }
 
 function svgBloodPie() {
-  return `<div class="vis-box"><svg width="265" height="90" viewBox="0 0 265 90" aria-label="Constituição do sangue">
-    <rect x="12" y="18" width="132" height="32" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
-    <rect x="146" y="18" width="104" height="32" rx="6" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
-    <rect x="250" y="18" width="6" height="32" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
-    <text x="78" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Plasma (55%)</text>
-    <text x="198" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Eritrócitos (45%)</text>
-    <text x="135" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Leucócitos e plaquetas: menos de 1%</text>
+  return `<div class="vis-box"><svg width="310" height="90" viewBox="0 0 310 90" aria-label="Constituição do sangue">
+    <rect x="12" y="18" width="150" height="32" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+    <rect x="166" y="18" width="124" height="32" rx="6" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+    <rect x="291" y="18" width="7" height="32" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="87" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Plasma (55%)</text>
+    <text x="228" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Eritrócitos (45%)</text>
+    <text x="155" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Leucócitos e plaquetas: menos de 1%</text>
   </svg></div>`;
 }
 

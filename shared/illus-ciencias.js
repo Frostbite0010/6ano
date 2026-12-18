@@ -156,44 +156,44 @@
   }
 
   function foodPreservation() {
-    return wrap(420, 185, 'Métodos de conservação dos alimentos e novos alimentos', `
-      <text x="210" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">CONSERVAÇÃO E CIÊNCIA DOS ALIMENTOS</text>
+    return wrap(468, 190, 'Métodos de conservação dos alimentos e novos alimentos', `
+      <text x="234" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">CONSERVAÇÃO E CIÊNCIA DOS ALIMENTOS</text>
 
-      <rect x="10" y="30" width="94" height="142" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-      <text x="57" y="58" text-anchor="middle" font-size="24">🧂</text>
-      <text x="57" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Salga e Fumo</text>
-      <text x="57" y="98" text-anchor="middle" font-size="9.5" font-weight="600" fill="#78350f">Retira a água</text>
-      <text x="57" y="112" text-anchor="middle" font-size="9.5" font-weight="600" fill="#78350f">para travar</text>
-      <text x="57" y="126" text-anchor="middle" font-size="9.5" font-weight="600" fill="#78350f">micróbios</text>
-      <rect x="20" y="140" width="74" height="20" rx="6" fill="#d97706"/>
-      <text x="57" y="154" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Ex: Bacalhau</text>
+      <rect x="8" y="30" width="107" height="148" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="61" y="58" text-anchor="middle" font-size="24">🧂</text>
+      <text x="61" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Salga e Fumo</text>
+      <text x="61" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#78350f">Retira a água</text>
+      <text x="61" y="112" text-anchor="middle" font-size="9" font-weight="600" fill="#78350f">para travar</text>
+      <text x="61" y="126" text-anchor="middle" font-size="9" font-weight="600" fill="#78350f">micróbios</text>
+      <rect x="15" y="142" width="93" height="22" rx="6" fill="#d97706"/>
+      <text x="61" y="157" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Ex: Bacalhau</text>
 
-      <rect x="112" y="30" width="94" height="142" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
-      <text x="159" y="58" text-anchor="middle" font-size="24">🥛</text>
-      <text x="159" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">Calor / Vácuo</text>
-      <text x="159" y="98" text-anchor="middle" font-size="9.5" font-weight="600" fill="#881337">Pasteurização</text>
-      <text x="159" y="112" text-anchor="middle" font-size="9.5" font-weight="600" fill="#881337">e embalagens</text>
-      <text x="159" y="126" text-anchor="middle" font-size="9.5" font-weight="600" fill="#881337">sem ar (Tetra Pak)</text>
-      <rect x="122" y="140" width="74" height="20" rx="6" fill="#be123c"/>
-      <text x="159" y="154" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Ex: Leite UHT</text>
+      <rect x="123" y="30" width="107" height="148" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+      <text x="176" y="58" text-anchor="middle" font-size="24">🥛</text>
+      <text x="176" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">Calor / Vácuo</text>
+      <text x="176" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#881337">Pasteurização</text>
+      <text x="176" y="112" text-anchor="middle" font-size="9" font-weight="600" fill="#881337">e embalagens</text>
+      <text x="176" y="126" text-anchor="middle" font-size="9" font-weight="600" fill="#881337">vácuo / Tetra Pak</text>
+      <rect x="130" y="142" width="93" height="22" rx="6" fill="#be123c"/>
+      <text x="176" y="157" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Ex: Leite UHT</text>
 
-      <rect x="214" y="30" width="94" height="142" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-      <text x="261" y="58" text-anchor="middle" font-size="24">❄️</text>
-      <text x="261" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">Frio Intenso</text>
-      <text x="261" y="98" text-anchor="middle" font-size="9.5" font-weight="600" fill="#075985">Refrigeração e</text>
-      <text x="261" y="112" text-anchor="middle" font-size="9.5" font-weight="600" fill="#075985">congelação</text>
-      <text x="261" y="126" text-anchor="middle" font-size="9.5" font-weight="600" fill="#075985">atrasam bactérias</text>
-      <rect x="224" y="140" width="74" height="20" rx="6" fill="#0369a1"/>
-      <text x="261" y="154" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">-18 °C</text>
+      <rect x="238" y="30" width="107" height="148" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="291" y="58" text-anchor="middle" font-size="24">❄️</text>
+      <text x="291" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">Frio Intenso</text>
+      <text x="291" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#075985">Refrigeração e</text>
+      <text x="291" y="112" text-anchor="middle" font-size="9" font-weight="600" fill="#075985">congelação</text>
+      <text x="291" y="126" text-anchor="middle" font-size="9" font-weight="600" fill="#075985">travando micróbios</text>
+      <rect x="245" y="142" width="93" height="22" rx="6" fill="#0369a1"/>
+      <text x="291" y="157" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">-18 °C</text>
 
-      <rect x="316" y="30" width="94" height="142" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-      <text x="363" y="58" text-anchor="middle" font-size="24">🔬</text>
-      <text x="363" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">Do Futuro</text>
-      <text x="363" y="98" text-anchor="middle" font-size="9.5" font-weight="600" fill="#4c1d95">Algas, insetos e</text>
-      <text x="363" y="112" text-anchor="middle" font-size="9.5" font-weight="600" fill="#4c1d95">carne cultivada</text>
-      <text x="363" y="126" text-anchor="middle" font-size="9.5" font-weight="600" fill="#4c1d95">em laboratório</text>
-      <rect x="326" y="140" width="74" height="20" rx="6" fill="#6d28d9"/>
-      <text x="363" y="154" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Sustentável</text>
+      <rect x="353" y="30" width="107" height="148" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+      <text x="406" y="58" text-anchor="middle" font-size="24">🔬</text>
+      <text x="406" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">Do Futuro</text>
+      <text x="406" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#4c1d95">Algas, insetos e</text>
+      <text x="406" y="112" text-anchor="middle" font-size="9" font-weight="600" fill="#4c1d95">carne cultivada</text>
+      <text x="406" y="126" text-anchor="middle" font-size="9" font-weight="600" fill="#4c1d95">em laboratório</text>
+      <rect x="360" y="142" width="93" height="22" rx="6" fill="#6d28d9"/>
+      <text x="406" y="157" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Sustentável</text>
     `);
   }
 
@@ -253,85 +253,82 @@
   }
 
   function digestionMechChem() {
-    return wrap(430, 195, 'Ações mecânicas e químicas na boca, estômago e duodeno', `
-      <text x="215" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">TRANSFORMAÇÃO AO LONGO DO TUBO</text>
+    return wrap(466, 195, 'Ações mecânicas e químicas na boca, estômago e duodeno', `
+      <text x="233" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">TRANSFORMAÇÃO AO LONGO DO TUBO</text>
 
       <!-- Stage 1: Boca -->
-      <rect x="8" y="30" width="124" height="152" rx="14" fill="#dcfaf7" stroke="#0d9488" stroke-width="2"/>
-      <text x="70" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">1. BOCA</text>
-      <text x="70" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">⚙️ Dentes + língua</text>
-      <text x="70" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">🧪 Saliva → amido</text>
-      <rect x="18" y="106" width="104" height="32" rx="9" fill="#0d9488"/>
-      <text x="70" y="121" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Bolo alimentar</text>
-      <text x="70" y="133" text-anchor="middle" font-size="9" font-weight="600" fill="#ccfbf1">glícidos simples</text>
-      <text x="70" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">Esófago empurra</text>
-      <text x="70" y="174" text-anchor="middle" font-size="9" font-weight="600" fill="#134e4a">(peristaltismo)</text>
+      <rect x="8" y="30" width="136" height="152" rx="14" fill="#dcfaf7" stroke="#0d9488" stroke-width="2"/>
+      <text x="76" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">1. BOCA</text>
+      <text x="76" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">⚙️ Dentes + língua</text>
+      <text x="76" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">🧪 Saliva → amido</text>
+      <rect x="16" y="106" width="120" height="32" rx="9" fill="#0d9488"/>
+      <text x="76" y="121" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Bolo alimentar</text>
+      <text x="76" y="133" text-anchor="middle" font-size="9" font-weight="600" fill="#ccfbf1">glícidos simples</text>
+      <text x="76" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">Esófago empurra</text>
+      <text x="76" y="174" text-anchor="middle" font-size="9" font-weight="600" fill="#134e4a">(peristaltismo)</text>
 
       <!-- Arrow 1->2 -->
-      <path d="M134 106 H150" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      <polygon points="154,106 146,101 146,111" fill="currentColor"/>
+      <path d="M146 106 H160" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="164,106 156,101 156,111" fill="currentColor"/>
 
       <!-- Stage 2: Estômago -->
-      <rect x="155" y="30" width="122" height="152" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-      <text x="216" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">2. ESTÔMAGO</text>
-      <text x="216" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">⚙️ Mistura muscular</text>
-      <text x="216" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">🧪 Suco gástrico</text>
-      <rect x="165" y="106" width="102" height="32" rx="9" fill="#d97706"/>
-      <text x="216" y="121" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Quimo</text>
-      <text x="216" y="133" text-anchor="middle" font-size="9" font-weight="600" fill="#fef3c7">digere prótidos</text>
-      <text x="216" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Massa semilíquida</text>
-      <text x="216" y="174" text-anchor="middle" font-size="9" font-weight="600" fill="#78350f">esbranquiçada</text>
+      <rect x="165" y="30" width="136" height="152" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="233" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">2. ESTÔMAGO</text>
+      <text x="233" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">⚙️ Mistura muscular</text>
+      <text x="233" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">🧪 Suco gástrico</text>
+      <rect x="173" y="106" width="120" height="32" rx="9" fill="#d97706"/>
+      <text x="233" y="121" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Quimo</text>
+      <text x="233" y="133" text-anchor="middle" font-size="9" font-weight="600" fill="#fef3c7">digere prótidos</text>
+      <text x="233" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Massa semilíquida</text>
+      <text x="233" y="174" text-anchor="middle" font-size="9" font-weight="600" fill="#78350f">esbranquiçada</text>
 
       <!-- Arrow 2->3 -->
-      <path d="M279 106 H295" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      <polygon points="299,106 291,101 291,111" fill="currentColor"/>
+      <path d="M303 106 H317" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="321,106 313,101 313,111" fill="currentColor"/>
 
       <!-- Stage 3: Duodeno -->
-      <rect x="300" y="30" width="122" height="152" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-      <text x="361" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">3. DUODENO</text>
-      <text x="361" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">🧪 Bílis ("detergente")</text>
-      <text x="361" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">🧪 Suco pancreático</text>
-      <rect x="310" y="106" width="102" height="32" rx="9" fill="#15803d"/>
-      <text x="361" y="121" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Quilo</text>
-      <text x="361" y="133" text-anchor="middle" font-size="9" font-weight="600" fill="#dcfce7">nutrientes simples</text>
-      <text x="361" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Pronto para a</text>
-      <text x="361" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">absorção!</text>
+      <rect x="322" y="30" width="136" height="152" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="390" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">3. DUODENO</text>
+      <text x="390" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">🧪 Bílis ("detergente")</text>
+      <text x="390" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">🧪 Suco pancreático</text>
+      <rect x="330" y="106" width="120" height="32" rx="9" fill="#15803d"/>
+      <text x="390" y="121" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Quilo</text>
+      <text x="390" y="133" text-anchor="middle" font-size="9" font-weight="600" fill="#dcfce7">nutrientes simples</text>
+      <text x="390" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Pronto para a</text>
+      <text x="390" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">absorção!</text>
     `);
   }
 
   function villiAbsorption() {
-    return wrap(430, 195, 'Vilosidades intestinais na absorção e função do intestino grosso', `
+    return wrap(460, 195, 'Vilosidades intestinais na absorção e função do intestino grosso', `
       <!-- Left: Villi cross-section -->
-      <rect x="8" y="10" width="246" height="175" rx="14" fill="#fef2f2" stroke="#f43f5e" stroke-width="2"/>
-      <text x="131" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">INTESTINO DELGADO: VILOSIDADES</text>
-      <!-- Finger-like villi -->
-      <path d="M22 145 V80 Q40 48 58 80 V130 Q74 138 90 130 V80 Q108 48 126 80 V130 Q142 138 158 130 V80 Q176 48 194 80 V145 Z"
+      <rect x="8" y="10" width="262" height="175" rx="14" fill="#fef2f2" stroke="#f43f5e" stroke-width="2"/>
+      <text x="139" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">INTESTINO DELGADO: VILOSIDADES</text>
+      <path d="M26 145 V80 Q44 48 62 80 V130 Q78 138 94 130 V80 Q112 48 130 80 V130 Q146 138 162 130 V80 Q180 48 198 80 V145 Z"
             fill="#fecdd3" stroke="#e11d48" stroke-width="2.5"/>
-      <!-- Capillary loops inside villi -->
-      <path d="M36 142 V84 Q40 66 44 84 V142" fill="none" stroke="#dc2626" stroke-width="3"/>
-      <path d="M104 142 V84 Q108 66 112 84 V142" fill="none" stroke="#2563eb" stroke-width="3"/>
-      <path d="M172 142 V84 Q176 66 180 84 V142" fill="none" stroke="#dc2626" stroke-width="3"/>
-      <!-- Nutrient dots entering -->
-      <circle cx="40" cy="50" r="4" fill="#16a34a"/>
-      <circle cx="108" cy="50" r="4" fill="#eab308"/>
-      <circle cx="176" cy="50" r="4" fill="#0ea5e9"/>
-      <path d="M40 56 V70 M108 56 V70 M176 56 V70" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
-      <text x="218" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">Sangue</text>
-      <text x="218" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">e Linfa</text>
-      <text x="131" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#881337">Mais área → maior absorção dos nutrientes!</text>
+      <path d="M40 142 V84 Q44 66 48 84 V142" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M108 142 V84 Q112 66 116 84 V142" fill="none" stroke="#2563eb" stroke-width="3"/>
+      <path d="M176 142 V84 Q180 66 184 84 V142" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <circle cx="44" cy="50" r="4" fill="#16a34a"/>
+      <circle cx="112" cy="50" r="4" fill="#eab308"/>
+      <circle cx="180" cy="50" r="4" fill="#0ea5e9"/>
+      <path d="M44 56 V70 M112 56 V70 M180 56 V70" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+      <text x="232" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">Sangue</text>
+      <text x="232" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">e Linfa</text>
+      <text x="139" y="165" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">Mais área → mais absorção dos nutrientes!</text>
 
       <!-- Right: Intestino Grosso -->
-      <rect x="264" y="10" width="158" height="175" rx="14" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
-      <text x="343" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">INTESTINO GROSSO</text>
-      <rect x="276" y="42" width="134" height="36" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
-      <text x="343" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">💧 Absorve água</text>
-      <text x="343" y="71" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0f766e">e sais minerais</text>
-      <rect x="276" y="86" width="134" height="36" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
-      <text x="343" y="101" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">🦠 Bactérias boas</text>
-      <text x="343" y="115" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0f766e">produzem vitaminas</text>
-      <rect x="276" y="130" width="134" height="40" rx="8" fill="#0f766e"/>
-      <text x="343" y="147" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Formam-se as fezes</text>
-      <text x="343" y="162" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ccfbf1">(~75% água + fibras)</text>
+      <rect x="280" y="10" width="172" height="175" rx="14" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+      <text x="366" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">INTESTINO GROSSO</text>
+      <rect x="292" y="42" width="148" height="36" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
+      <text x="366" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">💧 Absorve água</text>
+      <text x="366" y="71" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0f766e">e sais minerais</text>
+      <rect x="292" y="86" width="148" height="36" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
+      <text x="366" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">🦠 Bactérias boas</text>
+      <text x="366" y="115" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0f766e">produzem vitaminas</text>
+      <rect x="292" y="130" width="148" height="40" rx="8" fill="#0f766e"/>
+      <text x="366" y="147" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Formam-se as fezes</text>
+      <text x="366" y="162" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ccfbf1">(~75% água + fibras)</text>
     `);
   }
 
@@ -372,42 +369,43 @@
   }
 
   function animalDigestion() {
-    return wrap(430, 195, 'Comparação do sistema digestivo de uma ave granívora e de um ruminante', `
+    return wrap(466, 198, 'Comparação do sistema digestivo de uma ave granívora e de um ruminante', `
       <!-- Left: Ave Granívora -->
-      <rect x="8" y="10" width="202" height="175" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-      <text x="109" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">🐦 AVE GRANÍVORA</text>
-      <text x="109" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Sem dentes — come sementes</text>
-      <rect x="22" y="56" width="174" height="26" rx="7" fill="#ffffff" stroke="#f59e0b"/>
-      <text x="109" y="73" text-anchor="middle" font-size="10" font-weight="800" fill="#78350f">1. Bico → Papo (amolece)</text>
-      <rect x="22" y="88" width="174" height="26" rx="7" fill="#ffffff" stroke="#f59e0b"/>
-      <text x="109" y="105" text-anchor="middle" font-size="10" font-weight="800" fill="#78350f">2. Proventrículo (sucos)</text>
-      <rect x="22" y="120" width="174" height="30" rx="7" fill="#d97706"/>
-      <text x="109" y="139" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">3. Moela (tritura grãos!)</text>
-      <text x="109" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">→ Intestino → Cloaca</text>
+      <rect x="8" y="10" width="212" height="178" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="114" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">🐦 AVE GRANÍVORA</text>
+      <text x="114" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Sem dentes — come sementes</text>
+      <rect x="22" y="56" width="184" height="26" rx="7" fill="#ffffff" stroke="#f59e0b"/>
+      <text x="114" y="73" text-anchor="middle" font-size="10" font-weight="800" fill="#78350f">1. Bico → Papo (amolece)</text>
+      <rect x="22" y="88" width="184" height="26" rx="7" fill="#ffffff" stroke="#f59e0b"/>
+      <text x="114" y="105" text-anchor="middle" font-size="10" font-weight="800" fill="#78350f">2. Proventrículo (sucos)</text>
+      <rect x="22" y="120" width="184" height="30" rx="7" fill="#d97706"/>
+      <text x="114" y="139" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">3. Moela (tritura grãos!)</text>
+      <text x="114" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">→ Intestino → Cloaca</text>
 
       <!-- Right: Ruminante -->
-      <rect x="220" y="10" width="202" height="175" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-      <text x="321" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">🐄 RUMINANTE (4 partes)</text>
-      <text x="321" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Erva rica em fibras difíceis</text>
-      <!-- 4 chambers grid -->
-      <rect x="234" y="58" width="82" height="36" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-      <text x="275" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">1. Pança</text>
-      <text x="275" y="88" text-anchor="middle" font-size="9" font-weight="600" fill="#166534">bactérias</text>
+      <rect x="230" y="10" width="228" height="178" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="344" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">🐄 RUMINANTE (4 partes)</text>
+      <text x="344" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Erva rica em fibras difíceis</text>
 
-      <rect x="326" y="58" width="82" height="36" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-      <text x="367" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">2. Barrete</text>
-      <text x="367" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#d97706">↺ volta à boca!</text>
+      <rect x="240" y="56" width="98" height="38" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="289" y="73" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">1. Pança</text>
+      <text x="289" y="87" text-anchor="middle" font-size="9" font-weight="600" fill="#166534">bactérias</text>
 
-      <rect x="234" y="114" width="82" height="36" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-      <text x="275" y="131" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">3. Folhoso</text>
-      <text x="275" y="144" text-anchor="middle" font-size="9" font-weight="600" fill="#166534">absorve água</text>
+      <rect x="350" y="56" width="98" height="38" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="399" y="73" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">2. Barrete</text>
+      <text x="399" y="87" text-anchor="middle" font-size="8.8" font-weight="800" fill="#d97706">↺ volta à boca</text>
 
-      <rect x="326" y="114" width="82" height="36" rx="8" fill="#15803d"/>
-      <text x="367" y="131" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">4. Coalheira</text>
-      <text x="367" y="144" text-anchor="middle" font-size="9" font-weight="600" fill="#dcfce7">suco gástrico</text>
+      <text x="344" y="109" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">⬆️ Ruminação: 2.ª mastigação ⬇️</text>
 
-      <text x="321" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">⬆️ Ruminação: 2.ª mastigação na boca ⬇️</text>
-      <text x="321" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">→ Intestino muito comprido</text>
+      <rect x="240" y="117" width="98" height="38" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="289" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">3. Folhoso</text>
+      <text x="289" y="148" text-anchor="middle" font-size="9" font-weight="600" fill="#166534">absorve água</text>
+
+      <rect x="350" y="117" width="98" height="38" rx="8" fill="#15803d"/>
+      <text x="399" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">4. Coalheira</text>
+      <text x="399" y="148" text-anchor="middle" font-size="9" font-weight="600" fill="#dcfce7">suco gástrico</text>
+
+      <text x="344" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">→ Intestino muito comprido</text>
     `);
   }
 
@@ -425,9 +423,9 @@
       <path d="M160 64 H188" stroke="#0891b2" stroke-width="3.5" stroke-linecap="round"/>
       <polygon points="194,64 184,58 184,70" fill="#0891b2"/>
 
-      <circle cx="220" cy="64" r="22" fill="#0e7490"/>
-      <text x="220" y="61" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Célula</text>
-      <text x="220" y="73" text-anchor="middle" font-size="11" fill="#fef08a">⚡</text>
+      <circle cx="220" cy="64" r="24" fill="#0e7490"/>
+      <text x="220" y="59" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Célula</text>
+      <text x="220" y="77" text-anchor="middle" font-size="11" fill="#fef08a">⚡</text>
 
       <path d="M246 64 H274" stroke="#0891b2" stroke-width="3.5" stroke-linecap="round"/>
       <polygon points="280,64 270,58 270,70" fill="#0891b2"/>
@@ -562,160 +560,161 @@
   }
 
   function lungHealth() {
-    return wrap(430, 185, 'Efeitos do tabaco nos pulmões e regras de higiene respiratória', `
+    return wrap(466, 185, 'Efeitos do tabaco nos pulmões e regras de higiene respiratória', `
       <!-- Left: Tobacco danger -->
-      <rect x="8" y="10" width="202" height="165" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
-      <text x="109" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">🚭 PERIGOS DO TABACO</text>
-      <rect x="20" y="42" width="178" height="32" rx="8" fill="#ffffff" stroke="#fca5a5"/>
-      <text x="109" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">~7000 substâncias químicas</text>
-      <text x="109" y="69" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">Nicotina (vício) + alcatrão + CO</text>
-      <rect x="20" y="82" width="178" height="36" rx="8" fill="#ffffff" stroke="#fca5a5"/>
-      <text x="109" y="97" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">DPOC e Cancro do pulmão</text>
-      <text x="109" y="111" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">Destrói alvéolos e cílios</text>
-      <rect x="20" y="126" width="178" height="36" rx="8" fill="#b91c1c"/>
-      <text x="109" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Asma e Pneumonia:</text>
-      <text x="109" y="155" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fee2e2">muco bloqueia a passagem de ar</text>
+      <rect x="8" y="10" width="222" height="165" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="119" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">🚭 PERIGOS DO TABACO</text>
+      <rect x="18" y="42" width="202" height="32" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+      <text x="119" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">~7000 substâncias químicas</text>
+      <text x="119" y="69" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">Nicotina (vício) + alcatrão + CO</text>
+      <rect x="18" y="82" width="202" height="36" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+      <text x="119" y="97" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">DPOC e Cancro do pulmão</text>
+      <text x="119" y="111" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">Destrói alvéolos e cílios</text>
+      <rect x="18" y="126" width="202" height="36" rx="8" fill="#b91c1c"/>
+      <text x="119" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Asma e Pneumonia:</text>
+      <text x="119" y="155" text-anchor="middle" font-size="9" font-weight="600" fill="#fee2e2">muco bloqueia a passagem de ar</text>
 
       <!-- Right: 4 protection shields -->
-      <rect x="220" y="10" width="202" height="165" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-      <text x="321" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">🛡️ PROTEGER OS PULMÕES</text>
-      <rect x="230" y="42" width="88" height="54" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-      <text x="274" y="64" text-anchor="middle" font-size="18">🪟</text>
-      <text x="274" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Arejar salas</text>
+      <rect x="240" y="10" width="218" height="165" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="349" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">🛡️ PROTEGER OS PULMÕES</text>
+      <rect x="250" y="42" width="95" height="54" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="297" y="64" text-anchor="middle" font-size="18">🪟</text>
+      <text x="297" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Arejar salas</text>
 
-      <rect x="324" y="42" width="88" height="54" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-      <text x="368" y="64" text-anchor="middle" font-size="18">🧼</text>
-      <text x="368" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Lavar mãos</text>
+      <rect x="353" y="42" width="95" height="54" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="400" y="64" text-anchor="middle" font-size="18">🧼</text>
+      <text x="400" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Lavar mãos</text>
 
-      <rect x="230" y="104" width="88" height="58" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-      <text x="274" y="126" text-anchor="middle" font-size="18">💪</text>
-      <text x="274" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Espirrar p/</text>
-      <text x="274" y="155" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">o braço</text>
+      <rect x="250" y="104" width="95" height="58" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="297" y="126" text-anchor="middle" font-size="18">💪</text>
+      <text x="297" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Espirrar p/</text>
+      <text x="297" y="155" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">o braço</text>
 
-      <rect x="324" y="104" width="88" height="58" rx="10" fill="#15803d"/>
-      <text x="368" y="126" text-anchor="middle" font-size="18">🏃</text>
-      <text x="368" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Ar limpo e</text>
-      <text x="368" y="155" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">exercício</text>
+      <rect x="353" y="104" width="95" height="58" rx="10" fill="#15803d"/>
+      <text x="400" y="126" text-anchor="middle" font-size="18">🏃</text>
+      <text x="400" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Ar limpo e</text>
+      <text x="400" y="155" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">exercício</text>
     `);
   }
 
   function animalRespiration() {
-    return wrap(430, 195, 'Os 4 tipos de respiração nos animais: pulmonar, branquial, traqueal e cutânea', `
-      <text x="215" y="17" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">4 TIPOS DE RESPIRAÇÃO NOS ANIMAIS</text>
+    return wrap(472, 198, 'Os 4 tipos de respiração nos animais: pulmonar, branquial, traqueal e cutânea', `
+      <text x="236" y="17" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">4 TIPOS DE RESPIRAÇÃO NOS ANIMAIS</text>
 
-      <rect x="10" y="28" width="200" height="74" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
-      <text x="36" y="64" font-size="26">🐬</text>
-      <text x="128" y="49" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">PULMONAR (pulmões)</text>
-      <text x="128" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">Mamíferos (até o golfinho!),</text>
-      <text x="128" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">aves, répteis e anfíbios</text>
+      <rect x="8" y="28" width="224" height="76" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+      <text x="32" y="69" text-anchor="middle" font-size="24">🐬</text>
+      <text x="142" y="49" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">PULMONAR (pulmões)</text>
+      <text x="142" y="66" text-anchor="middle" font-size="9.2" font-weight="700" fill="#881337">Mamíferos (até o golfinho),</text>
+      <text x="142" y="81" text-anchor="middle" font-size="9.2" font-weight="700" fill="#881337">aves, répteis e anfíbios</text>
 
-      <rect x="220" y="28" width="200" height="74" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-      <text x="244" y="64" font-size="26">🐟</text>
-      <text x="336" y="49" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">BRANQUIAL (brânquias)</text>
-      <text x="336" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#075985">Peixes (sob o opérculo),</text>
-      <text x="336" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#075985">caranguejos e polvos</text>
+      <rect x="240" y="28" width="224" height="76" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="264" y="69" text-anchor="middle" font-size="24">🐟</text>
+      <text x="374" y="49" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">BRANQUIAL (brânquias)</text>
+      <text x="374" y="66" text-anchor="middle" font-size="9.2" font-weight="700" fill="#075985">Peixes (sob o opérculo),</text>
+      <text x="374" y="81" text-anchor="middle" font-size="9.2" font-weight="700" fill="#075985">caranguejos e polvos</text>
 
-      <rect x="10" y="110" width="200" height="74" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-      <text x="36" y="146" font-size="26">🐝</text>
-      <text x="128" y="131" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">TRAQUEAL (traqueias)</text>
-      <text x="128" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Insetos: tubinhos levam</text>
-      <text x="128" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">o ar direto às células</text>
+      <rect x="8" y="112" width="224" height="76" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="32" y="153" text-anchor="middle" font-size="24">🐝</text>
+      <text x="142" y="133" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">TRAQUEAL (traqueias)</text>
+      <text x="142" y="150" text-anchor="middle" font-size="9.2" font-weight="700" fill="#78350f">Insetos: tubinhos levam</text>
+      <text x="142" y="165" text-anchor="middle" font-size="9.2" font-weight="700" fill="#78350f">o ar direto às células</text>
 
-      <rect x="220" y="110" width="200" height="74" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-      <text x="244" y="146" font-size="26">🐸</text>
-      <text x="336" y="131" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">CUTÂNEA (pele húmida)</text>
-      <text x="336" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Rãs, salamandras e</text>
-      <text x="336" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">minhocas (trocas na pele)</text>
+      <rect x="240" y="112" width="224" height="76" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="264" y="153" text-anchor="middle" font-size="24">🐸</text>
+      <text x="374" y="133" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">CUTÂNEA (pele húmida)</text>
+      <text x="374" y="150" text-anchor="middle" font-size="9.2" font-weight="700" fill="#166534">Rãs, salamandras e</text>
+      <text x="374" y="165" text-anchor="middle" font-size="9.2" font-weight="700" fill="#166534">minhocas (trocas na pele)</text>
     `);
   }
 
   /* ==================== UNIDADE D: SISTEMA CARDIOVASCULAR ==================== */
 
   function heartValvesVessels() {
-    return wrap(430, 198, 'Válvulas cardíacas e comparação entre artéria, veia e capilar', `
+    return wrap(472, 206, 'Válvulas cardíacas e comparação entre artéria, veia e capilar', `
       <!-- Left: Valve one-way gate -->
-      <rect x="8" y="10" width="166" height="178" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
-      <text x="91" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#881337">🚪 VÁLVULAS</text>
-      <rect x="30" y="42" width="122" height="36" rx="10" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5"/>
-      <text x="91" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Aurícula (recebe)</text>
-      <!-- Valve flaps -->
-      <path d="M56 80 L84 96 M126 80 L98 96" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
-      <path d="M91 78 V106" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
-      <polygon points="91,111 85,102 97,102" fill="#15803d"/>
-      <rect x="30" y="112" width="122" height="40" rx="10" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
-      <text x="91" y="130" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Ventrículo</text>
-      <text x="91" y="144" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff1f2">bombeia com força</text>
-      <text x="91" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9f1239">Sentido único: não recua!</text>
+      <rect x="8" y="10" width="168" height="186" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+      <text x="92" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#881337">🚪 VÁLVULAS</text>
+      <rect x="26" y="42" width="132" height="36" rx="10" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5"/>
+      <text x="92" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Aurícula (recebe)</text>
+      <path d="M56 80 L84 96 M128 80 L100 96" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M92 78 V106" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="92,111 86,102 98,102" fill="#15803d"/>
+      <rect x="26" y="112" width="132" height="42" rx="10" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
+      <text x="92" y="131" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Ventrículo</text>
+      <text x="92" y="145" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff1f2">bombeia com força</text>
+      <text x="92" y="178" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9f1239">Sentido único: não recua!</text>
 
       <!-- Right: 3 Vessels comparison -->
-      <rect x="184" y="10" width="238" height="178" rx="14" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
-      <text x="303" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">🩸 3 TIPOS DE VASOS</text>
+      <rect x="186" y="10" width="278" height="186" rx="14" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+      <text x="325" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">🩸 3 TIPOS DE VASOS</text>
 
       <!-- Artery -->
       <circle cx="218" cy="64" r="18" fill="#dc2626"/>
       <circle cx="218" cy="64" r="8" fill="#fecaca"/>
-      <text x="246" y="58" font-size="11" font-weight="800" fill="#991b1b">Artéria (sai do coração)</text>
-      <text x="246" y="73" font-size="9.5" font-weight="600" fill="#334155">Parede espessa e elástica (alta pressão)</text>
+      <text x="246" y="55" font-size="11" font-weight="800" fill="#991b1b">Artéria (sai do coração)</text>
+      <text x="246" y="69" font-size="9.5" font-weight="600" fill="#334155">Parede espessa e elástica</text>
+      <text x="246" y="82" font-size="9" font-weight="600" fill="#64748b">(aguenta alta pressão)</text>
 
       <!-- Vein -->
-      <circle cx="218" cy="114" r="18" fill="#2563eb"/>
-      <circle cx="218" cy="114" r="13" fill="#dbeafe"/>
-      <path d="M210 110 L218 117 L226 110" fill="none" stroke="#1e40af" stroke-width="2"/>
-      <text x="246" y="108" font-size="11" font-weight="800" fill="#1e40af">Veia (volta ao coração)</text>
-      <text x="246" y="123" font-size="9.5" font-weight="600" fill="#334155">Parede fina + válvulas internas</text>
+      <circle cx="218" cy="118" r="18" fill="#2563eb"/>
+      <circle cx="218" cy="118" r="13" fill="#dbeafe"/>
+      <path d="M210 114 L218 121 L226 114" fill="none" stroke="#1e40af" stroke-width="2"/>
+      <text x="246" y="110" font-size="11" font-weight="800" fill="#1e40af">Veia (volta ao coração)</text>
+      <text x="246" y="124" font-size="9.5" font-weight="600" fill="#334155">Parede fina + válvulas internas</text>
 
       <!-- Capillary -->
-      <circle cx="218" cy="158" r="10" fill="#a855f7"/>
-      <circle cx="218" cy="158" r="7" fill="#f3e8ff"/>
-      <text x="246" y="153" font-size="11" font-weight="800" fill="#6b21a8">Capilar (microscópico)</text>
-      <text x="246" y="168" font-size="9.5" font-weight="600" fill="#334155">1 camada de células: trocas c/ células</text>
+      <circle cx="218" cy="164" r="10" fill="#a855f7"/>
+      <circle cx="218" cy="164" r="7" fill="#f3e8ff"/>
+      <text x="246" y="156" font-size="11" font-weight="800" fill="#6b21a8">Capilar (microscópico)</text>
+      <text x="246" y="170" font-size="9.5" font-weight="600" fill="#334155">1 só camada de células:</text>
+      <text x="246" y="183" font-size="9" font-weight="600" fill="#64748b">trocas com as células</text>
     `);
   }
 
   function doubleCirculation() {
-    return wrap(460, 236, 'Dupla circulação pulmonar e sistémica e as 3 fases do ciclo cardíaco', `
+    return wrap(470, 236, 'Dupla circulação pulmonar e sistémica e as 3 fases do ciclo cardíaco', `
       <!-- Top: Lungs -->
-      <rect x="148" y="8" width="164" height="34" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-      <text x="230" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">🫁 PULMÕES (ganha O₂)</text>
+      <rect x="148" y="8" width="174" height="34" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="235" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">🫁 PULMÕES (ganha O₂)</text>
 
       <!-- Center: Heart -->
-      <rect x="165" y="66" width="65" height="58" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
-      <rect x="230" y="66" width="65" height="58" rx="8" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
-      <text x="197" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">AD</text>
-      <text x="197" y="112" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">VD</text>
-      <text x="263" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">AE</text>
-      <text x="263" y="112" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">VE</text>
+      <rect x="170" y="66" width="65" height="58" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+      <rect x="235" y="66" width="65" height="58" rx="8" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
+      <text x="202" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">AD</text>
+      <text x="202" y="112" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">VD</text>
+      <text x="268" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">AE</text>
+      <text x="268" y="112" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">VE</text>
 
       <!-- Bottom: Body -->
-      <rect x="135" y="146" width="190" height="34" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-      <text x="230" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">🧬 RESTO DO CORPO (deixa O₂)</text>
+      <rect x="128" y="146" width="214" height="34" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="235" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">🧬 RESTO DO CORPO (deixa O₂)</text>
 
-      <!-- Pulmonary loop: Left (VD -> Pulmões) & Right (Pulmões -> AE) kept completely outside text zones -->
-      <path d="M165 108 H114 V25 H143" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Pulmonary loop -->
+      <path d="M170 108 H114 V25 H143" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       <polygon points="148,25 140,20 140,30" fill="#2563eb"/>
-      <path d="M312 25 H346 V82 H299" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="295,82 303,77 303,87" fill="#dc2626"/>
+      <path d="M322 25 H354 V82 H304" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="300,82 308,77 308,87" fill="#dc2626"/>
 
       <text x="58" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#3b82f6">Pequena circ.</text>
       <text x="58" y="67" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3b82f6">(Pulmonar)</text>
-      <text x="404" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#ef4444">Volta c/ O₂</text>
-      <text x="404" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ef4444">(V. Pulmonares)</text>
+      <text x="412" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#ef4444">Volta c/ O₂</text>
+      <text x="412" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ef4444">(V. Pulmonares)</text>
 
-      <!-- Systemic loop: Right (VE -> Corpo) & Left (Corpo -> AD) -->
-      <path d="M295 108 H346 V163 H329" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="325,163 333,158 333,168" fill="#dc2626"/>
-      <path d="M135 163 H102 V82 H161" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="165,82 157,77 157,87" fill="#2563eb"/>
+      <!-- Systemic loop -->
+      <path d="M300 108 H354 V163 H346" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="342,163 350,158 350,168" fill="#dc2626"/>
+      <path d="M128 163 H102 V82 H166" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="170,82 162,77 162,87" fill="#2563eb"/>
 
-      <text x="404" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#ef4444">Grande circ.</text>
-      <text x="404" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ef4444">(Aorta → Corpo)</text>
+      <text x="412" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#ef4444">Grande circ.</text>
+      <text x="412" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ef4444">(Aorta → Corpo)</text>
       <text x="52" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#3b82f6">Veias Cavas</text>
       <text x="52" y="137" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3b82f6">(venoso)</text>
 
-      <!-- Cardiac cycle strip at bottom (two clean lines, zero clipping) -->
-      <rect x="10" y="190" width="440" height="38" rx="10" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="1.5"/>
-      <text x="230" y="205" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">⏱️ Ciclo cardíaco (~0,8 s):</text>
-      <text x="230" y="220" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">1. Sístole auricular → 2. Sístole ventricular → 3. Relaxamento geral</text>
+      <!-- Cardiac cycle strip at bottom -->
+      <rect x="10" y="190" width="450" height="38" rx="10" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="1.5"/>
+      <text x="235" y="205" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">⏱️ Ciclo cardíaco (~0,8 s):</text>
+      <text x="235" y="220" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">1. Sístole auricular → 2. Sístole ventricular → 3. Relaxamento geral</text>
     `);
   }
 
@@ -817,50 +816,49 @@
   }
 
   function storyApple() {
-    return wrap(430, 108, 'Ilustração: A viagem de uma maçã pelo tubo digestivo', `
-      <rect x="6" y="6" width="418" height="96" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-      <path d="M72 52 H360" stroke="#fdba74" stroke-width="4" stroke-dasharray="7 6"/>
-      <circle cx="58" cy="52" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-      <text x="58" y="60" text-anchor="middle" font-size="24">🍎</text>
-      <rect x="122" y="32" width="76" height="38" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
-      <text x="160" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Boca</text>
-      <text x="160" y="62" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">bolo alimentar</text>
-      <rect x="216" y="32" width="76" height="38" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-      <text x="254" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Estômago</text>
-      <text x="254" y="62" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">quimo</text>
-      <rect x="310" y="32" width="94" height="38" rx="10" fill="#15803d"/>
-      <text x="357" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Intestinos</text>
-      <text x="357" y="62" text-anchor="middle" font-size="9" font-weight="600" fill="#dcfce7">absorção → sangue</text>
-      <text x="215" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#9a3412">A Viagem de uma Maçã: da dentada até às vilosidades</text>
+    return wrap(468, 108, 'Ilustração: A viagem de uma maçã pelo tubo digestivo', `
+      <rect x="6" y="6" width="456" height="96" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <path d="M72 50 H360" stroke="#fdba74" stroke-width="4" stroke-dasharray="7 6"/>
+      <circle cx="52" cy="50" r="23" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="52" y="58" text-anchor="middle" font-size="24">🍎</text>
+      <rect x="102" y="30" width="96" height="38" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="150" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Boca</text>
+      <text x="150" y="60" text-anchor="middle" font-size="8.8" font-weight="600" fill="#334155">bolo alimentar</text>
+      <rect x="212" y="30" width="92" height="38" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+      <text x="258" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Estômago</text>
+      <text x="258" y="60" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">quimo</text>
+      <rect x="318" y="30" width="128" height="38" rx="10" fill="#15803d"/>
+      <text x="382" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Intestinos</text>
+      <text x="382" y="60" text-anchor="middle" font-size="8.8" font-weight="600" fill="#dcfce7">absorção → sangue</text>
+      <text x="234" y="91" text-anchor="middle" font-size="10" font-weight="800" fill="#9a3412">A Viagem de uma Maçã: da dentada até às vilosidades</text>
     `);
   }
 
   function storyRun() {
-    return wrap(430, 108, 'Ilustração: Corrida na escola, energia e respiração', `
-      <rect x="6" y="6" width="418" height="96" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-      <text x="58" y="66" text-anchor="middle" font-size="34">🏃</text>
-      <path d="M92 44 H140 M96 58 H134" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
-      <rect x="150" y="24" width="130" height="50" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="215" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">👃 +O₂ → ⚡ Energia</text>
-      <text x="215" y="62" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Diafragma acelera!</text>
-      <rect x="294" y="24" width="116" height="50" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="352" y="48" text-anchor="middle" font-size="16">🐸  🐟</text>
-      <text x="352" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532d">Cutânea vs. Branquial</text>
-      <text x="215" y="93" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">No exercício físico, as células pedem mais oxigénio</text>
+    return wrap(468, 108, 'Ilustração: Corrida na escola, energia e respiração', `
+      <rect x="6" y="6" width="456" height="96" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="48" y="64" text-anchor="middle" font-size="32">🏃</text>
+      <path d="M80 42 H120 M84 56 H116" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+      <rect x="132" y="22" width="156" height="50" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="210" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">👃 +O₂ → ⚡ Energia</text>
+      <text x="210" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Diafragma acelera!</text>
+      <rect x="300" y="22" width="148" height="50" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="374" y="46" text-anchor="middle" font-size="16">🐸  🐟</text>
+      <text x="374" y="63" text-anchor="middle" font-size="9.2" font-weight="800" fill="#14532d">Cutânea vs. Branquial</text>
+      <text x="234" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">No exercício físico, as células pedem mais oxigénio</text>
     `);
   }
 
   function storyBasket() {
-    return wrap(430, 108, 'Ilustração: Basquetebol e sistema cardiovascular em ação', `
-      <rect x="6" y="6" width="418" height="96" rx="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
-      <text x="56" y="66" text-anchor="middle" font-size="34">🏀</text>
-      <!-- ECG pulse line -->
-      <path d="M98 54 H134 L144 30 L156 76 L168 42 L176 54 H228"
+    return wrap(468, 108, 'Ilustração: Basquetebol e sistema cardiovascular em ação', `
+      <rect x="6" y="6" width="456" height="96" rx="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+      <text x="50" y="64" text-anchor="middle" font-size="32">🏀</text>
+      <path d="M88 52 H122 L132 28 L144 74 L156 40 L164 52 H214"
             fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="238" y="24" width="172" height="50" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
-      <text x="324" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">VE → Aorta → Músculos</text>
-      <text x="324" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Venoso → Veias Cavas → Pulmões</text>
-      <text x="215" y="93" text-anchor="middle" font-size="10" font-weight="800" fill="#881337">O coração bate mais depressa para levar O₂ aos músculos</text>
+      <rect x="226" y="22" width="222" height="50" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+      <text x="337" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">VE → Aorta → Músculos</text>
+      <text x="337" y="59" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e40af">Venoso → Veias Cavas → Pulmões</text>
+      <text x="234" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#881337">O coração bate mais depressa para levar O₂ aos músculos</text>
     `);
   }
 
