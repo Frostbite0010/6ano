@@ -3412,7 +3412,7 @@ const unitProgHtml=u=>{const d=unitDoneCount(u),t=unitTotalCount(u),pct=Math.rou
 function topBarHtml(showBack,backLabel='← Voltar'){
   const sk=streakNow(),got=BADGES.filter(b=>BG[b.id]).length,dark=isDarkTheme();
   return `<div class="topbar">
-    ${showBack?`<button type="button" class="sm-btn" id="bk">${backLabel}</button>`:(window.Ano6Profile&&window.Ano6Profile.hubBackBtnHtml?window.Ano6Profile.hubBackBtnHtml('../'):'<a class="sm-btn" href="../" style="text-decoration:none" aria-label="Voltar às disciplinas">← 6.º Ano</a>')}
+    ${showBack?(window.Ano6Profile&&window.Ano6Profile.subBackBtnHtml?window.Ano6Profile.subBackBtnHtml({id:'bk',label:backLabel}):`<button type="button" class="sm-btn" id="bk">${backLabel}</button>`):(window.Ano6Profile&&window.Ano6Profile.hubBackBtnHtml?window.Ano6Profile.hubBackBtnHtml('../'):'<a class="sm-btn" href="../" style="text-decoration:none" aria-label="Voltar às disciplinas">← 6.º Ano</a>')}
     <div class="chips">
       <button type="button" class="chip chip-btn ${sk.today?'on':''}" id="hstk" title="Dias seguidos e escudos">${uiIcon('flame',18)} <span>${sk.count}d</span> ${STK.shields?`${uiIcon('shield',18)} <span>${STK.shields}</span>`:''}</button>
       <button type="button" class="chip chip-btn" id="hcoin" title="Moedas">${uiIcon('coin',18)} <span id="coinTopVal">${coins}</span></button>

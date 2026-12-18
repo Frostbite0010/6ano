@@ -328,8 +328,29 @@
       '.hub-back-chev{display:inline-flex;color:var(--accent);transition:transform .16s cubic-bezier(.22,1,.36,1)}' +
       '.hub-back:hover .hub-back-chev{transform:translateX(-3px)}' +
       '.hub-back-hex{display:inline-flex;flex-shrink:0}' +
-      '@media (max-width:440px){.hub-back{padding:4px 10px 4px 8px;gap:5px}.hub-back-lbl{display:none}}';
+      '.hub-back-sub{cursor:pointer;padding:6px 14px 6px 10px;min-height:36px}' +
+      '@media (max-width:440px){.hub-back{padding:4px 10px 4px 8px;gap:5px}.hub-back-sub{padding:5px 12px 5px 8px}.hub-back-lbl{display:none}}';
     document.head.appendChild(st);
+  }
+
+  function escAttr(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function subBackBtnHtml(opts) {
+    injectHubBackStyles();
+    var o = opts || {};
+    var label = String(o.label || 'Voltar').replace(/^\s*←\s*/, '');
+    var idAttr = o.id ? ' id="' + escAttr(o.id) + '"' : '';
+    var onAttr = o.onclick ? ' onclick="' + escAttr(o.onclick) + '"' : '';
+    return '<button type="button" class="hub-back hub-back-sub"' + idAttr + onAttr + '>' +
+      '<span class="hub-back-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '<span class="hub-back-sub-lbl">' + escAttr(label) + '</span>' +
+      '</button>';
   }
 
   function hubBackBtnHtml(href) {
@@ -360,6 +381,7 @@
     applyDom: applyDom,
     getSubjectStats: getSubjectStats,
     wrapStore: wrapStore,
-    hubBackBtnHtml: hubBackBtnHtml
+    hubBackBtnHtml: hubBackBtnHtml,
+    subBackBtnHtml: subBackBtnHtml
   };
 })();
