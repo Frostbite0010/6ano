@@ -660,6 +660,7 @@ body.tour-open { padding-bottom: 300px; }
 <div id="fx-root" aria-hidden="true"></div>
 <div id="toast-root" aria-live="polite"></div>
 <script src="../shared/profile.js"></script>
+<script src="../shared/tests.js"></script>
 <script>
 'use strict';
 
@@ -2518,6 +2519,7 @@ function renderHome() {
     ${nextAct ? `<button class="big hero-cta" onclick="openSection('${nextAct.uId}','${nextAct.sId}')">${iconSVG('play', 20)} <span>${esc(nextAct.label)}</span></button>` : ''}
   </div>`;
 
+  if (window.Ano6Tests) html += window.Ano6Tests.subjectSectionHtml('portugues');
   html += `<div class="sec-h">Unidades Abertas</div><div id="unitsList">`;
   openUnits.forEach(u => {
     const p = unitProgress(u), pct = Math.round((p.done / p.total) * 100);

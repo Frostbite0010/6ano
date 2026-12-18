@@ -1891,6 +1891,7 @@ body.tour-open { padding-bottom: 300px; }
 <div id="fx-root" aria-hidden="true"></div>
 
 <script src="../shared/profile.js"></script>
+<script src="../shared/tests.js"></script>
 <script>
 window.PWA_BUILD=true;
 
@@ -4214,6 +4215,7 @@ function home(){
       <button class="expcard tl" id="btl"><span class="eic">${iconSVG('hourglass',28)}</span><span class="tx"><b>Linha do Tempo</b><span>1706–2002 · Antes ou Depois?</span></span></button>
       <button class="expcard mp" id="bmp"><span class="eic">${iconSVG('map',28)}</span><span class="tx"><b>Mapa de Portugal</b><span>Explora lugares · Desafio</span></span></button>
     </div>
+    ${window.Ano6Tests?window.Ano6Tests.subjectSectionHtml('hgp'):''}
     <div class="sec-h">Unidades Abertas</div>
     <div class="etabs" role="tablist" aria-label="Filtrar por época">
       ${[['all','compass','Tudo'],['d4','column','Sécs. XVIII–XIX'],['d5','carnation','Século XX'],['d6','globe','Portugal Hoje']].map(([k,ic,lab])=>`<button class="etab ${activeDom===k?'on':''}" data-dom="${k}" role="tab" aria-selected="${activeDom===k}">${iconSVG(ic,16)}${lab}</button>`).join('')}

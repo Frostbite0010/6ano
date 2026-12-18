@@ -695,6 +695,7 @@ body.tour-open { padding-bottom: 310px; }
 <div class="wrap" id="app"></div>
 <div id="toast-root" aria-live="polite"></div>
 <script src="./shared/profile.js"></script>
+<script src="./shared/tests.js"></script>
 <script>
 'use strict';
 
@@ -1003,6 +1004,7 @@ function render() {
       </div>
     </div>
 
+    ${window.Ano6Tests ? window.Ano6Tests.hubSectionHtml() : ''}
     <h2 class="sec-h">Disciplinas</h2>
     <div class="sub-grid">
       ${SUBJECTS.map((sub) => {

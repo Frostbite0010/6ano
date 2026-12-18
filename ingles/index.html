@@ -1630,6 +1630,7 @@ body.tour-open { padding-bottom: 300px; }
 <div id="fx-root" aria-hidden="true"></div>
 <div id="toast-root" aria-live="polite"></div>
 <script src="../shared/profile.js"></script>
+<script src="../shared/tests.js"></script>
 <script>
 
 window.PWA_BUILD=true;
@@ -3571,6 +3572,7 @@ function home(){
         ${nextAct?`<button type="button" class="big hero-cta" id="heroGo">${uiIcon('play',20)} <span>${esc(nextAct.label)}</span></button>`:''}
       </div>
 
+      ${window.Ano6Tests?window.Ano6Tests.subjectSectionHtml('ingles'):''}
       <div class="sec-h">Unidades Abertas</div>
       <div id="unitsList">
         ${openU.map(u=>{const i=UNITS.indexOf(u),uc='uc-'+(i%5),d=unitDoneCount(u),t=unitTotalCount(u),pct=Math.round(d/t*100);return `<button class="sec unit-card ${uc}" data-u="${u.id}">
