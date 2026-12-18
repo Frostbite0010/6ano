@@ -662,6 +662,7 @@ body.tour-open { padding-bottom: 300px; }
 <script src="../shared/profile.js"></script>
 <script src="../shared/tests.js"></script>
 <script src="../shared/games.js"></script>
+<script src="../shared/illus-ciencias.js"></script>
 <script>
 'use strict';
 
@@ -1227,25 +1228,25 @@ function svgHealthyPlate() {
 }
 
 function svgDigestive() {
-  return `<div class="vis-box"><svg width="280" height="190" viewBox="0 0 280 190" aria-label="Tubo digestivo e glândulas anexas">
-    <rect x="12" y="12" width="118" height="28" rx="10" fill="#dcfaf7" stroke="#0ea5a4" stroke-width="2"/>
-    <text x="71" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">1. Boca + Saliva</text>
-    <line x1="71" y1="40" x2="71" y2="54" stroke="#0f766e" stroke-width="2.5"/>
-    <rect x="12" y="54" width="118" height="26" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-    <text x="71" y="71" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">2. Faringe → Esófago</text>
-    <line x1="71" y1="80" x2="71" y2="94" stroke="#d97706" stroke-width="2.5"/>
-    <rect x="12" y="94" width="118" height="28" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-    <text x="71" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">3. Estômago (Quimo)</text>
-    <line x1="71" y1="122" x2="71" y2="136" stroke="#ea580c" stroke-width="2.5"/>
-    <rect x="12" y="136" width="118" height="40" rx="10" fill="#e7f9d7" stroke="#43a300" stroke-width="2"/>
-    <text x="71" y="153" text-anchor="middle" font-size="11" font-weight="800" fill="#2c6d00">4. Intestino delgado</text>
-    <text x="71" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c6d00">→ Grosso → Ânus</text>
-    <rect x="150" y="20" width="118" height="145" rx="14" fill="#fff5cc" stroke="#d99900" stroke-width="2"/>
-    <text x="209" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Glândulas anexas</text>
-    <text x="209" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a29">• Salivares (saliva)</text>
-    <text x="209" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a29">• Fígado (bílis)</text>
-    <text x="209" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a29">• Pâncreas</text>
-    <text x="209" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#526866">(suco pancreático)</text>
+  return `<div class="vis-box"><svg width="310" height="190" viewBox="0 0 310 190" aria-label="Tubo digestivo e glândulas anexas">
+    <rect x="10" y="12" width="142" height="28" rx="10" fill="#dcfaf7" stroke="#0ea5a4" stroke-width="2"/>
+    <text x="81" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">1. Boca + Saliva</text>
+    <line x1="81" y1="40" x2="81" y2="54" stroke="#0f766e" stroke-width="2.5"/>
+    <rect x="10" y="54" width="142" height="26" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="81" y="71" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">2. Faringe → Esófago</text>
+    <line x1="81" y1="80" x2="81" y2="94" stroke="#d97706" stroke-width="2.5"/>
+    <rect x="10" y="94" width="142" height="28" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="81" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">3. Estômago (Quimo)</text>
+    <line x1="81" y1="122" x2="81" y2="136" stroke="#ea580c" stroke-width="2.5"/>
+    <rect x="10" y="136" width="142" height="40" rx="10" fill="#e7f9d7" stroke="#43a300" stroke-width="2"/>
+    <text x="81" y="153" text-anchor="middle" font-size="11" font-weight="800" fill="#2c6d00">4. Intestino delgado</text>
+    <text x="81" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c6d00">→ Grosso → Ânus</text>
+    <rect x="168" y="20" width="132" height="145" rx="14" fill="#fff5cc" stroke="#d99900" stroke-width="2"/>
+    <text x="234" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Glândulas anexas</text>
+    <text x="234" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a29">• Salivares (saliva)</text>
+    <text x="234" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a29">• Fígado (bílis)</text>
+    <text x="234" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2a29">• Pâncreas</text>
+    <text x="234" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#526866">(suco pancreático)</text>
   </svg></div>`;
 }
 
@@ -1346,13 +1347,15 @@ const UNITS = [
           {
             title: 'Os 7 tipos de nutrientes',
             say: 'Os alimentos fornecem sete tipos de nutrientes: prótidos, lípidos, glícidos, vitaminas, fibras, sais minerais e água.',
-            html: `<p>Através da digestão, o corpo liberta dos alimentos <b>7 tipos de nutrientes</b>:</p>
+            html: `${CienciasIllus.nutrients7()}
+              <p>Através da digestão, o corpo liberta dos alimentos <b>7 tipos de nutrientes</b>:</p>
               ${words([['Glícidos (hidratos de carbono)', 'Principal fonte de energia (pão, arroz, fruta, batata).'], ['Lípidos (gorduras)', 'Dão energia e calor; formam membranas (azeite, nozes, queijo).'], ['Prótidos (proteínas)', 'Constroem músculos e reparam tecidos (carne, peixe, ovo, feijão).'], ['Vitaminas e Minerais', 'Protegem de doenças e fortalecem ossos e sangue (cálcio, ferro).']])}`
           },
           {
             title: 'Fibras e Água',
             say: 'As fibras regulam o funcionamento do intestino e a água representa cerca de sessenta e cinco por cento do corpo.',
-            html: `<div class="rule good"><p class="t">💧 Água e Fibras</p>
+            html: `${CienciasIllus.fibersWater()}
+              <div class="rule good"><p class="t">💧 Água e Fibras</p>
               <p>• <b>Água (~65% do corpo):</b> transporta substâncias e controla a temperatura.</p>
               <p>• <b>Fibras:</b> não são absorvidas, mas regulam o funcionamento intestinal (fruta, hortícolas, cereais integrais).</p></div>
               <div class="rule warn"><p class="t">⚠️ Cuidado!</p><p>Comer sempre o mesmo alimento mata a fome, mas pode causar falta de um nutriente e afetar a saúde!</p></div>`
@@ -1414,12 +1417,14 @@ const UNITS = [
           {
             title: 'O que ler num rótulo?',
             say: 'Nos rótulos, os ingredientes vêm por ordem decrescente de quantidade. O descodificador usa verde, amarelo e vermelho.',
-            html: `${words([['Ingredientes', 'Por ordem decrescente: o primeiro é o que existe em maior quantidade!'], ['Descodificador DGS', 'Verde = baixo (bom); Amarelo = médio; Vermelho = alto (evitar).'], ['Ultraprocessados', 'Muitos aditivos, açúcar, sal e gorduras (refrigerantes, snacks).'], ['Aditivos (E...)', 'Conservantes, corantes e aromatizantes identificados com a letra E.']])}`
+            html: `${CienciasIllus.foodLabel()}
+              ${words([['Ingredientes', 'Por ordem decrescente: o primeiro é o que existe em maior quantidade!'], ['Descodificador DGS', 'Verde = baixo (bom); Amarelo = médio; Vermelho = alto (evitar).'], ['Ultraprocessados', 'Muitos aditivos, açúcar, sal e gorduras (refrigerantes, snacks).'], ['Aditivos (E...)', 'Conservantes, corantes e aromatizantes identificados com a letra E.']])}`
           },
           {
             title: 'Da salga à carne cultivada',
             say: 'Ao longo da história criámos técnicas como a salga, a pasteurização e o frio, e hoje surgem novos alimentos.',
-            html: `<div class="rule"><p class="t">🔬 Ciência e Tecnologia</p>
+            html: `${CienciasIllus.foodPreservation()}
+              <div class="rule"><p class="t">🔬 Ciência e Tecnologia</p>
               <p>Antes usava-se gelo, sol e sal (bacalhau). Hoje temos <b>pasteurização</b>, <b>embalagem a vácuo</b>, <b>Tetra Pak</b> e até <b>novos alimentos</b> (algas, insetos e carne cultivada em laboratório).</p></div>`
           }
         ],
@@ -1440,6 +1445,7 @@ const UNITS = [
       },
       {
         id: 'u1_read', ic: '📖', en: 'Leitura: No Mercado', pt: 'Lê a história e responde às perguntas',
+        vis: CienciasIllus.storyMarket(),
         story: [
           'No sábado de manhã, o Tomás e a mãe foram ao mercado escolher alimentos para a semana.',
           'Compraram brócolos, tomates e laranjas porque são ricos em vitaminas, sais minerais e fibras.',
@@ -1526,7 +1532,8 @@ const UNITS = [
           {
             title: 'Os 4 tipos de dentes e a epiglote',
             say: 'Os incisivos cortam, os caninos rasgam, os pré-molares amassam e os molares trituram os alimentos.',
-            html: `${words([['Incisivos', 'Em lâmina: servem para cortar os alimentos.'], ['Caninos', 'Pontiagudos: servem para rasgar os alimentos.'], ['Pré-molares e Molares', 'Achatados e irregulares: amassam, trituram e moem.'], ['Epiglote', 'Fecha a passagem para a laringe ao engolir (evita engasgos!).']])}`
+            html: `${CienciasIllus.teethEpiglottis()}
+              ${words([['Incisivos', 'Em lâmina: servem para cortar os alimentos.'], ['Caninos', 'Pontiagudos: servem para rasgar os alimentos.'], ['Pré-molares e Molares', 'Achatados e irregulares: amassam, trituram e moem.'], ['Epiglote', 'Fecha a passagem para a laringe ao engolir (evita engasgos!).']])}`
           }
         ],
         quickCheck: {
@@ -1551,7 +1558,8 @@ const UNITS = [
           {
             title: 'Ações mecânicas vs. químicas',
             say: 'Na digestão existem ações mecânicas que partem e movimentam os alimentos, e ações químicas feitas pelos sucos digestivos.',
-            html: `<div class="rule"><p class="t">⚙️ Mecânicas vs. 🧪 Químicas</p>
+            html: `${CienciasIllus.digestionMechChem()}
+              <div class="rule"><p class="t">⚙️ Mecânicas vs. 🧪 Químicas</p>
               <p>• <b>Boca:</b> mastigação (mecânica) + saliva transforma o <b>amido</b> em glícidos simples (química).</p>
               <p>• <b>Estômago:</b> suco gástrico digere sobretudo <b>prótidos</b> → forma o <b>quimo</b>.</p>
               <p>• <b>Duodeno (intestino delgado):</b> bílis divide gorduras + sucos pancreático e intestinal completam a digestão.</p></div>`
@@ -1559,7 +1567,8 @@ const UNITS = [
           {
             title: 'Absorção e Intestino Grosso',
             say: 'As vilosidades intestinais aumentam a absorção para o sangue e linfa. No intestino grosso absorve-se água e formam-se as fezes.',
-            html: `${words([['Vilosidades intestinais', 'Saliências em forma de dedo que aumentam a absorção no intestino delgado.'], ['Não sofrem digestão', 'Água, sais minerais e vitaminas já são simples; fibras não são digeridas.'], ['Intestino grosso', 'Absorve água; bactérias produzem vitaminas; formam-se as fezes (75% água).']])}`
+            html: `${CienciasIllus.villiAbsorption()}
+              ${words([['Vilosidades intestinais', 'Saliências em forma de dedo que aumentam a absorção no intestino delgado.'], ['Não sofrem digestão', 'Água, sais minerais e vitaminas já são simples; fibras não são digeridas.'], ['Intestino grosso', 'Absorve água; bactérias produzem vitaminas; formam-se as fezes (75% água).']])}`
           }
         ],
         quickCheck: {
@@ -1584,7 +1593,8 @@ const UNITS = [
           {
             title: 'Cáries dentárias e saúde',
             say: 'As bactérias da boca transformam açúcares em ácidos que destroem o esmalte, depois a dentina e podem atingir a polpa.',
-            html: `<div class="rule warn"><p class="t">🦷 Como se forma uma cárie?</p>
+            html: `${CienciasIllus.cariesHealth()}
+              <div class="rule warn"><p class="t">🦷 Como se forma uma cárie?</p>
               <p><b>1.</b> Açúcares + bactérias produzem ácidos que atacam o <b>esmalte</b>.<br>
               <b>2.</b> Atinge a <b>dentina</b> (dor com quente/frio).<br>
               <b>3.</b> Atinge a <b>polpa</b> (dor permanente e abcesso).</p></div>
@@ -1593,7 +1603,8 @@ const UNITS = [
           {
             title: 'Aves granívoras vs. Ruminantes',
             say: 'As aves granívoras não têm dentes: amolecem os grãos no papo e trituram na moela. Os ruminantes têm quatro compartimentos no estômago.',
-            html: `${words([['Ave granívora (galinha, pombo)', 'Sem dentes: bico → papo (amolece grãos) → proventrículo → moela (tritura com areias) → cloaca.'], ['Mamífero ruminante (vaca, ovelha)', 'Dieta rica em fibras: pança → barrete → volta à boca (ruminação) → folhoso → coalheira → intestino muito longo.']])}`
+            html: `${CienciasIllus.animalDigestion()}
+              ${words([['Ave granívora (galinha, pombo)', 'Sem dentes: bico → papo (amolece grãos) → proventrículo → moela (tritura com areias) → cloaca.'], ['Mamífero ruminante (vaca, ovelha)', 'Dieta rica em fibras: pança → barrete → volta à boca (ruminação) → folhoso → coalheira → intestino muito longo.']])}`
           }
         ],
         quickCheck: {
@@ -1613,6 +1624,7 @@ const UNITS = [
       },
       {
         id: 'u2_read', ic: '📖', en: 'Leitura: A Viagem de uma Maçã', pt: 'Acompanha uma dentada pelo tubo digestivo',
+        vis: CienciasIllus.storyApple(),
         story: [
           'A Inês deu uma grande dentada numa maçã crocante usando os dentes incisivos para a cortar.',
           'Depois, os molares trituraram a maçã e a saliva começou a digerir os glícidos, formando o bolo alimentar.',
@@ -1694,14 +1706,16 @@ const UNITS = [
           {
             title: 'Para que respiramos?',
             say: 'Na respiração celular, as células juntam nutrientes e oxigénio para obter energia, libertando dióxido de carbono e água.',
-            html: `<div class="rule good"><p class="t">⚡ Equação da Respiração Celular</p>
+            html: `${CienciasIllus.cellularResp()}
+              <div class="rule good"><p class="t">⚡ Equação da Respiração Celular</p>
               <p style="text-align:center;font-weight:700">Nutrientes + Oxigénio → Dióxido de carbono + Água + <b>Energia</b></p></div>
               <p><b>O ar expirado tem:</b> menos O₂ (21% → 14%), mais CO₂ (0,04% → 3%), mais vapor de água e está mais quente. O <b>nitrogénio (78%)</b> não muda!</p>`
           },
           {
             title: 'Por onde passa o ar?',
             say: 'Devemos inspirar pelo nariz porque o muco e os pelos filtram, aquecem e humedecem o ar.',
-            html: `${words([['Fossas nasais', 'Pelos e muco filtram, aquecem e humedecem o ar (melhor que pela boca!).'], ['Faringe e Laringe', 'A laringe contém as cordas vocais que produzem a voz.'], ['Traqueia e Brônquios', 'Tubo com anéis endurecidos que se divide em dois brônquios e bronquíolos.'], ['Pulmões', 'Esponjosos porque têm milhões de alvéolos; assentam no diafragma.']])}`
+            html: `${CienciasIllus.respiratoryMap()}
+              ${words([['Fossas nasais', 'Pelos e muco filtram, aquecem e humedecem o ar (melhor que pela boca!).'], ['Faringe e Laringe', 'A laringe contém as cordas vocais que produzem a voz.'], ['Traqueia e Brônquios', 'Tubo com anéis endurecidos que se divide em dois brônquios e bronquíolos.'], ['Pulmões', 'Esponjosos porque têm milhões de alvéolos; assentam no diafragma.']])}`
           }
         ],
         quickCheck: {
@@ -1731,7 +1745,8 @@ const UNITS = [
           {
             title: 'Hematose pulmonar vs. tecidular',
             say: 'Os alvéolos e os capilares têm paredes muito finas para os gases atravessarem facilmente.',
-            html: `${words([['Hematose pulmonar', 'Nos alvéolos: O₂ passa para o sangue; CO₂ sai para o alvéolo.'], ['Hematose tecidular', 'Nas células: O₂ passa do sangue para a célula; CO₂ vai para o sangue.'], ['Paredes muito finas', 'Tanto os alvéolos como os capilares facilitam a rápida passagem dos gases.']])}`
+            html: `${CienciasIllus.hematose()}
+              ${words([['Hematose pulmonar', 'Nos alvéolos: O₂ passa para o sangue; CO₂ sai para o alvéolo.'], ['Hematose tecidular', 'Nas células: O₂ passa do sangue para a célula; CO₂ vai para o sangue.'], ['Paredes muito finas', 'Tanto os alvéolos como os capilares facilitam a rápida passagem dos gases.']])}`
           }
         ],
         quickCheck: {
@@ -1756,7 +1771,8 @@ const UNITS = [
           {
             title: 'Proteger os pulmões e higiene',
             say: 'O tabaco contém cerca de sete mil químicos e causa DPOC e oitenta por cento dos cancros do pulmão.',
-            html: `<div class="rule warn"><p class="t">🚭 Perigos e Doenças</p>
+            html: `${CienciasIllus.lungHealth()}
+              <div class="rule warn"><p class="t">🚭 Perigos e Doenças</p>
               <p>• <b>Tabaco (~7000 químicos + nicotina):</b> destrói células, provoca muco em excesso, <b>DPOC</b> e <b>cancro do pulmão</b> (prejudica também fumadores passivos!).<br>
               • <b>Pneumonia:</b> alvéolos cheios de muco.<br>
               • <b>Asma:</b> muco nos brônquios e bronquíolos dificulta a passagem do ar.</p></div>
@@ -1765,7 +1781,8 @@ const UNITS = [
           {
             title: 'Como respiram os animais?',
             say: 'Cada animal tem superfícies respiratórias sempre húmidas adaptadas ao seu habitat.',
-            html: `${words([['Pulmonar (pulmões)', 'Mamíferos (até o golfinho!), aves, répteis e anfíbios adultos em terra.'], ['Branquial (brânquias)', 'Peixes (filamentos vermelhos protegidos pelo opérculo), crustáceos, polvo.'], ['Traqueal (traqueias)', 'Insetos (tubos que levam o ar diretamente às células, sem pulmões).'], ['Cutânea (pele)', 'Anfíbios como a rã e a salamandra (pele sempre húmida na água ou ar).']])}`
+            html: `${CienciasIllus.animalRespiration()}
+              ${words([['Pulmonar (pulmões)', 'Mamíferos (até o golfinho!), aves, répteis e anfíbios adultos em terra.'], ['Branquial (brânquias)', 'Peixes (filamentos vermelhos protegidos pelo opérculo), crustáceos, polvo.'], ['Traqueal (traqueias)', 'Insetos (tubos que levam o ar diretamente às células, sem pulmões).'], ['Cutânea (pele)', 'Anfíbios como a rã e a salamandra (pele sempre húmida na água ou ar).']])}`
           }
         ],
         quickCheck: {
@@ -1785,6 +1802,7 @@ const UNITS = [
       },
       {
         id: 'u3_read', ic: '📖', en: 'Leitura: A Corrida na Escola', pt: 'Observa como o corpo responde ao exercício',
+        vis: CienciasIllus.storyRun(),
         story: [
           'Durante a aula de Educação Física, a turma correu à volta do campo de jogos.',
           'Os músculos das pernas precisavam de mais energia, pelo que aumentou a respiração celular nas células.',
@@ -1871,7 +1889,8 @@ const UNITS = [
           {
             title: 'Aurículas, Ventrículos e Válvulas',
             say: 'As aurículas recebem sangue das veias e têm paredes mais finas; os ventrículos bombeiam o sangue com força para as artérias.',
-            html: `${words([['Aurículas (em cima)', 'Mais pequenas, paredes finas: recebem sangue das veias.'], ['Ventrículos (em baixo)', 'Maiores, paredes grossas: bombeiam sangue para as artérias.'], ['Válvulas', 'Portas de sentido único que impedem o retrocesso do sangue!'], ['Miocárdio', 'Músculo resistente que forma as paredes do coração.']])}`
+            html: `${CienciasIllus.heartValvesVessels()}
+              ${words([['Aurículas (em cima)', 'Mais pequenas, paredes finas: recebem sangue das veias.'], ['Ventrículos (em baixo)', 'Maiores, paredes grossas: bombeiam sangue para as artérias.'], ['Válvulas', 'Portas de sentido único que impedem o retrocesso do sangue!'], ['Miocárdio', 'Músculo resistente que forma as paredes do coração.']])}`
           }
         ],
         quickCheck: {
@@ -1904,7 +1923,8 @@ const UNITS = [
           {
             title: 'Ciclo cardíaco e Dupla circulação',
             say: 'Num batimento cardíaco há três fases: sístole auricular, sístole ventricular e relaxamento geral.',
-            html: `${words([['Circulação pulmonar', 'Ventrículo direito → Pulmões (hematose: sangue passa a arterial) → Aurícula esquerda.'], ['Circulação sistémica', 'Ventrículo esquerdo → Todo o corpo (deixa O₂ e nutrientes) → Aurícula direita.'], ['Ciclo cardíaco (0,8 s)', '1. Sístole auricular (contrai aurículas) → 2. Sístole ventricular → 3. Relaxamento geral.']])}`
+            html: `${CienciasIllus.doubleCirculation()}
+              ${words([['Circulação pulmonar', 'Ventrículo direito → Pulmões (hematose: sangue passa a arterial) → Aurícula esquerda.'], ['Circulação sistémica', 'Ventrículo esquerdo → Todo o corpo (deixa O₂ e nutrientes) → Aurícula direita.'], ['Ciclo cardíaco (0,8 s)', '1. Sístole auricular (contrai aurículas) → 2. Sístole ventricular → 3. Relaxamento geral.']])}`
           }
         ],
         quickCheck: {
@@ -1929,7 +1949,8 @@ const UNITS = [
           {
             title: 'Doenças silenciosas e prevenção',
             say: 'Em Portugal, as doenças cardiovasculares são a principal causa de morte. Prevenir começa na infância com boa alimentação e exercício.',
-            html: `<div class="rule warn"><p class="t">❤️‍🩹 Principais Doenças</p>
+            html: `${CienciasIllus.cardioPrevention()}
+              <div class="rule warn"><p class="t">❤️‍🩹 Principais Doenças</p>
               <p>• <b>Aterosclerose:</b> gordura acumula-se nas artérias e estreita a passagem.<br>
               • <b>Enfarte do miocárdio:</b> entupimento numa artéria do coração.<br>
               • <b>AVC:</b> vaso no cérebro entope ou rompe (boca ao lado, falta de força num braço, fala difícil → ligar <b>112</b>!).</p></div>
@@ -1938,7 +1959,8 @@ const UNITS = [
           {
             title: 'O que fazer numa emergência (112)?',
             say: 'Perante uma vítima inconsciente, primeiro garante a segurança, depois avalia a consciência, chama ajuda, abre as vias, verifica a respiração e liga 112.',
-            html: `<div class="rule"><p class="t">🚑 6 Passos na Paragem Cardiorrespiratória</p>
+            html: `${CienciasIllus.emergency112()}
+              <div class="rule"><p class="t">🚑 6 Passos na Paragem Cardiorrespiratória</p>
               <p><b>1.</b> Avaliar segurança • <b>2.</b> Ver consciência ("Sente-se bem?") • <b>3.</b> Chamar ajuda • <b>4.</b> Abrir vias respiratórias • <b>5.</b> Ver, Ouvir e Sentir respiração • <b>6.</b> Ligar <b>112</b>.</p></div>`
           }
         ],
@@ -1959,6 +1981,7 @@ const UNITS = [
       },
       {
         id: 'u4_read', ic: '📖', en: 'Leitura: Coração no Basquetebol', pt: 'Lê e vê o sistema cardiovascular em ação',
+        vis: CienciasIllus.storyBasket(),
         story: [
           'Durante um treino intenso de basquetebol, o coração da Marta bateu mais rápido para enviar sangue aos músculos.',
           'O ventrículo esquerdo bombeou sangue arterial vermelho vivo pela artéria aorta até aos capilares das pernas e braços.',
@@ -3107,6 +3130,7 @@ function renderLesson() {
     html += `<div class="card">
       <span class="pill">📖 Leitura Interativa</span>
       <h2>${sec.en}</h2>
+      ${sec.vis || ''}
       <p class="muted">Toca em qualquer frase para a ouvir. Podes ativar o Foco de leitura!</p>
       <div class="row mb8">
         <button class="sm-btn ${V.storyPlaying ? 'on' : ''}" onclick="playAllStory()">${V.storyPlaying ? '⏹ Parar leitura' : '🔊 Ouvir tudo'}</button>
