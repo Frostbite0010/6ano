@@ -662,6 +662,7 @@ body.tour-open { padding-bottom: 300px; }
 <script src="../shared/profile.js"></script>
 <script src="../shared/tests.js"></script>
 <script src="../shared/games.js"></script>
+<script src="../shared/illus-portugues.js"></script>
 <script>
 'use strict';
 
@@ -1130,34 +1131,34 @@ function svgNewsPyramid() {
 }
 
 function svgActivePassive(isAtiva) {
-  return `<svg width="280" height="118" viewBox="0 0 280 118" aria-label="Transformação Ativa Passiva">
-    <rect x="8" y="16" width="84" height="44" rx="10" fill="${isAtiva ? '#fce7f3' : '#e0f2fe'}" stroke="${isAtiva ? '#e11d74' : '#0284c7'}" stroke-width="2.2"/>
-    <text x="50" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">${isAtiva ? 'O Lino' : 'O livro'}</text>
-    <text x="50" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isAtiva ? '#be185d' : '#0369a1'}">Sujeito</text>
-    <rect x="100" y="16" width="80" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-    <text x="140" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">${isAtiva ? 'leu' : 'foi lido'}</text>
-    <text x="140" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">${isAtiva ? 'Verbo ativo' : 'Aux. ser + Part.'}</text>
-    <rect x="188" y="16" width="84" height="44" rx="10" fill="${isAtiva ? '#e0f2fe' : '#dcfce7'}" stroke="${isAtiva ? '#0284c7' : '#16a34a'}" stroke-width="2.2"/>
-    <text x="230" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">${isAtiva ? 'o livro.' : 'pelo Lino.'}</text>
-    <text x="230" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isAtiva ? '#0369a1' : '#15803d'}">${isAtiva ? 'Compl. Direto' : 'Agente da passiva'}</text>
-    <text x="140" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${isAtiva ? 'Ativa: sujeito pratica a ação →' : 'Passiva: sujeito sofre a ação ←'}</text>
+  return `<svg width="356" height="118" viewBox="0 0 356 118" aria-label="Transformação Ativa Passiva">
+    <rect x="8" y="16" width="106" height="46" rx="10" fill="${isAtiva ? '#fce7f3' : '#e0f2fe'}" stroke="${isAtiva ? '#e11d74' : '#0284c7'}" stroke-width="2.2"/>
+    <text x="61" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">${isAtiva ? 'O Lino' : 'O livro'}</text>
+    <text x="61" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isAtiva ? '#be185d' : '#0369a1'}">Sujeito</text>
+    <rect x="124" y="16" width="104" height="46" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <text x="176" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">${isAtiva ? 'leu' : 'foi lido'}</text>
+    <text x="176" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">${isAtiva ? 'Verbo ativo' : 'Aux. ser + Part.'}</text>
+    <rect x="238" y="16" width="110" height="46" rx="10" fill="${isAtiva ? '#e0f2fe' : '#dcfce7'}" stroke="${isAtiva ? '#0284c7' : '#16a34a'}" stroke-width="2.2"/>
+    <text x="293" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">${isAtiva ? 'o livro.' : 'pelo Lino.'}</text>
+    <text x="293" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="${isAtiva ? '#0369a1' : '#15803d'}">${isAtiva ? 'Compl. Direto' : 'Agente da passiva'}</text>
+    <text x="178" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${isAtiva ? 'Ativa: sujeito pratica a ação →' : 'Passiva: sujeito sofre a ação ←'}</text>
   </svg>`;
 }
 
 function svgPoemRhyme() {
-  return `<div class="vis-box"><svg width="275" height="126" viewBox="0 0 275 126" aria-label="Tipos de rima numa quadra">
-    <rect x="10" y="10" width="122" height="106" rx="10" fill="#fce7f3" stroke="#e11d74" stroke-width="2"/>
-    <text x="71" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9d174d">Cruzada (ABAB)</text>
-    <text x="71" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1. ... luar (A)</text>
-    <text x="71" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">2. ... flor (B)</text>
-    <text x="71" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">3. ... mar (A)</text>
-    <text x="71" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">4. ... amor (B)</text>
-    <rect x="143" y="10" width="122" height="106" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-    <text x="204" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#075985">Interpolada (ABBA)</text>
-    <text x="204" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1. ... luar (A)</text>
-    <text x="204" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">2. ... flor (B)</text>
-    <text x="204" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">3. ... amor (B)</text>
-    <text x="204" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">4. ... mar (A)</text>
+  return `<div class="vis-box"><svg width="320" height="126" viewBox="0 0 320 126" aria-label="Tipos de rima numa quadra">
+    <rect x="10" y="10" width="144" height="106" rx="10" fill="#fce7f3" stroke="#e11d74" stroke-width="2"/>
+    <text x="82" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9d174d">Cruzada (ABAB)</text>
+    <text x="82" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1. ... luar (A)</text>
+    <text x="82" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">2. ... flor (B)</text>
+    <text x="82" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">3. ... mar (A)</text>
+    <text x="82" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">4. ... amor (B)</text>
+    <rect x="166" y="10" width="144" height="106" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="238" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#075985">Interpolada (ABBA)</text>
+    <text x="238" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1. ... luar (A)</text>
+    <text x="238" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">2. ... flor (B)</text>
+    <text x="238" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">3. ... amor (B)</text>
+    <text x="238" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">4. ... mar (A)</text>
   </svg></div>`;
 }
 
@@ -1223,7 +1224,7 @@ const UNITS = [
         rule: '<b>Notícia:</b> Título (antetítulo/subtítulo) + Lead (Quem? O quê? Onde? Quando?) + Corpo (Como? Porquê?). <b>Entrevista:</b> introdução, perguntas e respostas.',
         slides: [
           { pill: 'Notícia e Pirâmide Invertida', h: 'Do mais importante ao pormenor', vis: svgNewsPyramid(), b: 'Numa <b>notícia</b>, o mais importante vem sempre logo no início: o <b>título</b> chama a atenção e o <b>lead</b> responde a <i>Quem? O quê? Onde? Quando?</i>. No <b>corpo</b> explicam-se os pormenores (<i>Como? Porquê?</i>).', say: 'Numa notícia, o título e o lead resumem logo quem, o quê, onde e quando.' },
-          { pill: 'Anúncio, Roteiro e Entrevista', h: 'Cada texto tem a sua intenção', b: '• <b>Anúncio publicitário:</b> junta imagem e frase curta (<i>slogan</i>) para persuadir.<br>• <b>Texto expositivo:</b> informa e explica factos de forma clara.<br>• <b>Roteiro:</b> orienta um percurso cultural ou turístico.<br>• <b>Entrevista:</b> diálogo entre entrevistador (perguntas) e entrevistado (respostas).', say: 'Cada texto tem uma intenção: o anúncio convence, o expositivo informa, o roteiro guia e a entrevista dialoga.' }
+          { pill: 'Anúncio, Roteiro e Entrevista', h: 'Cada texto tem a sua intenção', vis: PortuguesIllus.textosIntencao(), b: '• <b>Anúncio publicitário:</b> junta imagem e frase curta (<i>slogan</i>) para persuadir.<br>• <b>Texto expositivo:</b> informa e explica factos de forma clara.<br>• <b>Roteiro:</b> orienta um percurso cultural ou turístico.<br>• <b>Entrevista:</b> diálogo entre entrevistador (perguntas) e entrevistado (respostas).', say: 'Cada texto tem uma intenção: o anúncio convence, o expositivo informa, o roteiro guia e a entrevista dialoga.' }
         ],
         qc: { q: 'Numa entrevista, o entrevistador faz perguntas e o entrevistado responde. Verdadeiro ou falso?', o: ['Verdadeiro', 'Falso'], a: 0, ex: 'Certo! Uma <b>entrevista</b> apresenta perguntas e respostas após uma breve introdução.' },
         qs: [
@@ -1239,8 +1240,8 @@ const UNITS = [
         id: 'u1_s2', ic: '🔠', en: 'Sílabas, Acentuação e Tipos de Frase', pt: 'Número de sílabas, tónica e frases',
         rule: '<b>N.º de sílabas:</b> 1 = monossílabo, 2 = dissílabo, 3 = trissílabo, 4+ = polissílabo. <b>Tipos de frase:</b> declarativa (.), interrogativa (?), exclamativa (!), imperativa (ordem/pedido).',
         slides: [
-          { pill: 'Divisão silábica e Acentuação', h: 'Contar sílabas e descobrir a força', b: '• Quanto ao n.º de sílabas: <b>monossílabo</b> (<i>sol</i>), <b>dissílabo</b> (<i>ca-sa</i>), <b>trissílabo</b> (<i>ja-ne-la</i>), <b>polissílabo</b> (<i>bi-bli-o-te-ca</i>).<br>• Sílaba tónica na <b>última</b> = aguda; <b>penúltima</b> = grave; <b>antepenúltima</b> = esdrúxula.', say: 'Contamos as sílabas da palavra e procuramos onde a voz cai com mais força.' },
-          { pill: 'Tipos de frase e Polaridade', h: 'Como comunicamos a intenção', b: '• <b>Declarativa:</b> informa (<i>Li o livro.</i>)<br>• <b>Interrogativa:</b> pergunta (<i>Leste o livro?</i>)<br>• <b>Exclamativa:</b> mostra emoção (<i>Que livro incrível!</i>)<br>• <b>Imperativa:</b> dá conselho ou ordem (<i>Lê este capítulo!</i>)<br>Qualquer uma pode estar na forma <b>afirmativa</b> ou <b>negativa</b>.', say: 'Existem quatro tipos de frase: declarativa, interrogativa, exclamativa e imperativa.' }
+          { pill: 'Divisão silábica e Acentuação', h: 'Contar sílabas e descobrir a força', vis: PortuguesIllus.silabasAcentuacao(), b: '• Quanto ao n.º de sílabas: <b>monossílabo</b> (<i>sol</i>), <b>dissílabo</b> (<i>ca-sa</i>), <b>trissílabo</b> (<i>ja-ne-la</i>), <b>polissílabo</b> (<i>bi-bli-o-te-ca</i>).<br>• Sílaba tónica na <b>última</b> = aguda; <b>penúltima</b> = grave; <b>antepenúltima</b> = esdrúxula.', say: 'Contamos as sílabas da palavra e procuramos onde a voz cai com mais força.' },
+          { pill: 'Tipos de frase e Polaridade', h: 'Como comunicamos a intenção', vis: PortuguesIllus.tiposFrase(), b: '• <b>Declarativa:</b> informa (<i>Li o livro.</i>)<br>• <b>Interrogativa:</b> pergunta (<i>Leste o livro?</i>)<br>• <b>Exclamativa:</b> mostra emoção (<i>Que livro incrível!</i>)<br>• <b>Imperativa:</b> dá conselho ou ordem (<i>Lê este capítulo!</i>)<br>Qualquer uma pode estar na forma <b>afirmativa</b> ou <b>negativa</b>.', say: 'Existem quatro tipos de frase: declarativa, interrogativa, exclamativa e imperativa.' }
         ],
         qc: { q: '"Abre o teu caderno agora." Que tipo de frase é esta?', o: ['Imperativa', 'Interrogativa', 'Exclamativa'], a: 0, ex: 'Dá uma instrução/ordem: é uma <b>frase imperativa</b>.' },
         qs: [
@@ -1256,8 +1257,8 @@ const UNITS = [
         id: 'u1_s3', ic: '🏷️', en: 'Classes de Palavras e Pronomes', pt: 'Nomes, determinantes, pronomes, preposições e advérbios',
         rule: '<b>Determinantes</b> vêm antes do nome (<i>o, este, meu, algum</i>). <b>Pronomes</b> substituem o nome (<i>ele, isto, alguém, o/a/lhe</i>). <b>Preposições:</b> <i>a, com, de, em, para, por...</i>',
         slides: [
-          { pill: 'Nomes, Determinantes e Pronomes', h: 'Acompanhar vs. Substituir o nome', b: '• <b>Nome</b> dá nome a seres ou ideias (próprio: <i>Lisboa</i>; comum: <i>cidade</i>; coletivo: <i>alcateia</i>).<br>• <b>Determinante</b> acompanha sempre um nome (<i><b>Aquele</b> livro é giro</i>; det. indefinido: <i><b>algum</b> dia</i>).<br>• <b>Pronome</b> substitui o nome (<i><b>Ele</b> é giro</i>; pron. indefinido: <i><b>Alguém</b> ligou</i>).', say: 'O determinante acompanha o nome; o pronome substitui o nome na frase.' },
-          { pill: 'Advérbios e Preposições', h: 'Palavras invariáveis essenciais', b: '• <b>Preposição:</b> liga palavras (<i>a, ante, após, com, contra, de, em, entre, para, perante, por, sem, sob, sobre</i>).<br>• <b>Advérbio:</b> modifica um verbo, adjetivo ou frase — de modo (<i>depressa, calmamente</i>), tempo (<i>ontem</i>), lugar (<i>aqui</i>), negação (<i>não</i>), quantidade (<i>muito</i>).', say: 'As preposições ligam palavras e os advérbios indicam tempo, lugar, modo, quantidade ou negação.' }
+          { pill: 'Nomes, Determinantes e Pronomes', h: 'Acompanhar vs. Substituir o nome', vis: PortuguesIllus.nomesDetPron(), b: '• <b>Nome</b> dá nome a seres ou ideias (próprio: <i>Lisboa</i>; comum: <i>cidade</i>; coletivo: <i>alcateia</i>).<br>• <b>Determinante</b> acompanha sempre um nome (<i><b>Aquele</b> livro é giro</i>; det. indefinido: <i><b>algum</b> dia</i>).<br>• <b>Pronome</b> substitui o nome (<i><b>Ele</b> é giro</i>; pron. indefinido: <i><b>Alguém</b> ligou</i>).', say: 'O determinante acompanha o nome; o pronome substitui o nome na frase.' },
+          { pill: 'Advérbios e Preposições', h: 'Palavras invariáveis essenciais', vis: PortuguesIllus.advPrep(), b: '• <b>Preposição:</b> liga palavras (<i>a, ante, após, com, contra, de, em, entre, para, perante, por, sem, sob, sobre</i>).<br>• <b>Advérbio:</b> modifica um verbo, adjetivo ou frase — de modo (<i>depressa, calmamente</i>), tempo (<i>ontem</i>), lugar (<i>aqui</i>), negação (<i>não</i>), quantidade (<i>muito</i>).', say: 'As preposições ligam palavras e os advérbios indicam tempo, lugar, modo, quantidade ou negação.' }
         ],
         qc: { q: 'Em "<b>Alguns</b> alunos já entregaram o trabalho", a palavra em destaque é:', o: ['Determinante indefinido', 'Pronome pessoal', 'Advérbio de lugar'], a: 0, ex: 'Acompanha o nome <i>alunos</i> sem precisar o número exato: é <b>determinante indefinido</b>.' },
         qs: [
@@ -1271,6 +1272,7 @@ const UNITS = [
       },
       {
         id: 'u1_read', ic: '📖', en: 'Leitura: O Mistério do Elétrico 28', pt: 'Lê o texto e responde com atenção',
+        vis: PortuguesIllus.storyEletrico(),
         story: [
           'Na manhã de terça-feira, um elétrico amarelo subiu devagar a colina de Alfama em Lisboa.',
           'Dentro da carruagem, os passageiros admiravam os azulejos antigos enquanto o elétrico parecia cantar nos carris.',
@@ -1359,8 +1361,8 @@ const UNITS = [
         id: 'u2_s1', ic: '🏺', en: 'Elementos da Narrativa', pt: 'Ação, personagens, espaço, tempo e retrato',
         rule: '<b>Narrativa:</b> Situação inicial → Desenvolvimento (peripécias) → Desenlace (conclusão). <b>Interjeição:</b> expressa emoção (<i>Ai! Ufa!</i>). <b>Onomatopeia:</b> imita um som (<i>Zás! Plim!</i>).',
         slides: [
-          { pill: 'Estrutura e Personagens', h: 'Como se constrói uma boa história', b: 'Toda a narrativa tem <b>ação</b> (situação inicial, desenvolvimento e desenlace), <b>personagens</b> (principais e secundárias), <b>espaço</b> (onde) e <b>tempo</b> (quando).<br>• Nos diálogos aparecem também <b>interjeições</b> (<i>Bravo! Ai!</i>) e <b>onomatopeias</b> (<i>Bum! Tic-tac!</i>).', say: 'Uma narrativa organiza-se em situação inicial, desenvolvimento e desenlace, com personagens, espaço e tempo.' },
-          { pill: 'Conto Tradicional e Aventura', h: 'De Ali Babá a Pedro Alecrim e Ulisses', b: '• Em <i>Ali Babá</i>, o tesouro da caverna cria suspense.<br>• Em <i>Pedro Alecrim</i>, vemos o quotidiano, humor e família.<br>• Em <i>Ulisses</i>, a astúcia vence gigantes e tempestades ("Eu sou Ninguém!").', say: 'Contos maravilhosos e aventuras mostram personagens astutas em cenários inesquecíveis.' }
+          { pill: 'Estrutura e Personagens', h: 'Como se constrói uma boa história', vis: PortuguesIllus.narrativaArco(), b: 'Toda a narrativa tem <b>ação</b> (situação inicial, desenvolvimento e desenlace), <b>personagens</b> (principais e secundárias), <b>espaço</b> (onde) e <b>tempo</b> (quando).<br>• Nos diálogos aparecem também <b>interjeições</b> (<i>Bravo! Ai!</i>) e <b>onomatopeias</b> (<i>Bum! Tic-tac!</i>).', say: 'Uma narrativa organiza-se em situação inicial, desenvolvimento e desenlace, com personagens, espaço e tempo.' },
+          { pill: 'Conto Tradicional e Aventura', h: 'De Ali Babá a Pedro Alecrim e Ulisses', vis: PortuguesIllus.contoAventura(), b: '• Em <i>Ali Babá</i>, o tesouro da caverna cria suspense.<br>• Em <i>Pedro Alecrim</i>, vemos o quotidiano, humor e família.<br>• Em <i>Ulisses</i>, a astúcia vence gigantes e tempestades ("Eu sou Ninguém!").', say: 'Contos maravilhosos e aventuras mostram personagens astutas em cenários inesquecíveis.' }
         ],
         qc: { q: '"<i>Catrapum!</i> A arca caiu no convés." Que classe/recurso é a palavra <b>Catrapum</b>?', o: ['Onomatopeia', 'Adjetivo', 'Pronome pessoal'], a: 0, ex: 'Imita o som de uma queda: é uma <b>onomatopeia</b>.' },
         qs: [
@@ -1376,8 +1378,8 @@ const UNITS = [
         id: 'u2_s2', ic: '⚡', en: 'Verbos: Modos, Tempos e Subclasses', pt: 'Indicativo, Conjuntivo, Imperativo, Copulativo e Auxiliar',
         rule: '<b>Verbo principal</b> (transitivo ou intransitivo), <b>copulativo</b> (<i>ser, estar, ficar, parecer, continuar, permanecer</i> + predicativo do sujeito) e <b>auxiliar</b> (<i>ter, haver, ser</i> em tempos compostos ou passiva).',
         slides: [
-          { pill: 'Regular vs. Irregular & Modos', h: 'Os verbos em movimento', b: '• <b>Regulares</b> mantêm o radical igual ao conjugar (<i>cantar: canto, cantava</i>).<br>• <b>Irregulares</b> mudam o radical ou terminações (<i>fazer: faço, fiz; ser: sou, fui</i>).<br>• <b>Modos:</b> Indicativo (facto), Conjuntivo (desejo/dúvida), Imperativo (ordem), Condicional (hipótese: <i>leria</i>).', say: 'Os verbos podem ser regulares ou irregulares e conjugam-se nos modos indicativo, conjuntivo, imperativo e condicional.' },
-          { pill: 'Subclasses do Verbo', h: 'Principal, Copulativo e Auxiliar', b: '• <b>Principal transitivo:</b> pede complemento (<i>O Pedro <u>leu um livro</u></i>).<br>• <b>Principal intransitivo:</b> não pede complemento (<i>O bebé <u>dormiu</u></i>).<br>• <b>Copulativo:</b> liga o sujeito ao predicativo (<i><u>ser, estar, ficar, parecer</u></i>).<br>• <b>Auxiliar:</b> ajuda outro verbo (<i><u>Tenho</u> estudado; <u>foi</u> escrito</i>).', say: 'Os verbos principais podem ser transitivos ou intransitivos; os copulativos ligam o sujeito a uma qualidade; os auxiliares acompanham outro verbo.' }
+          { pill: 'Regular vs. Irregular & Modos', h: 'Os verbos em movimento', vis: PortuguesIllus.verbosModos(), b: '• <b>Regulares</b> mantêm o radical igual ao conjugar (<i>cantar: canto, cantava</i>).<br>• <b>Irregulares</b> mudam o radical ou terminações (<i>fazer: faço, fiz; ser: sou, fui</i>).<br>• <b>Modos:</b> Indicativo (facto), Conjuntivo (desejo/dúvida), Imperativo (ordem), Condicional (hipótese: <i>leria</i>).', say: 'Os verbos podem ser regulares ou irregulares e conjugam-se nos modos indicativo, conjuntivo, imperativo e condicional.' },
+          { pill: 'Subclasses do Verbo', h: 'Principal, Copulativo e Auxiliar', vis: PortuguesIllus.subclassesVerbo(), b: '• <b>Principal transitivo:</b> pede complemento (<i>O Pedro <u>leu um livro</u></i>).<br>• <b>Principal intransitivo:</b> não pede complemento (<i>O bebé <u>dormiu</u></i>).<br>• <b>Copulativo:</b> liga o sujeito ao predicativo (<i><u>ser, estar, ficar, parecer</u></i>).<br>• <b>Auxiliar:</b> ajuda outro verbo (<i><u>Tenho</u> estudado; <u>foi</u> escrito</i>).', say: 'Os verbos principais podem ser transitivos ou intransitivos; os copulativos ligam o sujeito a uma qualidade; os auxiliares acompanham outro verbo.' }
         ],
         qc: { q: 'Em "<i>A sala <b>ficou</b> silenciosa</i>", o verbo <b>ficou</b> pertence a que subclasse?', o: ['Verbo copulativo', 'Verbo intransitivo', 'Verbo auxiliar'], a: 0, ex: 'Liga o sujeito (<i>A sala</i>) ao predicativo (<i>silenciosa</i>): é <b>copulativo</b>.' },
         qs: [
@@ -1393,7 +1395,7 @@ const UNITS = [
         id: 'u2_s3', ic: '🧩', en: 'Funções Sintáticas e Frase Passiva', pt: 'Sujeito, complementos e transformação ativa ↔ passiva',
         rule: '<b>Na passiva:</b> o Complemento Direto da ativa vira <b>Sujeito</b>; o verbo vai para <i>ser + particípio</i>; e o Sujeito da ativa vira <b>Complemento Agente da Passiva</b> (<i>por / pelo / pela</i>).',
         slides: [
-          { pill: 'Complementos e Predicativo', h: 'Quem completa o sentido do verbo?', b: '• <b>Complemento Direto (CD):</b> responde a <i>o quê? / quem?</i> sem preposição (<i>O Lino leu <u>o conto</u></i>).<br>• <b>Complemento Indireto (CI):</b> responde a <i>a quem?</i> (<i>Deu uma dica <u>ao colega</u></i>).<br>• <b>Complemento Oblíquo (CO):</b> exigido pelo verbo com preposição ou advérbio de lugar/modo (<i>Fui <u>ao teatro</u></i>; <i>Mora <u>ali</u></i>).<br>• <b>Predicativo do Sujeito:</b> vem após verbo copulativo (<i>A história é <u>fascinante</u></i>).', say: 'Os complementos completam o verbo: direto, indireto e oblíquo. Após verbo copulativo temos o predicativo do sujeito.' },
+          { pill: 'Complementos e Predicativo', h: 'Quem completa o sentido do verbo?', vis: PortuguesIllus.funcoesSintaticas(), b: '• <b>Complemento Direto (CD):</b> responde a <i>o quê? / quem?</i> sem preposição (<i>O Lino leu <u>o conto</u></i>).<br>• <b>Complemento Indireto (CI):</b> responde a <i>a quem?</i> (<i>Deu uma dica <u>ao colega</u></i>).<br>• <b>Complemento Oblíquo (CO):</b> exigido pelo verbo com preposição ou advérbio de lugar/modo (<i>Fui <u>ao teatro</u></i>; <i>Mora <u>ali</u></i>).<br>• <b>Predicativo do Sujeito:</b> vem após verbo copulativo (<i>A história é <u>fascinante</u></i>).', say: 'Os complementos completam o verbo: direto, indireto e oblíquo. Após verbo copulativo temos o predicativo do sujeito.' },
           { pill: 'Laboratório Interativo', h: 'Frase Ativa ↔ Frase Passiva', html: '<div id="labSyntax"></div>', b: 'Experimenta os dois botões acima! Só frases com <b>Complemento Direto</b> podem passar à passiva.', say: 'Na frase passiva o complemento direto passa a sujeito, entra o verbo auxiliar ser e o antigo sujeito vira complemento agente da passiva.' }
         ],
         qc: { q: 'Em "<i>A carta foi escrita <b>pelo Pedro</b></i>", que função tem <b>pelo Pedro</b>?', o: ['Complemento agente da passiva', 'Complemento direto', 'Vocativo'], a: 0, ex: 'Quem pratica a ação numa frase passiva é o <b>complemento agente da passiva</b>.' },
@@ -1409,6 +1411,7 @@ const UNITS = [
       },
       {
         id: 'u2_read', ic: '📖', en: 'Leitura: A Astúcia de Ulisses', pt: 'Interpretação e gramática em contexto',
+        vis: PortuguesIllus.storyUlisses(),
         story: [
           'Quando o navio ficou preso na ilha do gigante, Ulisses manteve a calma e pensou num plano.',
           'O herói, corajoso e astuto, ofereceu uma bebida doce ao ciclope Polifemo.',
@@ -1482,8 +1485,8 @@ const UNITS = [
         id: 'u3_s1', ic: '🎬', en: 'Texto Dramático: Atos, Cenas e Didascálias', pt: 'Como ler e encenar uma peça de teatro',
         rule: '<b>Texto dramático = Texto principal</b> (falas) + <b>Texto secundário</b> (indicações cénicas/didascálias, elenco, divisão em atos e cenas).',
         slides: [
-          { pill: 'Elementos do Teatro', h: 'Do papel para o palco', b: 'Ao ler uma peça como <i>Os Piratas</i> de Manuel António Pina, distinguimos:<br>1. <b>Paratextos e Elenco:</b> título, autor, lista de personagens.<br>2. <b>Texto principal:</b> o nome da personagem em maiúsculas seguido da fala.<br>3. <b>Didascálias (texto secundário):</b> entre parênteses/itálico para guiar atores, luz, sons e cenário.', say: 'No texto dramático distinguimos o texto principal, que são as falas, e o texto secundário ou didascálias, que orientam a representação.' },
-          { pill: 'Atos, Cenas e Espaço', h: 'Organização da peça', b: '• Um <b>Ato</b> é uma grande divisão (muitas vezes fecha o pano para mudar de cenário ou passar tempo).<br>• Cada <b>Cena</b> muda quando alguém entra ou sai do palco.<br>• A fala longa de uma só personagem consigo mesma chama-se <b>monólogo</b>.', say: 'Um ato muda grandes momentos ou cenários; a cena muda quando entram ou saem personagens.' }
+          { pill: 'Elementos do Teatro', h: 'Do papel para o palco', vis: PortuguesIllus.teatroPalco(), b: 'Ao ler uma peça como <i>Os Piratas</i> de Manuel António Pina, distinguimos:<br>1. <b>Paratextos e Elenco:</b> título, autor, lista de personagens.<br>2. <b>Texto principal:</b> o nome da personagem em maiúsculas seguido da fala.<br>3. <b>Didascálias (texto secundário):</b> entre parênteses/itálico para guiar atores, luz, sons e cenário.', say: 'No texto dramático distinguimos o texto principal, que são as falas, e o texto secundário ou didascálias, que orientam a representação.' },
+          { pill: 'Atos, Cenas e Espaço', h: 'Organização da peça', vis: PortuguesIllus.atosCenas(), b: '• Um <b>Ato</b> é uma grande divisão (muitas vezes fecha o pano para mudar de cenário ou passar tempo).<br>• Cada <b>Cena</b> muda quando alguém entra ou sai do palco.<br>• A fala longa de uma só personagem consigo mesma chama-se <b>monólogo</b>.', say: 'Um ato muda grandes momentos ou cenários; a cena muda quando entram ou saem personagens.' }
         ],
         qc: { q: '<i>PIRATA (olhando pelo óculo, entusiasmado): Vejo terra!</i> — A parte entre parênteses é:', o: ['Uma didascália (indicação cénica)', 'Um verso decassilábico', 'O discurso indireto'], a: 0, ex: 'Orienta o gesto e a expressão do ator: é uma <b>didascália</b>.' },
         qs: [
@@ -1498,8 +1501,8 @@ const UNITS = [
         id: 'u3_s2', ic: '💬', en: 'Discurso Direto e Discurso Indireto', pt: 'Regras de transformação passo a passo',
         rule: '<b>Direto → Indireto:</b> 1.ª/2.ª pessoa → <b>3.ª pessoa</b>; Presente → <b>Pret. Imperfeito</b>; Pret. Perfeito → <b>Pret. Mais-que-perfeito</b>; Futuro → <b>Condicional</b>; <i>aqui → ali</i>; <i>hoje → naquele dia</i>; <i>amanhã → no dia seguinte</i>.',
         slides: [
-          { pill: 'Mudanças na Frase', h: 'O que muda ao contar o que alguém disse', b: 'Quando passas do <b>discurso direto</b> para o <b>indireto</b>:<br>• Desaparecem o travessão/aspas e os pontos <i>!</i> e <i>?</i>.<br>• Entra <i>que</i> (ou <i>se</i> nas perguntas) e mudam pessoas, verbos e advérbios:<br><i>"Hoje <b>estou aqui</b> feliz!"</i> → <i>Ele disse que <b>estava ali</b> feliz <b>naquele dia</b>.</i>', say: 'No discurso indireto mudam os pronomes, os tempos verbais e os marcadores de lugar e tempo como hoje para naquele dia.' },
-          { pill: 'Tabela Rápida', h: 'Os 5 truques de ouro', b: '• <i>eu / nós</i> → <b>ele / eles</b><br>• <i>agora / hoje</i> → <b>naquele momento / naquele dia</b><br>• <i>amanhã</i> → <b>no dia seguinte</b><br>• <i>este</i> → <b>aquele</b><br>• <i>imperativo ("Lê!")</i> → <b>pret. imperfeito do conjuntivo</b> (<i>pediu que lesse</i>).', say: 'Lembra-te: este passa para aquele, amanhã para no dia seguinte, e o imperativo passa ao conjuntivo.' }
+          { pill: 'Mudanças na Frase', h: 'O que muda ao contar o que alguém disse', vis: PortuguesIllus.discursoTransform(), b: 'Quando passas do <b>discurso direto</b> para o <b>indireto</b>:<br>• Desaparecem o travessão/aspas e os pontos <i>!</i> e <i>?</i>.<br>• Entra <i>que</i> (ou <i>se</i> nas perguntas) e mudam pessoas, verbos e advérbios:<br><i>"Hoje <b>estou aqui</b> feliz!"</i> → <i>Ele disse que <b>estava ali</b> feliz <b>naquele dia</b>.</i>', say: 'No discurso indireto mudam os pronomes, os tempos verbais e os marcadores de lugar e tempo como hoje para naquele dia.' },
+          { pill: 'Tabela Rápida', h: 'Os 5 truques de ouro', vis: PortuguesIllus.discursoTabela(), b: '• <i>eu / nós</i> → <b>ele / eles</b><br>• <i>agora / hoje</i> → <b>naquele momento / naquele dia</b><br>• <i>amanhã</i> → <b>no dia seguinte</b><br>• <i>este</i> → <b>aquele</b><br>• <i>imperativo ("Lê!")</i> → <b>pret. imperfeito do conjuntivo</b> (<i>pediu que lesse</i>).', say: 'Lembra-te: este passa para aquele, amanhã para no dia seguinte, e o imperativo passa ao conjuntivo.' }
         ],
         qc: { q: '"<i>Eu chego amanhã</i>", disse a Mariana. Como fica no <b>discurso indireto</b>?', o: ['A Mariana disse que chegava no dia seguinte.', 'A Mariana disse que eu chego amanhã.', 'A Mariana gritou: chegarei ontem.'], a: 0, ex: '<i>Eu → ela</i>, <i>chego (pres.) → chegava (imp.)</i>, <i>amanhã → no dia seguinte</i>.' },
         qs: [
@@ -1515,7 +1518,7 @@ const UNITS = [
         id: 'u3_s3', ic: '✨', en: 'Recursos Expressivos', pt: 'Comparação, metáfora, personificação, anáfora e enumeração',
         rule: '<b>Comparação:</b> usa <i>como, parece, tal qual</i>. <b>Metáfora:</b> compara sem usar "como". <b>Personificação:</b> dá vida/sentimentos humanos a seres não humanos. <b>Enumeração:</b> lista vários elementos seguidos.',
         slides: [
-          { pill: 'Imagens e Emoções na Escrita', h: 'Os 6 recursos expressivos do 6.º ano', b: '• <b>Comparação:</b> <i>Veloz <b>como</b> o vento.</i><br>• <b>Metáfora:</b> <i>Os teus cabelos são <b>ouro</b>.</i><br>• <b>Personificação:</b> <i>A floresta <b>sussurrou</b> segredos.</i><br>• <b>Anáfora:</b> repetição inicial em frases/versos.<br>• <b>Enumeração:</b> <i>Trouxe mapas, bússolas, cadernos e lanternas.</i><br>• <b>Onomatopeia:</b> imita sons (<i>Zás!</i>).', say: 'A comparação usa como; a metáfora funde ideias diretamente; a personificação dá gestos humanos à natureza.' }
+          { pill: 'Imagens e Emoções na Escrita', h: 'Os 6 recursos expressivos do 6.º ano', vis: PortuguesIllus.recursosExpressivos(), b: '• <b>Comparação:</b> <i>Veloz <b>como</b> o vento.</i><br>• <b>Metáfora:</b> <i>Os teus cabelos são <b>ouro</b>.</i><br>• <b>Personificação:</b> <i>A floresta <b>sussurrou</b> segredos.</i><br>• <b>Anáfora:</b> repetição inicial em frases/versos.<br>• <b>Enumeração:</b> <i>Trouxe mapas, bússolas, cadernos e lanternas.</i><br>• <b>Onomatopeia:</b> imita sons (<i>Zás!</i>).', say: 'A comparação usa como; a metáfora funde ideias diretamente; a personificação dá gestos humanos à natureza.' }
         ],
         qc: { q: '"<i>As ondas do mar dançavam alegres sob o luar.</i>" Que recurso encontras aqui?', o: ['Personificação', 'Enumeração', 'Onomatopeia'], a: 0, ex: 'Dançar alegremente é uma ação humana dada às ondas: <b>personificação</b>.' },
         qs: [
@@ -1528,6 +1531,7 @@ const UNITS = [
       },
       {
         id: 'u3_read', ic: '📖', en: 'Leitura: A Arca do Teatro (Cena I)', pt: 'Lê o excerto dramático com atenção',
+        vis: PortuguesIllus.storyTeatro(),
         story: [
           'ATO I — CENA I (Um convés antigo com cordas e uma arca fechada no centro.)',
           'CAPITÃO (segurando uma lanterna trémula): Rapazes, esta arca guarda mapas ou ouro?',
@@ -1602,7 +1606,7 @@ const UNITS = [
         rule: '<b>Rima emparelhada:</b> AABB. <b>Rima cruzada:</b> ABAB. <b>Rima interpolada:</b> ABBA. <b>Sílabas métricas:</b> contam-se até à última tónica (e unem-se vogais átonas entre palavras — <i>elisão</i>).',
         slides: [
           { pill: 'Esquemas Rimáticos', h: 'A música das palavras no fim dos versos', vis: svgPoemRhyme(), b: '• <b>Emparelhada (AABB):</b> versos seguidos rimam aos pares (1-2 e 3-4).<br>• <b>Cruzada (ABAB):</b> alterna (1-3 e 2-4).<br>• <b>Interpolada (ABBA):</b> os versos do meio rimam dentro dos extremos (1-4 e 2-3).<br>• Se o poema conta uma história em verso, é um <b>poema narrativo</b>.', say: 'Os três esquemas de rima principais são emparelhada AABB, cruzada ABAB e interpolada ABBA.' },
-          { pill: 'Sílabas Métricas', h: 'Como contar no ritmo do poema', b: 'Ao contar sílabas métricas, paramos na <b>última sílaba tónica</b> do verso.<br>Exemplo: <i>"O céu brilha na manhã"</i> → O-céu-bri-lha-na-ma-<b>nhã</b> = <b>7 sílabas métricas</b> (redondilha maior!).<br>Se a última palavra for grave (<i>lu-a</i>), o <i>-a</i> final já não se conta!', say: 'Na métrica, contamos as sílabas apenas até à última sílaba tónica do verso.' }
+          { pill: 'Sílabas Métricas', h: 'Como contar no ritmo do poema', vis: PortuguesIllus.silabasMetricas(), b: 'Ao contar sílabas métricas, paramos na <b>última sílaba tónica</b> do verso.<br>Exemplo: <i>"O céu brilha na manhã"</i> → O-céu-bri-lha-na-ma-<b>nhã</b> = <b>7 sílabas métricas</b> (redondilha maior!).<br>Se a última palavra for grave (<i>lu-a</i>), o <i>-a</i> final já não se conta!', say: 'Na métrica, contamos as sílabas apenas até à última sílaba tónica do verso.' }
         ],
         qc: { q: 'Numa quadra com esquema de rima <b>AABB</b> (verso 1 rima com 2, verso 3 rima com 4), a rima é:', o: ['Emparelhada', 'Cruzada', 'Interpolada'], a: 0, ex: 'Aos pares seguidos (AA BB) = <b>rima emparelhada</b>.' },
         qs: [
@@ -1617,8 +1621,8 @@ const UNITS = [
         id: 'u4_s2', ic: '🧱', en: 'Formação de Palavras', pt: 'Simples vs. complexas, derivação e composição',
         rule: '<b>Palavra simples:</b> só um radical (<i>flor</i>). <b>Derivada:</b> radical + afixo (prefixo antes: <i>re-ler</i>; sufixo depois: <i>flor-ista</i>; parassintética: <i>a-noit-ecer</i>). <b>Composta:</b> 2+ radicais/palavras (<i>gira-sol, lusofonia</i>).',
         slides: [
-          { pill: 'Derivação', h: 'Construir palavras com prefixos e sufixos', b: '• <b>Prefixação:</b> afixo antes (<i><u>des</u>leal, <u>re</u>escrever</i>).<br>• <b>Sufixação:</b> afixo depois (<i>livr<u>aria</u>, feliz<u>mente</u></i>).<br>• <b>Prefixação e sufixação simultâneas:</b> <i><u>in</u>feliz<u>mente</u></i> (existem <i>infeliz</i> e <i>felizmente</i>!).<br>• <b>Parassíntese:</b> prefixo e sufixo juntos obrigatórios (<i><u>en</u>velh<u>ecer</u></i> — não existe <i>*velhecer</i>!).', say: 'Na derivação acrescentamos prefixos antes ou sufixos depois do radical.' },
-          { pill: 'Composição', h: 'Juntar dois radicais ou palavras', b: '• <b>Composição morfológica:</b> junta dois radicais (muitas vezes de origem grega/latina com vogal de ligação: <i>auto<u>móvel</u>, agri<u>cultura</u>, luso-descendente</i>).<br>• <b>Composição morfossintática:</b> junta duas palavras da língua (<i>guarda-chuva, fim de semana, saca-rolhas</i>).', say: 'Na composição juntamos dois ou mais radicais ou palavras completas para formar uma nova palavra.' }
+          { pill: 'Derivação', h: 'Construir palavras com prefixos e sufixos', vis: PortuguesIllus.derivacaoBlocos(), b: '• <b>Prefixação:</b> afixo antes (<i><u>des</u>leal, <u>re</u>escrever</i>).<br>• <b>Sufixação:</b> afixo depois (<i>livr<u>aria</u>, feliz<u>mente</u></i>).<br>• <b>Prefixação e sufixação simultâneas:</b> <i><u>in</u>feliz<u>mente</u></i> (existem <i>infeliz</i> e <i>felizmente</i>!).<br>• <b>Parassíntese:</b> prefixo e sufixo juntos obrigatórios (<i><u>en</u>velh<u>ecer</u></i> — não existe <i>*velhecer</i>!).', say: 'Na derivação acrescentamos prefixos antes ou sufixos depois do radical.' },
+          { pill: 'Composição', h: 'Juntar dois radicais ou palavras', vis: PortuguesIllus.composicaoBlocos(), b: '• <b>Composição morfológica:</b> junta dois radicais (muitas vezes de origem grega/latina com vogal de ligação: <i>auto<u>móvel</u>, agri<u>cultura</u>, luso-descendente</i>).<br>• <b>Composição morfossintática:</b> junta duas palavras da língua (<i>guarda-chuva, fim de semana, saca-rolhas</i>).', say: 'Na composição juntamos dois ou mais radicais ou palavras completas para formar uma nova palavra.' }
         ],
         qc: { q: 'Como se formou a palavra <b>alegria</b> a partir de <i>alegre</i>?', o: ['Derivação por sufixação', 'Composição morfossintática', 'Palavra simples'], a: 0, ex: 'Acrescentou-se o sufixo <i>-ia</i> ao radical: <b>derivação por sufixação</b>.' },
         qs: [
@@ -1633,8 +1637,8 @@ const UNITS = [
         id: 'u4_s3', ic: '🔗', en: 'Frase Simples e Frase Complexa', pt: 'Orações coordenadas e subordinadas adverbiais',
         rule: '<b>Coordenadas copulativas:</b> <i>e, nem</i>. <b>Coordenadas adversativas:</b> <i>mas, porém, contudo</i>. <b>Subordinadas causais:</b> <i>porque, visto que, como</i>. <b>Subordinadas temporais:</b> <i>quando, enquanto, logo que</i>.',
         slides: [
-          { pill: 'Coordenação', h: 'Orações ligadas em pé de igualdade', b: '• <b>Oração coordenada copulativa:</b> junta ideias com <i><b>e</b></i> ou <i><b>nem</b></i> (<i>O Lino leu o poema <b>e</b> gostou muito</i>).<br>• <b>Oração coordenada adversativa:</b> mostra contraste/oposição com <i><b>mas, porém, contudo</b></i> (<i>Estava cansado, <b>mas</b> acabou a leitura</i>).', say: 'As orações coordenadas podem ser copulativas, quando somam ideias com e ou nem, ou adversativas, quando indicam contraste com mas.' },
-          { pill: 'Subordinação Adverbial', h: 'Causa (porquê) e Tempo (quando)', b: '• <b>Subordinada adverbial causal:</b> explica o motivo com <i><b>porque, visto que, já que</b></i> (<i>Fiquei feliz <b>porque tirei boa nota</b></i>).<br>• <b>Subordinada adverbial temporal:</b> situa no tempo com <i><b>quando, enquanto, antes que</b></i> (<i><b>Quando cheguei a casa</b>, li dois poemas</i>).', say: 'As orações subordinadas causais começam com porque ou visto que; as temporais usam quando ou enquanto.' }
+          { pill: 'Coordenação', h: 'Orações ligadas em pé de igualdade', vis: PortuguesIllus.coordenacaoPonte(), b: '• <b>Oração coordenada copulativa:</b> junta ideias com <i><b>e</b></i> ou <i><b>nem</b></i> (<i>O Lino leu o poema <b>e</b> gostou muito</i>).<br>• <b>Oração coordenada adversativa:</b> mostra contraste/oposição com <i><b>mas, porém, contudo</b></i> (<i>Estava cansado, <b>mas</b> acabou a leitura</i>).', say: 'As orações coordenadas podem ser copulativas, quando somam ideias com e ou nem, ou adversativas, quando indicam contraste com mas.' },
+          { pill: 'Subordinação Adverbial', h: 'Causa (porquê) e Tempo (quando)', vis: PortuguesIllus.subordinacaoCausaTempo(), b: '• <b>Subordinada adverbial causal:</b> explica o motivo com <i><b>porque, visto que, já que</b></i> (<i>Fiquei feliz <b>porque tirei boa nota</b></i>).<br>• <b>Subordinada adverbial temporal:</b> situa no tempo com <i><b>quando, enquanto, antes que</b></i> (<i><b>Quando cheguei a casa</b>, li dois poemas</i>).', say: 'As orações subordinadas causais começam com porque ou visto que; as temporais usam quando ou enquanto.' }
         ],
         qc: { q: 'Em "<i>Queria ir ao parque, <b>mas começou a chover</b></i>", a oração destacada é:', o: ['Coordenada adversativa', 'Coordenada copulativa', 'Subordinada temporal'], a: 0, ex: 'Usa <b>mas</b> (oposição/contraste): é <b>coordenada adversativa</b>.' },
         qs: [
@@ -1648,6 +1652,7 @@ const UNITS = [
       },
       {
         id: 'u4_read', ic: '📖', en: 'Leitura: No Jardim das Estrelas', pt: 'Analisa um poema passo a passo',
+        vis: PortuguesIllus.storyEstrelas(),
         story: [
           'Quando a noite desce mansa sobre o monte,',
           'E a lua prateada brilha sobre a fonte,',
@@ -2744,6 +2749,7 @@ function renderLesson() {
     html += `<div class="card">
       <span class="pill">📖 Leitura Interativa</span>
       <h2>${sec.en}</h2>
+      ${sec.vis || ''}
       <p class="muted">Toca em qualquer frase para a ouvir. Podes ativar o Foco de leitura!</p>
       <div class="row mb8">
         <button class="sm-btn ${V.storyPlaying ? 'on' : ''}" onclick="playAllStory()">${V.storyPlaying ? '⏹ Parar leitura' : '🔊 Ouvir tudo'}</button>

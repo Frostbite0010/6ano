@@ -1,4 +1,4 @@
-const VERSION = 'ano6-v21';
+const VERSION = 'ano6-v23';
 
 const PRECACHE = [
   './',
@@ -10,6 +10,7 @@ const PRECACHE = [
   './shared/illus-ciencias.js',
   './shared/illus-espanhol.js',
   './shared/illus-ingles.js',
+  './shared/illus-portugues.js',
   './shared/fonts/baloo2-latin.woff2',
   './shared/fonts/baloo2-latin-ext.woff2',
   './shared/fonts/lexend-latin.woff2',
