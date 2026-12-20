@@ -1678,6 +1678,7 @@ body.tour-open { padding-bottom: 300px; }
 <script src="../shared/profile.js"></script>
 <script src="../shared/tests.js"></script>
 <script src="../shared/games.js"></script>
+<script src="../shared/illus-matematica.js"></script>
 <script>
 'use strict';
 /* ==========================================================
@@ -2484,12 +2485,12 @@ function svgFracSubPizza(startNum, takeNum, den) {
 function svgFracDivCans() {
   let cans = '';
   for (let i = 0; i < 6; i++) {
-    const x = 14 + i * 36;
-    cans += `<rect x="${x}" y="22" width="26" height="44" rx="5" fill="#dfe4ff" stroke="#4454c7" stroke-width="2.5"/>`;
-    cans += `<rect x="${x}" y="22" width="26" height="10" rx="3" fill="#4454c7"/>`;
-    cans += `<text x="${x + 13}" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2238">½L</text>`;
+    const x = 14 + i * 38;
+    cans += `<rect x="${x}" y="22" width="30" height="44" rx="5" fill="#dfe4ff" stroke="#4454c7" stroke-width="2.5"/>`;
+    cans += `<rect x="${x}" y="22" width="30" height="10" rx="3" fill="#4454c7"/>`;
+    cans += `<text x="${x + 15}" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2238">½L</text>`;
   }
-  return `<div class="vis-box"><svg width="244" height="84" viewBox="0 0 244 84" aria-label="3 litros divididos em latas de meio litro">${cans}<text x="122" y="14" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">3 L ÷ ½ L = 6 latas</text></svg></div>`;
+  return `<div class="vis-box"><svg width="256" height="84" viewBox="0 0 256 84" aria-label="3 litros divididos em latas de meio litro">${cans}<text x="128" y="14" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">3 L ÷ ½ L = 6 latas</text></svg></div>`;
 }
 
 function svgFracBar(num, den, color = '#4454c7') {
@@ -2577,7 +2578,8 @@ const UNITS = [
           {
             title: 'As 2 regras de ouro da multiplicação',
             say: 'Para multiplicar potências com a mesma base, mantém-se a base e somam-se os expoentes. Com o mesmo expoente, multiplicam-se as bases e mantém-se o expoente.',
-            html: `${words([
+            html: `${MatematicaIllus.potMulRules()}
+            ${words([
               ['Mesma base', 'a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup><br>Ex.: 3<sup>2</sup> × 3<sup>4</sup> = 3<sup>6</sup>'],
               ['Mesmo expoente', 'a<sup>n</sup> × b<sup>n</sup> = (a × b)<sup>n</sup><br>Ex.: 2<sup>3</sup> × 5<sup>3</sup> = 10<sup>3</sup>']
             ])}
@@ -2603,7 +2605,8 @@ const UNITS = [
           {
             title: 'Dividir potências é o inverso de multiplicar!',
             say: 'Na divisão de potências com a mesma base, mantemos a base e subtraímos os expoentes. Com o mesmo expoente, dividimos as bases e mantemos o expoente.',
-            html: `${words([
+            html: `${MatematicaIllus.potDivRules()}
+            ${words([
               ['Mesma base', 'a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup><br>Ex.: 5<sup>6</sup> ÷ 5<sup>2</sup> = 5<sup>4</sup>'],
               ['Mesmo expoente', 'a<sup>n</sup> ÷ b<sup>n</sup> = (a ÷ b)<sup>n</sup><br>Ex.: 12<sup>3</sup> ÷ 4<sup>3</sup> = 3<sup>3</sup>']
             ])}
@@ -2612,7 +2615,8 @@ const UNITS = [
           {
             title: 'O superpoder do expoente ZERO',
             say: 'Qualquer número diferente de zero elevado a zero é igual a um! Por exemplo, cinco elevado a zero é igual a um.',
-            html: `<p>Repara: 5<sup>3</sup> ÷ 5<sup>3</sup> = 5<sup>3−3</sup> = <b>5<sup>0</sup></b>. Mas um número dividido por ele próprio dá sempre <b>1</b>!</p>
+            html: `${MatematicaIllus.potZero()}
+                   <p>Repara: 5<sup>3</sup> ÷ 5<sup>3</sup> = 5<sup>3−3</sup> = <b>5<sup>0</sup></b>. Mas um número dividido por ele próprio dá sempre <b>1</b>!</p>
                    <div class="rule good"><p class="t">🌟 Regra mágica</p><p><b>5<sup>0</sup> = 1</b> &nbsp;•&nbsp; <b>100<sup>0</sup> = 1</b> &nbsp;•&nbsp; <b>18<sup>0</sup> = 1</b> (sempre que a base ≠ 0!)</p></div>
                    <div class="rule warn"><p class="t">⚠️ Cuidado!</p><p><b>7<sup>0</sup> é 1</b>, e NÃO 0!</p></div>`
           }
@@ -2667,7 +2671,8 @@ const UNITS = [
           {
             title: 'Como calcular m.d.c. e m.m.c. sem confundir',
             say: 'Para o máximo divisor comum escolhes só os fatores comuns com o menor expoente. Para o mínimo múltiplo comum escolhes todos os fatores com o maior expoente.',
-            html: `${words([
+            html: `${MatematicaIllus.mdcMmcVenn()}
+            ${words([
               ['m.d.c. (exigente!)', 'Só fatores <b>comuns</b>, com o <b>menor</b> expoente.'],
               ['m.m.c. (generoso!)', '<b>Todos</b> os fatores (comuns e não comuns), com o <b>maior</b> expoente.']
             ])}
@@ -2676,7 +2681,8 @@ const UNITS = [
           {
             title: 'Quando usar cada um num problema?',
             say: 'Usa o máximo divisor comum para repartir em grupos iguais máximos, e o mínimo múltiplo comum quando eventos voltam a coincidir ao mesmo tempo.',
-            html: `<div class="rule"><p class="t">💡 Truque ${'${M().de}'} para problemas</p><p>✂️ <b>Dividir / repartir / maior número de caixas</b> → usa <b>m.d.c.</b><br>⏰ <b>Voltar a coincidir / ao mesmo tempo / de X em X minutos</b> → usa <b>m.m.c.</b></p></div>
+            html: `${MatematicaIllus.mdcMmcProblems()}
+                   <div class="rule"><p class="t">💡 Truque ${'${M().de}'} para problemas</p><p>✂️ <b>Dividir / repartir / maior número de caixas</b> → usa <b>m.d.c.</b><br>⏰ <b>Voltar a coincidir / ao mesmo tempo / de X em X minutos</b> → usa <b>m.m.c.</b></p></div>
                    <div class="rule warn"><p class="t">🤝 Primos entre si</p><p>Dois números sem divisores comuns além de 1 são <b>primos entre si</b> → o <b>m.d.c.</b> é sempre <b>1</b>!</p></div>`
           }
         ],
@@ -2694,6 +2700,7 @@ const UNITS = [
       },
       {
         id: 'u1_read', ic: '📖', en: 'Leitura: A Loja de Conchas', pt: 'Lê o problema frase a frase e responde',
+        vis: MatematicaIllus.storyConchas(),
         rule: 'Lê cada frase com calma. Toca na frase para a ouvir. Para repartir em cestinhos iguais ao máximo, usamos o <b>m.d.c.</b>!',
         story: [
           'A Melita tem uma pequena loja perto da praia onde vende conchas apanhadas na areia.',
@@ -2783,7 +2790,8 @@ const UNITS = [
           {
             title: 'Polígonos regulares e número de lados',
             say: 'Um polígono regular tem todos os lados iguais e todos os ângulos iguais, como o quadrado. Um retângulo ou um losango não têm ambos iguais ao mesmo tempo!',
-            html: `${words([
+            html: `${MatematicaIllus.poligonosRegulares()}
+            ${words([
               ['Regulares', 'Lados todos iguais <b>E</b> ângulos todos iguais (ex.: quadrado, triângulo equilátero).'],
               ['Nomes por lados', '3: Triângulo • 4: Quadrilátero • 5: Pentágono • 6: Hexágono • 8: Octógono.']
             ])}
@@ -2889,6 +2897,7 @@ const UNITS = [
       },
       {
         id: 'u2_read', ic: '📖', en: 'Leitura: Azulejos e Rosáceas', pt: 'A matemática nos monumentos de Portugal',
+        vis: MatematicaIllus.storyAzulejos(),
         rule: 'Toca em cada frase para ouvir. Podes ativar o "Foco de leitura" para destacar uma frase de cada vez.',
         story: [
           'Em Portugal, as paredes de muitas estações e igrejas estão decoradas com belos azulejos.',
@@ -3026,7 +3035,8 @@ const UNITS = [
           {
             title: 'Multiplicar é super direto!',
             say: 'Para multiplicar duas frações, não precisas do mesmo denominador! Basta multiplicar numerador com numerador e denominador com denominador.',
-            html: `${words([
+            html: `${MatematicaIllus.fracMulGrid()}
+            ${words([
               ['Multiplicação', `${frac('a', 'b')} × ${frac('c', 'd')} = ${frac('a × c', 'b × d')}`],
               ['Potência', `${fracParen('a', 'b', 'n')} = ${frac('a<sup>n</sup>', 'b<sup>n</sup>')}`]
             ])}
@@ -3058,7 +3068,8 @@ const UNITS = [
           {
             title: 'O truque M.T.I. da divisão de frações!',
             say: 'Para dividir duas frações, mantemos a primeira, trocamos o sinal de dividir por vezes, e invertemos a segunda fração!',
-            html: `<div class="rule good"><p class="t">🚀 Mantém • Troca • Inverte</p><p><span class="mexpr"><b>${frac(2, 3)} ÷ ${frac(1, 5)}</b> = ${frac(2, 3)} <b>×</b> ${frac(5, 1)} = <b>${frac(10, 3)}</b></span></p></div>`
+            html: `${MatematicaIllus.fracDivMTI()}
+            <div class="rule good"><p class="t">🚀 Mantém • Troca • Inverte</p><p><span class="mexpr"><b>${frac(2, 3)} ÷ ${frac(1, 5)}</b> = ${frac(2, 3)} <b>×</b> ${frac(5, 1)} = <b>${frac(10, 3)}</b></span></p></div>`
           }
         ],
         quickCheck: { q: `Teste rápido: qual é o inverso de <b>5</b>?`, o: [frac(1, 5), '5', '0'], a: 0, ex: '5 × 1/5 = 1 → o inverso de 5 é <b>1/5</b>!' },
@@ -3075,6 +3086,7 @@ const UNITS = [
       },
       {
         id: 'u3_read', ic: '📖', en: 'Leitura: A Compota da Laís', pt: 'Frações na cozinha — lê e resolve',
+        vis: MatematicaIllus.storyCompota(),
         rule: 'Toca em cada frase para ouvir. Usa "Ver a frase no texto" se precisares de confirmar os números.',
         story: [
           'No sábado, a Laís preparou 10 quilogramas de compota de framboesa caseira.',
@@ -4819,6 +4831,7 @@ function renderLesson() {
     html += `<div class="card">
       <span class="pill">📖 Leitura Interativa</span>
       <h2>${sec.en}</h2>
+      ${sec.vis || ''}
       <p class="muted">Toca em qualquer frase para a ouvir. Podes ativar o Foco de leitura!</p>
       <div class="row mb8">
         <button class="sm-btn ${V.storyPlaying ? 'on' : ''}" onclick="playAllStory()">${V.storyPlaying ? '⏹ Parar leitura' : '🔊 Ouvir tudo'}</button>
