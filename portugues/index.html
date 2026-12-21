@@ -2256,10 +2256,17 @@ function openEvidence(evIdx) {
    ========================================================== */
 function launchRewardGame(type) {
   const gameKey = V.lastRes ? V.lastRes.gameKey : `free:${todayKey()}`;
+  if (S.gamePlayed[gameKey]) return;
   if (window.Ano6Games && window.Ano6Games.has(type)) {
     window.Ano6Games.open({
       gameId: type,
       subject: 'portugues',
+      onStart: () => {
+        S.gamePlayed[gameKey] = true;
+        saveState();
+        if (V.lastRes) V.lastRes.canPlayGame = false;
+        render();
+      },
       onReward: (won) => {
         S.gamePlayed[gameKey] = true;
         S.coins += won;
@@ -2952,7 +2959,7 @@ function renderResult() {
   if (r.canPlayGame) {
     html += `<div class="card soft center">
       <h3>🎁 Jogo de Prémio Desbloqueado!</h3>
-      <p class="muted">Sem temporizador, sem perder — escolhe o teu jogo (ganha +5 a +9 🪙):</p>
+      <p class="muted">Escolhe o teu jogo:</p>
       ${window.Ano6Games ? window.Ano6Games.pickerHtml('launchRewardGame') : `<div class="row mt8">
         <button class="big" onclick="launchRewardGame('mem')">🧩 Pares</button>
         <button class="big" onclick="launchRewardGame('balloon')">🎈 Balões</button>

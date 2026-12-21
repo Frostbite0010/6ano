@@ -5,10 +5,30 @@
   'use strict';
 
   var LIST = [
-    { id: 'peggle', emo: '🎯', name: 'Bola Saltitante', short: 'Aponta e faz ricochetes nos pinos dourados' },
-    { id: 'merge',  emo: '💎', name: 'Fusão de Cristais', short: 'Junta cristais iguais para criar joias raras' },
-    { id: 'bricks', emo: '🧱', name: 'Quebra-Blocos', short: 'Parte os blocos e apanha cápsulas mágicas' },
-    { id: 'hopper', emo: '☁️', name: 'Salto nas Nuvens', short: 'Sobe pelas nuvens até à Estrela Dourada' }
+    {
+      id: 'peggle',
+      emo: '🎯',
+      name: 'Bola Saltitante',
+      ic: '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#0f172a"/><circle cx="15" cy="18" r="4" fill="#38bdf8"/><circle cx="33" cy="18" r="4" fill="#fbbf24"/><circle cx="24" cy="28" r="4.5" fill="#4ade80"/><circle cx="24" cy="11" r="4" fill="#f8fafc" stroke="#fbbf24" stroke-width="2"/></svg>'
+    },
+    {
+      id: 'merge',
+      emo: '💎',
+      name: 'Fusão de Cristais',
+      ic: '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="17" cy="29" r="11" fill="#f472b6"/><circle cx="32" cy="28" r="9" fill="#38bdf8"/><circle cx="24" cy="15" r="7.5" fill="#facc15"/><circle cx="22" cy="13" r="2" fill="#fff" opacity=".8"/></svg>'
+    },
+    {
+      id: 'bricks',
+      emo: '🧱',
+      name: 'Quebra-Blocos',
+      ic: '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="6" y="10" width="16" height="7" rx="3" fill="#fb7185"/><rect x="26" y="10" width="16" height="7" rx="3" fill="#fb923c"/><rect x="6" y="20" width="16" height="7" rx="3" fill="#4ade80"/><rect x="26" y="20" width="16" height="7" rx="3" fill="#38bdf8"/><rect x="13" y="37" width="22" height="5" rx="2.5" fill="#64748b"/><circle cx="24" cy="31" r="3.5" fill="#facc15"/></svg>'
+    },
+    {
+      id: 'hopper',
+      emo: '☁️',
+      name: 'Salto nas Nuvens',
+      ic: '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="6" y="30" width="36" height="10" rx="5" fill="#bae6fd"/><rect x="16" y="26" width="16" height="5" rx="2.5" fill="#f472b6"/><circle cx="24" cy="15" r="8" fill="#8b5cf6" stroke="#fff" stroke-width="2"/></svg>'
+    }
   ];
 
   function has(id) {
@@ -29,15 +49,15 @@
     var st = document.createElement('style');
     st.id = 'ano6-games-css';
     st.textContent =
-      '.ag-picker{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;margin-top:10px}' +
-      '@media(max-width:440px){.ag-picker{grid-template-columns:1fr}}' +
-      '.ag-pick-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;border:2px solid var(--accent-dark,var(--accent));background:var(--accent);color:var(--on-accent,#fff);font-family:var(--font-display,var(--display,"Baloo 2",sans-serif));font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--accent-dark,var(--accent));transition:transform .1s,filter .15s}' +
+      '.ag-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:10px}' +
+      '.ag-pick-btn{display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;padding:12px 12px;border-radius:18px;border:2px solid var(--accent-dark,var(--accent));background:var(--accent);color:var(--on-accent,#fff);font-family:var(--font-display,var(--display,"Baloo 2",sans-serif));font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 0 var(--accent-dark,var(--accent));transition:transform .1s,filter .15s}' +
       '.ag-pick-btn:hover{filter:brightness(1.06)}' +
       '.ag-pick-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-dark,var(--accent))}' +
-      '.ag-pick-emo{font-size:26px;line-height:1;flex-shrink:0}' +
-      '.ag-pick-meta{min-width:0;flex:1}' +
-      '.ag-pick-t{font-size:17px;line-height:1.15;display:block}' +
-      '.ag-pick-s{font-size:12px;font-weight:600;opacity:.9;display:block;margin-top:2px;line-height:1.25}' +
+      '.ag-pick-ic{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:34px;height:34px}' +
+      '.ag-pick-ic svg{width:34px;height:34px;display:block}' +
+      '.ag-pick-t{font-size:inherit;line-height:1.15;display:block;min-width:0;overflow-wrap:normal;word-break:normal}' +
+      '@media(max-width:440px){.ag-picker{gap:8px}.ag-pick-btn{padding:10px 8px;gap:7px;font-size:14px}.ag-pick-ic,.ag-pick-ic svg{width:28px;height:28px}}' +
+      '@media(max-width:360px){.ag-picker{gap:6px}.ag-pick-btn{padding:9px 7px;gap:6px;font-size:12.5px}.ag-pick-ic,.ag-pick-ic svg{width:24px;height:24px}}' +
       '.ag-bg{position:fixed;inset:0;background:rgba(10,16,24,.78);display:flex;align-items:center;justify-content:center;padding:10px;z-index:1300}' +
       '.ag-modal{background:var(--card);color:var(--fg);border:2px solid var(--accent);border-radius:24px;padding:14px 16px;max-width:500px;width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;box-shadow:0 20px 54px rgba(0,0,0,.48)}' +
       '.ag-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}' +
@@ -60,8 +80,8 @@
     return '<div class="ag-picker">' +
       LIST.map(function (g) {
         return '<button type="button" class="ag-pick-btn" onclick="' + esc(fnName) + '(\'' + g.id + '\')">' +
-          '<span class="ag-pick-emo" aria-hidden="true">' + g.emo + '</span>' +
-          '<span class="ag-pick-meta"><span class="ag-pick-t">' + esc(g.name) + '</span><span class="ag-pick-s">' + esc(g.short) + '</span></span>' +
+          '<span class="ag-pick-ic" aria-hidden="true">' + g.ic + '</span>' +
+          '<span class="ag-pick-t">' + esc(g.name) + '</span>' +
         '</button>';
       }).join('') +
     '</div>';
@@ -145,9 +165,16 @@
     close();
 
     var claimed = false;
+    var hasStarted = false;
     var rewardCoins = 5;
     var summaryPt = 'Jogaste ' + gMeta.name + '!';
     var roundReady = false;
+
+    function markStarted() {
+      if (hasStarted) return;
+      hasStarted = true;
+      if (typeof o.onStart === 'function') o.onStart();
+    }
 
     var root = document.createElement('div');
     root.id = 'ano6-game-root';
@@ -157,7 +184,6 @@
           '<div class="ag-head">' +
             '<h3 class="ag-title">' + gMeta.emo + ' ' + esc(gMeta.name) + '</h3>' +
             '<div class="ag-hbtns">' +
-              '<button type="button" class="ag-tbtn" id="agReset">↻ Novo</button>' +
               '<button type="button" class="ag-tbtn" id="agMute">' + (isSfxOn() ? '🔊 Som' : '🔇 Mudo') + '</button>' +
               '<button type="button" class="ag-tbtn" id="agClose">✕</button>' +
             '</div>' +
@@ -175,7 +201,6 @@
     var stageEl = document.getElementById('agStage');
     var claimBtn = document.getElementById('agClaim');
     var muteBtn = document.getElementById('agMute');
-    var resetBtn = document.getElementById('agReset');
 
     function setReward(coins, summary, ready) {
       rewardCoins = Math.max(5, Math.min(9, coins));
@@ -198,6 +223,10 @@
     }
 
     function doCancel() {
+      if (hasStarted) {
+        doClaim();
+        return;
+      }
       close();
       if (typeof o.onClose === 'function') o.onClose();
     }
@@ -232,11 +261,11 @@
       var canvas = document.getElementById('agC');
       var ctx = canvas.getContext('2d');
       var NOTES = [523, 587, 659, 698, 784, 880, 988, 1047, 1175];
-      var pegs = [], particles = [], orb = null, ballsLeft = 5, score = 0, bonus = 0;
+      var pegs = [], particles = [], orb = null, ballsLeft = 5, extraBalls = 0, roundEnded = false, score = 0, bonus = 0;
       var aimAngle = Math.PI / 2, bucketX = W / 2, bucketDir = 1.65, raf = 0;
 
       function build() {
-        pegs = []; particles = []; orb = null; ballsLeft = 5; score = 0; bonus = 0;
+        pegs = []; particles = []; orb = null; ballsLeft = 5; extraBalls = 0; roundEnded = false; score = 0; bonus = 0;
         for (var r = 0; r < 6; r++) {
           var cols = r % 2 === 0 ? 7 : 6;
           var sp = 49;
@@ -258,7 +287,7 @@
 
       function syncHud() {
         setHud(['⚪ Bolas: ' + ballsLeft, '✨ Pontos: ' + score, '🪙 Bónus: +' + Math.min(4, bonus)]);
-        setReward(5 + Math.min(4, bonus), 'Fizeste ' + score + ' pontos na Bola Saltitante!', ballsLeft === 0 || pegs.length === 0);
+        setReward(5 + Math.min(4, bonus), 'Fizeste ' + score + ' pontos na Bola Saltitante!', roundEnded || ballsLeft === 0 || pegs.length === 0);
       }
 
       function burst(x, y, col, n) {
@@ -270,7 +299,8 @@
       }
 
       function shoot() {
-        if (orb || ballsLeft <= 0) { if (!orb && ballsLeft <= 0) build(); return; }
+        if (orb || ballsLeft <= 0 || roundEnded) return;
+        markStarted();
         ballsLeft--;
         orb = {
           x: W / 2 + Math.cos(aimAngle) * 24, y: 28 + Math.sin(aimAngle) * 24,
@@ -288,7 +318,6 @@
 
       canvas.onpointermove = function (e) { aim(e.clientX, e.clientY); };
       canvas.onpointerdown = function (e) { aim(e.clientX, e.clientY); shoot(); };
-      resetBtn.onclick = build;
 
       function step() {
         bucketX += bucketDir;
@@ -331,17 +360,20 @@
           if (orb.stall > 35) { orb.vy -= 2.2; orb.vx += (Math.random() - 0.5) * 3; orb.stall = 0; }
 
           if (orb.y >= H - 28 && orb.y <= H - 8 && Math.abs(orb.x - bucketX) <= 44) {
-            ballsLeft++; bonus += 2; score += 100;
+            if (extraBalls < 2) { ballsLeft++; extraBalls++; }
+            bonus += 2; score += 100;
             burst(orb.x, H - 20, '#fbbf24', 16);
             playChord([523, 659, 784, 1047]);
             orb = null;
             pegs = pegs.filter(function (pk) { return !pk.hit; });
+            if (ballsLeft === 0 || pegs.length === 0) roundEnded = true;
             syncHud();
           } else if (orb && orb.y > H + 16) {
             pegs.forEach(function (pk) { if (pk.hit) burst(pk.x, pk.y, '#38bdf8', 5); });
             pegs = pegs.filter(function (pk) { return !pk.hit; });
             orb = null;
-            if (pegs.length === 0) { bonus += 4; playChord([523, 659, 784, 1047]); }
+            if (pegs.length === 0) { bonus += 4; roundEnded = true; playChord([523, 659, 784, 1047]); }
+            else if (ballsLeft === 0) { roundEnded = true; playChord([523, 659, 784]); }
             syncHud();
           }
         }
@@ -398,7 +430,7 @@
           ctx.fillStyle = '#fde047'; ctx.font = 'bold 19px system-ui'; ctx.textAlign = 'center';
           ctx.fillText('Ronda concluída! ✨ ' + score + ' pts', W / 2, H / 2 - 4);
           ctx.fillStyle = '#e2e8f0'; ctx.font = '13px system-ui';
-          ctx.fillText('Toca em Recolher abaixo ou joga outro tabuleiro', W / 2, H / 2 + 20);
+          ctx.fillText('Toca em Recolher abaixo para receber as moedas', W / 2, H / 2 + 20);
         }
         raf = requestAnimationFrame(step);
       }
@@ -423,10 +455,10 @@
         { r: 51, c1: '#c084fc', c2: '#7c3aed', name: 'Ametista' },
         { r: 61, c1: '#f472b6', c2: '#db2777', name: 'Prisma' }
       ];
-      var balls = [], particles = [], score = 0, merges = 0, curT = 0, nextT = 1, aimX = W / 2, cd = 0, raf = 0;
+      var balls = [], particles = [], score = 0, merges = 0, curT = 0, nextT = 1, aimX = W / 2, cd = 0, dropsLeft = 18, roundEnded = false, settleT = 0, raf = 0;
 
       function reset() {
-        balls = []; particles = []; score = 0; merges = 0;
+        balls = []; particles = []; score = 0; merges = 0; dropsLeft = 18; roundEnded = false; settleT = 0;
         curT = Math.floor(Math.random() * 3);
         nextT = Math.floor(Math.random() * 3);
         syncHud();
@@ -434,8 +466,8 @@
 
       function syncHud() {
         var bonus = Math.min(4, Math.floor(merges / 3));
-        setHud(['💎 Fusões: ' + merges, '✨ Pontos: ' + score, 'Próxima: ' + TIERS[nextT].name]);
-        setReward(5 + bonus, 'Fizeste ' + merges + ' fusões de cristais!', merges >= 3);
+        setHud(['🔮 Cristais: ' + dropsLeft, '💎 Fusões: ' + merges, 'Próxima: ' + TIERS[nextT].name]);
+        setReward(5 + bonus, 'Fizeste ' + merges + ' fusões de cristais!', roundEnded || merges >= 3);
       }
 
       function burst(x, y, col) {
@@ -453,7 +485,10 @@
       canvas.onpointermove = function (e) { move(e.clientX); };
       canvas.onpointerdown = function (e) {
         move(e.clientX);
-        if (cd > 0) return;
+        if (cd > 0 || dropsLeft <= 0 || roundEnded) return;
+        markStarted();
+        dropsLeft--;
+        settleT = 0;
         balls.push({ x: aimX, y: 46, vx: (Math.random() - 0.5) * 0.4, vy: 1, tier: curT, r: TIERS[curT].r, id: Math.random() });
         curT = nextT;
         nextT = Math.floor(Math.random() * 3);
@@ -461,7 +496,6 @@
         playTone(360 + curT * 50, 0.08, 'sine', 0.12);
         syncHud();
       };
-      resetBtn.onclick = reset;
 
       function drawGem(x, y, tier, alpha) {
         var t = TIERS[tier];
@@ -511,7 +545,17 @@
             }
           }
         }
-        if (add.length || Object.keys(rem).length) balls = balls.filter(function (b) { return !rem[b.id]; }).concat(add);
+        if (add.length || Object.keys(rem).length) {
+          balls = balls.filter(function (b) { return !rem[b.id]; }).concat(add);
+          if (dropsLeft === 0 && !roundEnded) settleT = 0;
+        } else if (dropsLeft === 0 && !roundEnded) {
+          settleT++;
+          if (settleT >= 75) {
+            roundEnded = true;
+            playChord([523, 659, 784, 1047]);
+            syncHud();
+          }
+        }
         if (balls.length > 20 && balls.some(function (b) { return b.y < 92 && Math.abs(b.vy) < 0.8; })) {
           balls.sort(function (a, b) { return a.tier - b.tier; });
           balls.splice(0, 4).forEach(function (c) { burst(c.x, c.y, '#fde047'); });
@@ -528,7 +572,7 @@
         ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(12, 82); ctx.lineTo(12, H - 12); ctx.lineTo(W - 12, H - 12); ctx.lineTo(W - 12, 82); ctx.stroke();
 
-        if (cd === 0) {
+        if (cd === 0 && dropsLeft > 0 && !roundEnded) {
           ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(aimX, 46); ctx.lineTo(aimX, H - 14); ctx.stroke(); ctx.setLineDash([]);
           drawGem(aimX, 46, curT, 0.92);
@@ -539,6 +583,13 @@
           ctx.fillStyle = pt.col; ctx.fill();
         });
         ctx.globalAlpha = 1;
+        if (roundEnded) {
+          ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.fillRect(0, H / 2 - 42, W, 84);
+          ctx.fillStyle = '#fde047'; ctx.font = 'bold 19px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('Ronda concluída! ✨ ' + merges + ' ' + (merges === 1 ? 'fusão' : 'fusões'), W / 2, H / 2 - 4);
+          ctx.fillStyle = '#e2e8f0'; ctx.font = '13px system-ui';
+          ctx.fillText('Toca em Recolher abaixo para receber as moedas', W / 2, H / 2 + 20);
+        }
         raf = requestAnimationFrame(step);
       }
 
@@ -554,10 +605,10 @@
       var canvas = document.getElementById('agC');
       var ctx = canvas.getContext('2d');
       var COLS = ['#fb7185', '#fb923c', '#facc15', '#4ade80', '#38bdf8'];
-      var bricks = [], balls = [], caps = [], particles = [], padX = W / 2, padW = 84, wideT = 0, score = 0, broken = 0, raf = 0;
+      var bricks = [], balls = [], caps = [], particles = [], padX = W / 2, padW = 84, wideT = 0, score = 0, broken = 0, reserveBalls = 2, roundEnded = false, raf = 0;
 
       function init() {
-        bricks = []; caps = []; particles = []; padW = 84; wideT = 0; score = 0; broken = 0;
+        bricks = []; caps = []; particles = []; padW = 84; wideT = 0; score = 0; broken = 0; reserveBalls = 2; roundEnded = false;
         for (var r = 0; r < 5; r++) {
           for (var c = 0; c < 8; c++) {
             bricks.push({ x: 14 + c * 47, y: 48 + r * 25, w: 42, h: 18, col: COLS[r], hp: r === 0 ? 2 : 1 });
@@ -569,8 +620,8 @@
 
       function syncHud() {
         var bonus = bricks.length === 0 ? 4 : Math.min(3, Math.floor(broken / 10));
-        setHud(['🧱 Blocos restantes: ' + bricks.length, '⚪ Bolas: ' + balls.length, '✨ Pontos: ' + score]);
-        setReward(5 + bonus, 'Partiste ' + broken + ' blocos no Quebra-Blocos!', broken >= 12 || bricks.length === 0);
+        setHud(['⚪ Bolas: ' + (balls.length + reserveBalls), '🧱 Blocos: ' + bricks.length, '✨ Pontos: ' + score]);
+        setReward(5 + bonus, 'Partiste ' + broken + ' blocos no Quebra-Blocos!', roundEnded || broken >= 12);
       }
 
       function burst(x, y, col) {
@@ -584,9 +635,11 @@
       canvas.onpointermove = function (e) { move(e.clientX); };
       canvas.onpointerdown = function (e) {
         move(e.clientX);
-        balls.forEach(function (b) { if (b.stuck) { b.stuck = false; b.vx = 2.8 * (Math.random() > 0.5 ? 1 : -1); b.vy = -4.2; playTone(520, 0.08, 'triangle', 0.12); } });
+        if (roundEnded) return;
+        var launched = false;
+        balls.forEach(function (b) { if (b.stuck) { b.stuck = false; b.vx = 2.8 * (Math.random() > 0.5 ? 1 : -1); b.vy = -4.2; launched = true; } });
+        if (launched) { markStarted(); playTone(520, 0.08, 'triangle', 0.12); }
       };
-      resetBtn.onclick = init;
 
       function step() {
         if (wideT > 0) { wideT--; if (wideT === 0) padW = 84; }
@@ -616,7 +669,25 @@
           }
         });
         balls = balls.filter(function (b) { return b.y < H + 18; });
-        if (balls.length === 0) { balls.push({ x: padX, y: H - 42, vx: 3, vy: -4, stuck: true }); syncHud(); }
+        if (!roundEnded) {
+          if (bricks.length === 0) {
+            roundEnded = true;
+            balls = [];
+            caps = [];
+            playChord([523, 659, 784, 1047]);
+            syncHud();
+          } else if (balls.length === 0) {
+            if (reserveBalls > 0) {
+              reserveBalls--;
+              balls.push({ x: padX, y: H - 42, vx: 3, vy: -4, stuck: true });
+            } else {
+              roundEnded = true;
+              caps = [];
+              playChord([523, 659, 784]);
+            }
+            syncHud();
+          }
+        }
         for (var k = caps.length - 1; k >= 0; k--) {
           var cp = caps[k]; cp.y += 2.2;
           if (cp.y >= H - 36 && cp.y <= H - 16 && Math.abs(cp.x - padX) <= padW / 2 + 10) {
@@ -646,13 +717,16 @@
         balls.forEach(function (b) { ctx.beginPath(); ctx.arc(b.x, b.y, 7.2, 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill(); });
         particles.forEach(function (pt) { ctx.globalAlpha = pt.life; ctx.beginPath(); ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2); ctx.fillStyle = pt.col; ctx.fill(); });
         ctx.globalAlpha = 1;
-        if (balls.some(function (b) { return b.stuck; }) && bricks.length > 0) {
+        if (!roundEnded && balls.some(function (b) { return b.stuck; }) && bricks.length > 0) {
           ctx.fillStyle = 'rgba(226,232,240,0.78)'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
           ctx.fillText('Toca no ecrã para lançar a bola', W / 2, H - 62);
         }
-        if (bricks.length === 0) {
-          ctx.fillStyle = '#4ade80'; ctx.font = 'bold 21px system-ui'; ctx.textAlign = 'center';
-          ctx.fillText('Tabuleiro limpo! 🎉', W / 2, H / 2);
+        if (roundEnded) {
+          ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.fillRect(0, H / 2 - 42, W, 84);
+          ctx.fillStyle = bricks.length === 0 ? '#4ade80' : '#fde047'; ctx.font = 'bold 19px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(bricks.length === 0 ? ('Tabuleiro limpo! 🎉 ' + score + ' pts') : ('Ronda concluída! ✨ ' + broken + ' blocos'), W / 2, H / 2 - 4);
+          ctx.fillStyle = '#e2e8f0'; ctx.font = '13px system-ui';
+          ctx.fillText('Toca em Recolher abaixo para receber as moedas', W / 2, H / 2 + 20);
         }
         raf = requestAnimationFrame(step);
       }
@@ -668,14 +742,14 @@
       stageEl.innerHTML = '<canvas class="ag-canvas" id="agC" width="' + W + '" height="' + H + '" style="background:#38bdf8"></canvas>';
       var canvas = document.getElementById('agC');
       var ctx = canvas.getContext('2d');
-      var player = { x: W / 2, y: 340, vx: 0, vy: -8 }, targetX = W / 2, camY = 0;
-      var clouds = [], coins = [], gotCoins = 0, won = false, raf = 0;
+      var player = { x: W / 2, y: 372, vx: 0, vy: 0 }, targetX = W / 2, camY = 0;
+      var clouds = [], coins = [], gotCoins = 0, won = false, started = false, raf = 0;
 
       var mascotCol = subject === 'matematica' ? '#995c2b' : subject === 'ciencias' ? '#16a34a' : subject === 'hgp' ? '#e67e30' : subject === 'portugues' ? '#ea8c45' : subject === 'espanhol' ? '#fb923c' : '#8b5cf6';
 
       function build() {
-        player = { x: W / 2, y: 340, vx: 0, vy: -9.5 };
-        targetX = W / 2; camY = 0; gotCoins = 0; won = false; clouds = []; coins = [];
+        player = { x: W / 2, y: 372, vx: 0, vy: 0 };
+        targetX = W / 2; camY = 0; gotCoins = 0; won = false; started = false; clouds = []; coins = [];
         clouds.push({ x: W / 2, y: 388, w: 118, spring: false, mv: 0 });
         var y = 314;
         while (y > -GOAL + 100) {
@@ -695,11 +769,19 @@
       }
 
       canvas.onpointermove = function (e) { targetX = canvasPos(canvas, e.clientX, 0).x; };
-      canvas.onpointerdown = function (e) { targetX = canvasPos(canvas, e.clientX, 0).x; if (won) build(); };
-      resetBtn.onclick = build;
+      canvas.onpointerdown = function (e) {
+        targetX = canvasPos(canvas, e.clientX, 0).x;
+        if (won) return;
+        if (!started) {
+          started = true;
+          player.vy = -10.5;
+          markStarted();
+          playTone(523, 0.08, 'triangle', 0.12);
+        }
+      };
 
       function step() {
-        if (!won) {
+        if (started && !won) {
           player.x += (targetX - player.x) * 0.16;
           if (player.x < 18) player.x = 18;
           if (player.x > W - 18) player.x = W - 18;
@@ -769,12 +851,18 @@
         ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(-3, 2); ctx.lineTo(3, 2); ctx.lineTo(0, 6.5); ctx.closePath(); ctx.fill();
         ctx.restore();
 
+        if (!started && !won) {
+          ctx.fillStyle = 'rgba(15,23,42,0.58)'; ctx.beginPath(); ctx.roundRect(W / 2 - 140, H / 2 - 22, 280, 44, 14); ctx.fill();
+          ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('Toca no ecrã para começar a saltar!', W / 2, H / 2 + 5);
+        }
+
         if (won) {
           ctx.fillStyle = 'rgba(15,23,42,0.8)'; ctx.fillRect(0, H / 2 - 42, W, 84);
           ctx.fillStyle = '#fde047'; ctx.font = 'bold 19px system-ui'; ctx.textAlign = 'center';
           ctx.fillText('Chegaste à Estrela! 🌟 (+' + gotCoins + ' moedas)', W / 2, H / 2 - 4);
           ctx.fillStyle = '#e2e8f0'; ctx.font = '13px system-ui';
-          ctx.fillText('Toca em Recolher abaixo ou toca para subir outra vez', W / 2, H / 2 + 20);
+          ctx.fillText('Toca em Recolher abaixo para receber as moedas', W / 2, H / 2 + 20);
         }
         raf = requestAnimationFrame(step);
       }
