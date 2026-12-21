@@ -1,4 +1,4 @@
-const VERSION = 'ano6-v27';
+const VERSION = 'ano6-v28';
 
 const PRECACHE = [
   './',
@@ -7,6 +7,7 @@ const PRECACHE = [
   './shared/profile.js',
   './shared/tests.js',
   './shared/games.js',
+  './shared/cards.js',
   './shared/illus-ciencias.js',
   './shared/illus-espanhol.js',
   './shared/illus-ingles.js',

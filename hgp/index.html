@@ -1899,6 +1899,7 @@ body.tour-open { padding-bottom: 300px; }
 <script src="../shared/profile.js"></script>
 <script src="../shared/tests.js"></script>
 <script src="../shared/games.js"></script>
+<script src="../shared/cards.js"></script>
 <script>
 window.PWA_BUILD=true;
 
@@ -5321,19 +5322,32 @@ function cardHtml(c,big=false){
   </div>`;
 }
 function drawCard(){const x=Math.random(),r=x<.1?3:x<.38?2:1,pool=CARDS.filter(c=>c.r===r);return pick(pool)}
+function normalizeSubjectCard(c, idx) {
+  return {
+    id: c.id,
+    index: idx + 1,
+    tier: c.r === 3 ? 'epica' : c.r === 2 ? 'rara' : 'comum',
+    tierLabel: c.r === 3 ? 'Super rara' : c.r === 2 ? 'Rara' : 'Comum',
+    title: c.en,
+    fact: c.f,
+    meta: c.p || '',
+    artSvg: '<svg viewBox="0 0 64 64" aria-hidden="true">' + CART[c.id] + '</svg>',
+    accent: c.c,
+    owned: !!CD[c.id],
+    count: CD[c.id] || 0
+  };
+}
 function cardsScreen(back=home){
+  const list=CARDS.map((c,i)=>normalizeSubjectCard(c,i));
   app.innerHTML=`
-  <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
-  <div class="card cstage">
-    <div class="wtop"><h2>Cartas de Portugal</h2><span id="wc">${coinChip()}</span></div>
-    <p class="sub" style="margin:0">Tens <b>${cardsGot()} de ${CARDS.length}</b> cartas. Cada pacote tem 3 cartas de curiosidades de HGP!</p>
-    <button class="big" id="buy" ${coins<PACK?'disabled':''}>${coins<PACK?`Faltam ${PACK-coins} moedas`:`Abrir um pacote por ${PACK} ${coinSvg(22)}`}</button>
-  </div>
-  <div class="cgrid">${CARDS.map(c=>CD[c.id]?`<button class="cbtn" data-c="${c.id}">${cardHtml(c)}${CD[c.id]>1?`<span class="cdup">×${CD[c.id]}</span>`:''}</button>`
-    :`<div class="cbtn locked"><div class="ccard empty"><span>?</span></div></div>`).join('')}</div>`;
+  <div class="top" style="margin-bottom:8px"><button class="back" id="bk">← Voltar</button><span id="wc">${coinChip()}</span></div>
+  ${window.Ano6Cards.albumHtml({title:'🃏 Cartas de Portugal',cards:list,coins,packCost:PACK,dupeCoins:DUPE,epicLabel:'Super raras'})}`;
   $('#bk').onclick=back;
-  $('#buy').onclick=openPack;
-  app.querySelectorAll('.cbtn[data-c]').forEach(b=>b.onclick=()=>cardView(b.dataset.c,()=>cardsScreen(back)));
+  window.Ano6Cards.bindAlbum(app,{
+    cards:list,
+    onBuyPack:openPack,
+    onSpeak:c=>speak(c.title+'. '+c.fact)
+  });
   top0();
   function openPack(){
     if(coins<PACK)return;
@@ -5342,19 +5356,18 @@ function cardsScreen(back=home){
     const marks=got.map(c=>{const dup=!!CD[c.id];CD[c.id]=(CD[c.id]||0)+1;if(dup)refund+=DUPE;return dup});
     if(refund)addCoins(refund);
     store.set('cards',CD);chime(true);if(got.some(c=>c.r>1))confetti();
-    app.innerHTML=`
-    <div class="card result pop" style="align-items:center">
-      <h2>O teu pacote!</h2>
-      <div class="cpack">${got.map((c,i)=>`<button class="cbtn flip" style="animation-delay:${i*.25}s" data-c="${c.id}">${cardHtml(c)}<span class="cnew">${marks[i]?`Repetida · +${DUPE}`:'Nova!'}</span></button>`).join('')}</div>
-      <p class="sub" style="margin:0">Toca numa carta para ler a curiosidade.</p>
-      <div class="row" style="width:100%">
-        <button class="big" id="again" ${coins<PACK?'disabled':''}>${coins<PACK?'Já não tens moedas para outro pacote':`Abrir outro por ${PACK} ${coinSvg(22)}`}</button>
-        <button class="big alt" id="alb">Ver o álbum</button>
-      </div>
-    </div>`;
-    app.querySelectorAll('.cbtn[data-c]').forEach(b=>b.onclick=()=>cardView(b.dataset.c,()=>cardsScreen(back)));
-    $('#again').onclick=openPack;$('#alb').onclick=()=>cardsScreen(back);
-    setTimeout(checkBadges,500);top0();
+    checkBadges();
+    cardsScreen(back);
+    window.Ano6Cards.openPackReveal({
+      pulled:got.map((c,i)=>({card:normalizeSubjectCard(c,CARDS.indexOf(c)),isDup:marks[i]})),
+      refund,
+      dupeCoins:DUPE,
+      packCost:PACK,
+      canBuyAnother:()=>coins>=PACK,
+      onBuyAnother:openPack,
+      onSpeak:c=>speak(c.title+'. '+c.fact),
+      onDone:()=>cardsScreen(back)
+    });
   }
 }
 function bindCardTilt(el){

@@ -682,6 +682,7 @@ body.tour-open { padding-bottom: 300px; }
 <script src="../shared/profile.js"></script>
 <script src="../shared/tests.js"></script>
 <script src="../shared/games.js"></script>
+<script src="../shared/cards.js"></script>
 <script src="../shared/illus-espanhol.js"></script>
 <script>
 'use strict';
@@ -2404,6 +2405,21 @@ function buyRoomItem(id) {
   checkBadges(); saveState(); chime(true); showToast(`${item.name} colocado no quarto ${M().de}!`); render();
 }
 
+function normalizeFactCard(c, idx) {
+  const owned = S.cardsOwned.includes(c.id);
+  return {
+    id: c.id,
+    index: idx + 1,
+    tier: c.tier,
+    tierLabel: c.tier === 'epica' ? 'Épica' : c.tier === 'rara' ? 'Rara' : 'Comum',
+    title: c.title,
+    fact: c.text,
+    emo: c.emo,
+    owned,
+    count: owned ? 1 : 0
+  };
+}
+
 function buyCardPack() {
   if (S.coins < 15) { showToast('Precisas de 15 moedas para abrir um pacote!'); return; }
   S.coins -= 15;
@@ -2418,8 +2434,20 @@ function buyCardPack() {
     pulled.push({ card, isDup });
   }
   S.coins += refund; checkBadges(); saveState();
-  V.packResult = { pulled, refund };
+  V.packResult = null;
   fanfare(2); render();
+  if (window.Ano6Cards) {
+    window.Ano6Cards.openPackReveal({
+      pulled: pulled.map(p => ({ card: normalizeFactCard(p.card, FACT_CARDS.indexOf(p.card)), isDup: p.isDup })),
+      refund,
+      dupeCoins: 3,
+      packCost: 15,
+      canBuyAnother: () => S.coins >= 15,
+      onBuyAnother: buyCardPack,
+      onSpeak: (card) => speak(card.title + '. ' + card.fact),
+      onDone: () => render()
+    });
+  }
 }
 
 function pinTap(d) {
@@ -3149,34 +3177,18 @@ function renderRoom() {
 
 function renderCards() {
   let html = renderTopChips(true, 'goHome()');
-  html += `<div class="card center">
-    <h2>🃏 Cartas de Curiosidades</h2>
-    <p class="muted">Colecionadas: <b>${S.cardsOwned.length}/${FACT_CARDS.length}</b> • Duplicadas devolvem 3 🪙!</p>
-    <button class="big green mt8" onclick="buyCardPack()">🎁 Abrir Pacote de 3 Cartas (15 🪙)</button>
-  </div>`;
-  if (V.packResult) {
-    html += `<div class="card soft"><h3>✨ Novas Cartas do Pacote!</h3>
-      ${V.packResult.pulled.map(p => `<div class="fcard ${p.card.tier === 'rara' ? 'rare' : p.card.tier === 'epica' ? 'epic' : ''}">
-        <span class="tier">${p.card.tier} ${p.isDup ? '• Repetida (+3 🪙)' : '• NOVA!'}</span>
-        <div><b>${p.card.emo} ${p.card.title}</b></div><div style="font-size:16px">${p.card.text}</div>
-      </div>`).join('')}
-    </div>`;
+  if (window.Ano6Cards) {
+    const cards = FACT_CARDS.map((c, idx) => normalizeFactCard(c, idx));
+    html += window.Ano6Cards.albumHtml({
+      title: '🃏 Cartas de Curiosidades',
+      cards,
+      coins: S.coins,
+      packCost: 15,
+      dupeCoins: 3,
+      epicLabel: 'Épicas'
+    });
+    return html;
   }
-  html += `<div class="sec-h">Álbum de Cartas (${S.cardsOwned.length}/${FACT_CARDS.length})</div>`;
-  FACT_CARDS.forEach(c => {
-    const owned = S.cardsOwned.includes(c.id), tierCls = c.tier === 'rara' ? 'rare' : c.tier === 'epica' ? 'epic' : '';
-    if (owned) {
-      html += `<div class="fcard ${tierCls}">
-        <div class="row" style="justify-content:space-between"><span class="tier">${c.tier}</span><button class="sm-btn spk" onclick="speak(this.dataset.say)" data-say="${escAttr(c.title + '. ' + c.text)}">🔊</button></div>
-        <div><b>${c.emo} ${c.title}</b></div><div style="font-size:16px;margin-top:4px">${c.text}</div>
-      </div>`;
-    } else {
-      html += `<div class="fcard ${tierCls} locked-card">
-        <div class="row" style="justify-content:space-between"><span class="tier">${c.tier}</span><span class="muted" style="font-size:13px">🔒 Por descobrir</span></div>
-        <div><b>❓ Carta Misteriosa</b></div><div class="muted" style="font-size:15px;margin-top:4px">Abre pacotes de cartas para desbloquear esta curiosidade!</div>
-      </div>`;
-    }
-  });
   return html;
 }
 
@@ -3378,6 +3390,13 @@ function render() {
   }
   out += renderWelcomeModal();
   app.innerHTML = changed ? `<div class="view-in">${out}</div>` : out;
+  if (V.screen === 'cards' && window.Ano6Cards) {
+    window.Ano6Cards.bindAlbum(app, {
+      cards: FACT_CARDS.map((c, idx) => normalizeFactCard(c, idx)),
+      onBuyPack: buyCardPack,
+      onSpeak: (card) => speak(card.title + '. ' + card.fact)
+    });
+  }
   mountLessonLab();
 }
 
