@@ -1,0 +1,827 @@
+/* Shared 6.º Ano Visual Polish Layer — Phase 1
+ * - Self-hosted Outfit variable display font (keeps Lexend for body/reading comfort)
+ * - Calm 3-layer surface hierarchy (Canvas -> Soft Cards -> Tactile 3D Controls)
+ * - 6 curated color skins via :root[data-skin="..."] in Light & Dark modes
+ * - Full prefers-reduced-motion & wide-spacing accessibility support
+ */
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('./fonts/outfit-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('./fonts/outfit-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
+   1. Global Display Font & Spacing Tokens
+   ========================================================================== */
+:root {
+  --font-display: "Outfit", "Lexend", system-ui, -apple-system, sans-serif;
+  --display: "Outfit", "Lexend", system-ui, -apple-system, sans-serif;
+  --canvas-glow: rgba(14, 165, 233, 0.08);
+  --surface-lift: 0 2px 6px rgba(15, 23, 42, 0.045), 0 12px 28px -14px var(--shadow), inset 0 1px 0 var(--card-sheen);
+  --surface-chip: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="dark"] {
+  --canvas-glow: rgba(56, 189, 248, 0.075);
+  --surface-lift: 0 2px 8px rgba(0, 0, 0, 0.24), 0 14px 30px -14px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--card-sheen);
+  --surface-chip: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas-glow: rgba(56, 189, 248, 0.075);
+    --surface-lift: 0 2px 8px rgba(0, 0, 0, 0.24), 0 14px 30px -14px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--card-sheen);
+    --surface-chip: 0 1px 4px rgba(0, 0, 0, 0.28);
+  }
+}
+
+/* Sharper geometric tracking for tween-ready game UI headings */
+h1, h2, h3, .disp, .sub-title, .sec-title, .ptit, .ac-hero-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Restore generous tracking when dyslexia wide-spacing mode is enabled */
+:root[data-space="wide"] h1,
+:root[data-space="wide"] h2,
+:root[data-space="wide"] h3,
+:root[data-space="wide"] .disp,
+:root[data-space="wide"] .sub-title,
+:root[data-space="wide"] .sec-title,
+:root[data-space="wide"] .ptit,
+:root[data-space="wide"] .ac-hero-title {
+  letter-spacing: 0.03em;
+}
+
+/* Crisp tabular digits for scores, counters, progress, and stats */
+.chip, .mini-pill, .qprognum, .stat b, .ag-pill, .ac-stat {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   2. Curated Color Skins (:root[data-skin="..."])
+      Semantic quiz colors (--green, --try, --bad, --yellow) stay intact.
+   ========================================================================== */
+
+/* --- Classic (Default): sleek slate on Hub; preserves each subject's signature accent --- */
+:root[data-skin="classic"] {
+  --dot: rgba(100, 116, 139, 0.13);
+}
+:root[data-skin="classic"] body.hub-page {
+  --bg: #f1f5f9;
+  --dot: rgba(15, 23, 42, 0.065);
+  --card: #ffffff;
+  --card-sheen: rgba(255, 255, 255, 0.92);
+  --fg: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --line-dark: #94a3b8;
+  --shadow: rgba(15, 23, 42, 0.12);
+  --canvas-glow: rgba(14, 165, 233, 0.09);
+}
+:root[data-skin="classic"][data-theme="dark"] {
+  --dot: rgba(255, 255, 255, 0.04);
+}
+:root[data-skin="classic"][data-theme="dark"] body.hub-page {
+  --bg: #0f172a;
+  --dot: rgba(148, 163, 184, 0.065);
+  --card: #172234;
+  --card-sheen: rgba(255, 255, 255, 0.055);
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #27364f;
+  --line-dark: #192437;
+  --shadow: rgba(0, 0, 0, 0.42);
+  --canvas-glow: rgba(56, 189, 248, 0.09);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="classic"]:not([data-theme="light"]) {
+    --dot: rgba(255, 255, 255, 0.04);
+  }
+  :root[data-skin="classic"]:not([data-theme="light"]) body.hub-page {
+    --bg: #0f172a;
+    --dot: rgba(148, 163, 184, 0.065);
+    --card: #172234;
+    --card-sheen: rgba(255, 255, 255, 0.055);
+    --fg: #f1f5f9;
+    --muted: #94a3b8;
+    --line: #27364f;
+    --line-dark: #192437;
+    --shadow: rgba(0, 0, 0, 0.42);
+    --canvas-glow: rgba(56, 189, 248, 0.09);
+  }
+}
+
+/* --- Neon (Meia-Noite Neon) --- */
+:root[data-skin="neon"] {
+  --bg: #eef2ff;
+  --dot: rgba(79, 70, 229, 0.09);
+  --card: #ffffff;
+  --card-sheen: rgba(255, 255, 255, 0.92);
+  --fg: #111827;
+  --muted: #4338ca;
+  --accent: #4f46e5;
+  --accent-dark: #3730a3;
+  --accent-soft: #e0e7ff;
+  --accent-ink: #312e81;
+  --on-accent: #ffffff;
+  --line: #c7d2fe;
+  --line-dark: #9eaef6;
+  --star-off: #c7d2fe;
+  --shadow: rgba(49, 46, 129, 0.14);
+  --canvas-glow: rgba(99, 102, 241, 0.13);
+}
+:root[data-skin="neon"][data-theme="dark"] {
+  --bg: #0b1020;
+  --dot: rgba(56, 189, 248, 0.075);
+  --card: #141b33;
+  --card-sheen: rgba(129, 140, 248, 0.08);
+  --fg: #eef2ff;
+  --muted: #a5b4fc;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --accent-soft: #132c4c;
+  --accent-ink: #7dd3fc;
+  --on-accent: #061322;
+  --line: #273257;
+  --line-dark: #19213c;
+  --star-off: #273257;
+  --shadow: rgba(0, 0, 0, 0.48);
+  --canvas-glow: rgba(99, 102, 241, 0.17);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="neon"]:not([data-theme="light"]) {
+    --bg: #0b1020;
+    --dot: rgba(56, 189, 248, 0.075);
+    --card: #141b33;
+    --card-sheen: rgba(129, 140, 248, 0.08);
+    --fg: #eef2ff;
+    --muted: #a5b4fc;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --accent-soft: #132c4c;
+    --accent-ink: #7dd3fc;
+    --on-accent: #061322;
+    --line: #273257;
+    --line-dark: #19213c;
+    --star-off: #273257;
+    --shadow: rgba(0, 0, 0, 0.48);
+    --canvas-glow: rgba(99, 102, 241, 0.17);
+  }
+}
+
+/* --- Ocean (Oceano) --- */
+:root[data-skin="ocean"] {
+  --bg: #ecf6fb;
+  --dot: rgba(2, 132, 199, 0.09);
+  --card: #ffffff;
+  --card-sheen: rgba(255, 255, 255, 0.92);
+  --fg: #0c2231;
+  --muted: #2c526b;
+  --accent: #0284c7;
+  --accent-dark: #0369a1;
+  --accent-soft: #d6effc;
+  --accent-ink: #075985;
+  --on-accent: #ffffff;
+  --line: #b6d8ea;
+  --line-dark: #88bcd8;
+  --star-off: #bad7e6;
+  --shadow: rgba(3, 105, 161, 0.13);
+  --canvas-glow: rgba(14, 165, 233, 0.12);
+}
+:root[data-skin="ocean"][data-theme="dark"] {
+  --bg: #0a1924;
+  --dot: rgba(56, 189, 248, 0.065);
+  --card: #122636;
+  --card-sheen: rgba(125, 211, 252, 0.065);
+  --fg: #ecf7fd;
+  --muted: #93bed6;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --accent-soft: #12374f;
+  --accent-ink: #7dd3fc;
+  --on-accent: #041824;
+  --line: #214056;
+  --line-dark: #152b3b;
+  --star-off: #25465e;
+  --shadow: rgba(0, 0, 0, 0.46);
+  --canvas-glow: rgba(14, 165, 233, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="ocean"]:not([data-theme="light"]) {
+    --bg: #0a1924;
+    --dot: rgba(56, 189, 248, 0.065);
+    --card: #122636;
+    --card-sheen: rgba(125, 211, 252, 0.065);
+    --fg: #ecf7fd;
+    --muted: #93bed6;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --accent-soft: #12374f;
+    --accent-ink: #7dd3fc;
+    --on-accent: #041824;
+    --line: #214056;
+    --line-dark: #152b3b;
+    --star-off: #25465e;
+    --shadow: rgba(0, 0, 0, 0.46);
+    --canvas-glow: rgba(14, 165, 233, 0.14);
+  }
+}
+
+/* --- Forest (Floresta) --- */
+:root[data-skin="forest"] {
+  --bg: #edf6f0;
+  --dot: rgba(21, 128, 61, 0.085);
+  --card: #ffffff;
+  --card-sheen: rgba(255, 255, 255, 0.92);
+  --fg: #102418;
+  --muted: #2d543e;
+  --accent: #15803d;
+  --accent-dark: #166534;
+  --accent-soft: #d6f2df;
+  --accent-ink: #14532d;
+  --on-accent: #ffffff;
+  --line: #b4d8c0;
+  --line-dark: #86ba98;
+  --star-off: #b8d8c2;
+  --shadow: rgba(20, 83, 45, 0.13);
+  --canvas-glow: rgba(34, 197, 94, 0.11);
+}
+:root[data-skin="forest"][data-theme="dark"] {
+  --bg: #0c1a14;
+  --dot: rgba(52, 211, 153, 0.06);
+  --card: #142920;
+  --card-sheen: rgba(110, 231, 183, 0.06);
+  --fg: #ebf8f1;
+  --muted: #93c4ab;
+  --accent: #34d399;
+  --accent-dark: #059669;
+  --accent-soft: #143d2d;
+  --accent-ink: #6ee7b7;
+  --on-accent: #052014;
+  --line: #234536;
+  --line-dark: #172f25;
+  --star-off: #274a3a;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --canvas-glow: rgba(16, 185, 129, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="forest"]:not([data-theme="light"]) {
+    --bg: #0c1a14;
+    --dot: rgba(52, 211, 153, 0.06);
+    --card: #142920;
+    --card-sheen: rgba(110, 231, 183, 0.06);
+    --fg: #ebf8f1;
+    --muted: #93c4ab;
+    --accent: #34d399;
+    --accent-dark: #059669;
+    --accent-soft: #143d2d;
+    --accent-ink: #6ee7b7;
+    --on-accent: #052014;
+    --line: #234536;
+    --line-dark: #172f25;
+    --star-off: #274a3a;
+    --shadow: rgba(0, 0, 0, 0.45);
+    --canvas-glow: rgba(16, 185, 129, 0.12);
+  }
+}
+
+/* --- Sunset (Pôr do Sol) --- */
+:root[data-skin="sunset"] {
+  --bg: #fdf2eb;
+  --dot: rgba(194, 65, 12, 0.085);
+  --card: #ffffff;
+  --card-sheen: rgba(255, 255, 255, 0.92);
+  --fg: #261410;
+  --muted: #663b2d;
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --accent-soft: #ffe4d3;
+  --accent-ink: #7c2d12;
+  --on-accent: #ffffff;
+  --line: #e9c4b0;
+  --line-dark: #cfa086;
+  --star-off: #e2c5b5;
+  --shadow: rgba(154, 52, 18, 0.13);
+  --canvas-glow: rgba(249, 115, 22, 0.12);
+}
+:root[data-skin="sunset"][data-theme="dark"] {
+  --bg: #1c1219;
+  --dot: rgba(251, 146, 60, 0.065);
+  --card: #2a1b24;
+  --card-sheen: rgba(253, 186, 116, 0.06);
+  --fg: #fef2eb;
+  --muted: #d4ad9d;
+  --accent: #fb923c;
+  --accent-dark: #c2410c;
+  --accent-soft: #432219;
+  --accent-ink: #fdba74;
+  --on-accent: #240c03;
+  --line: #472e3a;
+  --line-dark: #301d27;
+  --star-off: #4a323e;
+  --shadow: rgba(0, 0, 0, 0.46);
+  --canvas-glow: rgba(244, 114, 182, 0.11);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="sunset"]:not([data-theme="light"]) {
+    --bg: #1c1219;
+    --dot: rgba(251, 146, 60, 0.065);
+    --card: #2a1b24;
+    --card-sheen: rgba(253, 186, 116, 0.06);
+    --fg: #fef2eb;
+    --muted: #d4ad9d;
+    --accent: #fb923c;
+    --accent-dark: #c2410c;
+    --accent-soft: #432219;
+    --accent-ink: #fdba74;
+    --on-accent: #240c03;
+    --line: #472e3a;
+    --line-dark: #301d27;
+    --star-off: #4a323e;
+    --shadow: rgba(0, 0, 0, 0.46);
+    --canvas-glow: rgba(244, 114, 182, 0.11);
+  }
+}
+
+/* --- Gold (Dourado Épico) --- */
+:root[data-skin="gold"] {
+  --bg: #faf5e8;
+  --dot: rgba(180, 83, 9, 0.09);
+  --card: #ffffff;
+  --card-sheen: rgba(255, 255, 255, 0.94);
+  --fg: #241b0c;
+  --muted: #5c4824;
+  --accent: #b45309;
+  --accent-dark: #92400e;
+  --accent-soft: #fef0c7;
+  --accent-ink: #78350f;
+  --on-accent: #ffffff;
+  --line: #e2cfa1;
+  --line-dark: #c6ae75;
+  --star-off: #dfd0ac;
+  --shadow: rgba(146, 64, 14, 0.14);
+  --canvas-glow: rgba(245, 158, 11, 0.14);
+}
+:root[data-skin="gold"][data-theme="dark"] {
+  --bg: #15120d;
+  --dot: rgba(251, 191, 36, 0.065);
+  --card: #221d15;
+  --card-sheen: rgba(253, 224, 71, 0.065);
+  --fg: #fdf6e3;
+  --muted: #d1be92;
+  --accent: #fbbf24;
+  --accent-dark: #d97706;
+  --accent-soft: #3b2e13;
+  --accent-ink: #fde68a;
+  --on-accent: #241602;
+  --line: #403624;
+  --line-dark: #2a2216;
+  --star-off: #443926;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --canvas-glow: rgba(251, 191, 36, 0.13);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="gold"]:not([data-theme="light"]) {
+    --bg: #15120d;
+    --dot: rgba(251, 191, 36, 0.065);
+    --card: #221d15;
+    --card-sheen: rgba(253, 224, 71, 0.065);
+    --fg: #fdf6e3;
+    --muted: #d1be92;
+    --accent: #fbbf24;
+    --accent-dark: #d97706;
+    --accent-soft: #3b2e13;
+    --accent-ink: #fde68a;
+    --on-accent: #241602;
+    --line: #403624;
+    --line-dark: #2a2216;
+    --star-off: #443926;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --canvas-glow: rgba(251, 191, 36, 0.13);
+  }
+}
+
+/* ==========================================================================
+   3. Calm 3-Layer Surface Hierarchy
+   ========================================================================== */
+
+/* Layer 0: Refined Canvas — subtler dot grid + gentle atmospheric top glow */
+html, body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 110% 420px at 50% -110px, var(--canvas-glow), transparent 72%),
+    radial-gradient(var(--dot) 1.15px, transparent 1.15px);
+  background-size: 100% 100%, 28px 28px;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Layer 1: Passive Containers — calm thin border, soft ambient lift */
+.card,
+details.optdrawer,
+details.lockedwrap,
+details.cheatdrawer,
+.ac-hero,
+.modal {
+  border-width: 1.5px;
+  border-radius: 22px;
+  box-shadow: var(--surface-lift);
+}
+
+.card.hero {
+  border-width: 1.5px;
+  box-shadow: var(--surface-lift);
+}
+
+/* Passive readout chips vs interactive chip buttons */
+.chip {
+  border-width: 1.5px;
+  box-shadow: var(--surface-chip);
+}
+.chip-btn {
+  box-shadow: 0 2px 0 var(--line-dark);
+}
+.chip-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.mini-pill {
+  border-width: 1.5px;
+}
+
+/* Layer 2: Interactive Controls — crisp tactile 3D lips & smooth hover lift */
+.sub-card.active {
+  border-width: 1.5px;
+  border-radius: 22px;
+  box-shadow: 0 3px 0 var(--line-dark), 0 10px 24px -14px var(--shadow);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.sub-card.active:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--line-dark);
+}
+
+.big,
+button.big,
+.ag-pick-btn,
+.ac-buy-btn {
+  transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.1s ease, filter 0.14s ease;
+}
+
+.opt,
+.sec {
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease, box-shadow 0.12s ease, background-color 0.14s ease;
+}
+
+.mbar,
+.ac-prog-wrap {
+  border: none;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+@media (hover: hover) {
+  .sub-card.active:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 0 var(--sub-d, var(--line-dark)), 0 16px 28px -14px var(--shadow);
+  }
+  .big:hover:not(:disabled),
+  button.big:hover:not(:disabled),
+  .ag-pick-btn:hover,
+  .ac-buy-btn:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   4. Skin Picker Swatches (Hub Options Drawer & Phase 2 Player HQ)
+   ========================================================================== */
+.skin-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.skin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line-dark);
+  transition: transform 0.1s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.skin-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.skin-chip:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.skin-chip.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 2px var(--accent-soft), 0 2px 0 var(--accent-dark);
+}
+.skin-chip.locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.skin-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 23, 42, 0.2);
+  flex-shrink: 0;
+  display: inline-block;
+}
+:root[data-theme="dark"] .skin-swatch {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.sub-emblem.has-outfit {
+  box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--sub-c, var(--accent));
+}
+.mascot-svg {
+  display: block;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .sub-card.active:hover .mascot-svg,
+  .continue-card:hover .mascot-svg,
+  .hq-avatar-btn:hover .mascot-svg {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
+/* ==========================================================================
+   5. In-Subject Quiz, Path & Celebration Micro-Polish (Phase 4)
+   ========================================================================== */
+@keyframes p4OptPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.022); }
+  100% { transform: scale(1); }
+}
+@keyframes p4GentleNudge {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-3px); }
+  70% { transform: translateX(3px); }
+}
+@keyframes p4SlideUp {
+  0% { opacity: 0.45; transform: translateY(7px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes p4ComboPop {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  60% { transform: scale(1.07); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes p4NodeBeacon {
+  0%, 100% { box-shadow: 0 5px 0 var(--node-d, var(--accent-dark)), 0 0 0 0 rgba(88, 204, 2, 0.34); }
+  50% { box-shadow: 0 5px 0 var(--node-d, var(--accent-dark)), 0 0 0 9px rgba(88, 204, 2, 0); }
+}
+@keyframes p4StarPop {
+  0% { transform: scale(0.45) rotate(-14deg); opacity: 0; }
+  65% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Tactile quiz option tiles */
+.opt {
+  border-width: 1.5px;
+  border-radius: 18px;
+}
+@media (hover: hover) {
+  .opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+}
+.opt.ok,
+.opt.right {
+  box-shadow: 0 0 0 3px var(--green-soft), 0 3px 0 var(--green-dark, var(--green));
+  animation: p4OptPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.opt.try,
+.opt.wrong {
+  animation: p4GentleNudge 0.24s ease-out;
+}
+.ord-tile.ok,
+.chk-list li.pass {
+  animation: p4OptPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Feedback panel with calm left status accent */
+.fb {
+  border-width: 1.5px;
+  border-radius: 18px;
+  animation: p4SlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fb.ok,
+.fb.good {
+  box-shadow: inset 4px 0 0 var(--green), 0 4px 14px -8px rgba(33, 130, 0, 0.28);
+}
+.fb.try,
+.fb.again {
+  box-shadow: inset 4px 0 0 var(--try), 0 4px 14px -8px rgba(179, 88, 0, 0.24);
+}
+
+/* Translucent floating next dock */
+.sticky-next {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+}
+
+/* Progress bars & positive combo pills */
+.pbar {
+  border: none;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+.pbar > i,
+.pbar span {
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.combo-pill {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  animation: p4ComboPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Unit banners & active journey node beacon */
+.unit-banner {
+  border-radius: 22px;
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.path-step.is-next .path-node {
+  animation: p4NodeBeacon 2.4s ease-in-out infinite;
+}
+
+/* Consistent calm chrome for secondary tiles, reading & writing surfaces */
+.tile,
+.tile2,
+.xtile,
+.room-mini,
+.story-box,
+.type-in,
+.w-area {
+  border-width: 1.5px;
+  border-radius: 18px;
+}
+.w-chip,
+.ord-tile,
+.sent-btn {
+  transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease, background-color 0.14s ease;
+}
+
+/* Celebration / result card polish */
+.result,
+.card.result {
+  background-image: radial-gradient(ellipse 90% 180px at 50% 0%, var(--yellow-soft), transparent 72%);
+}
+.result .stars svg,
+.result .st-on {
+  display: inline-block;
+  animation: p4StarPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.result .stars svg:nth-child(2),
+.result .st-on:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.result .stars svg:nth-child(3),
+.result .st-on:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+/* Level-Up Banner (Hub HQ) */
+.lvlup-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--yellow-soft) 0%, var(--card) 58%, var(--accent-soft) 100%);
+  border: 1.5px solid var(--yellow);
+  border-radius: 20px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 0 var(--yellow-dark), 0 10px 24px -14px var(--shadow);
+  animation: p4SlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lvlup-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--yellow);
+  color: #3a2600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 var(--yellow-dark);
+}
+.lvlup-body { flex: 1; min-width: 0; }
+.lvlup-body b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.lvlup-body span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.lvlup-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+@media (max-width: 520px) {
+  .lvlup-banner { flex-wrap: wrap; }
+  .lvlup-actions { width: 100%; justify-content: flex-end; }
+}
+
+/* ==========================================================================
+   6. Accessibility: Reduced Motion & FX Toggle
+   ========================================================================== */
+:root[data-fx="off"] .opt.ok,
+:root[data-fx="off"] .opt.right,
+:root[data-fx="off"] .opt.try,
+:root[data-fx="off"] .opt.wrong,
+:root[data-fx="off"] .ord-tile.ok,
+:root[data-fx="off"] .chk-list li.pass,
+:root[data-fx="off"] .fb,
+:root[data-fx="off"] .combo-pill,
+:root[data-fx="off"] .path-step.is-next .path-node,
+:root[data-fx="off"] .result .stars svg,
+:root[data-fx="off"] .result .st-on,
+:root[data-fx="off"] .lvlup-banner {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sub-card.active,
+  .sub-card.active:hover,
+  .big,
+  button.big,
+  .ag-pick-btn,
+  .ac-buy-btn,
+  .opt,
+  .opt.ok,
+  .opt.right,
+  .opt.try,
+  .opt.wrong,
+  .ord-tile,
+  .ord-tile.ok,
+  .chk-list li.pass,
+  .fb,
+  .combo-pill,
+  .path-step.is-next .path-node,
+  .result .stars svg,
+  .result .st-on,
+  .lvlup-banner,
+  .sec,
+  .skin-chip,
+  .w-chip,
+  .sent-btn,
+  .pbar > i,
+  .pbar span,
+  .mascot-svg,
+  .sub-card.active:hover .mascot-svg,
+  .continue-card:hover .mascot-svg,
+  .hq-avatar-btn:hover .mascot-svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

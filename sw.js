@@ -1,10 +1,12 @@
-const VERSION = 'ano6-v28';
+const VERSION = 'ano6-v32';
 
 const PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './shared/polish.css',
   './shared/profile.js',
+  './shared/mascots.js',
   './shared/tests.js',
   './shared/games.js',
   './shared/cards.js',
@@ -13,6 +15,8 @@ const PRECACHE = [
   './shared/illus-ingles.js',
   './shared/illus-portugues.js',
   './shared/illus-matematica.js',
+  './shared/fonts/outfit-latin.woff2',
+  './shared/fonts/outfit-latin-ext.woff2',
   './shared/fonts/baloo2-latin.woff2',
   './shared/fonts/baloo2-latin-ext.woff2',
   './shared/fonts/lexend-latin.woff2',
@@ -60,7 +64,9 @@ self.addEventListener('fetch', (event) => {
   const isNetworkFirst =
     req.mode === 'navigate' ||
     (req.headers.get('accept') || '').includes('text/html') ||
-    url.pathname.endsWith('/shared/profile.js');
+    url.pathname.endsWith('/shared/profile.js') ||
+    url.pathname.endsWith('/shared/polish.css') ||
+    url.pathname.endsWith('/shared/mascots.js');
 
   if (isNetworkFirst) {
     event.respondWith(
