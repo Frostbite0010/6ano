@@ -355,7 +355,7 @@ details[open] summary::after { content: '▴'; }
   background: var(--bg); border: 2px solid var(--line); border-radius: 16px;
   padding: 12px; margin: 12px 0; display: flex; justify-content: center; align-items: center; overflow-x: auto;
 }
-.vis-box svg { max-width: 100%; height: auto; display: block; }
+.vis-box svg { width: 100%; max-width: 520px; height: auto; display: block; }
 
 .rule { background: var(--yellow-soft); border-left: 5px solid var(--yellow); border-radius: 14px; padding: 12px 14px; margin: 12px 0; font-size: 17px; }
 .rule.warn { background: var(--try-soft); border-left-color: var(--try); }
@@ -415,6 +415,18 @@ details[open] summary::after { content: '▴'; }
 .ord-tile:active { transform: translateY(2px); box-shadow: none; }
 .ord-tile.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 .ord-tile.try { background: var(--try-soft); border-color: var(--try); color: var(--try); }
+.placed-row.placed-order { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; }
+.placed-row.placed-order .ord-tile {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 14px;
+}
+.ord-num {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent, #fff);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 15px;
+}
+.ord-tile.ok .ord-num { background: var(--green); color: var(--on-green, #fff); }
+.ord-tile.try .ord-num { background: var(--try); color: #fff; }
 
 .fb { border-radius: 16px; padding: 14px 16px; margin-top: 12px; font-size: 18px; }
 .fb.ok { background: var(--green-soft); border: 2px solid var(--green); }
@@ -564,7 +576,7 @@ body.tour-open { padding-bottom: 300px; }
   .qhead { margin-bottom: 8px; }
   .qtxt { font-size: 19px; margin: 6px 0 10px; }
   .vis-box { padding: 8px; margin: 8px 0; }
-  .vis-box svg { max-height: 130px; width: auto; }
+  .vis-box svg { max-height: 240px; width: auto; max-width: 100%; }
   .preview-sticky { position: static; }
   .wheel-svg { width: 170px; height: 170px; }
   .sticky-next { bottom: 4px; padding: 4px; margin-top: 8px; }
@@ -1252,18 +1264,18 @@ function svgDigestive() {
 
 function svgBreathing(phase = 'in') {
   const isIn = phase === 'in';
-  const lungRx = isIn ? 32 : 24;
+  const lungRx = isIn ? 34 : 25;
   const lungRy = isIn ? 42 : 34;
-  const diaY = isIn ? 132 : 114;
-  const diaCurve = isIn ? 136 : 96;
-  return `<svg width="260" height="165" viewBox="0 0 260 165" aria-label="${isIn ? 'Inspiração' : 'Expiração'}">
-    <rect x="122" y="12" width="16" height="36" rx="6" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
-    <path d="M130 48 L96 68 M130 48 L164 68" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="92" cy="86" rx="${lungRx}" ry="${lungRy}" fill="${isIn ? '#bae6fd' : '#e0f2fe'}" stroke="#0284c7" stroke-width="3"/>
-    <ellipse cx="168" cy="86" rx="${lungRx}" ry="${lungRy}" fill="${isIn ? '#bae6fd' : '#e0f2fe'}" stroke="#0284c7" stroke-width="3"/>
-    <path d="M52 ${diaY} Q130 ${diaCurve} 208 ${diaY}" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/>
-    <text x="130" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${isIn ? 'Diafragma contrai e desce • Ar ENTRA' : 'Diafragma relaxa e sobe • Ar SAI'}</text>
-    <text x="218" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${isIn ? '↓ Ar entra' : '↑ Ar sai'}</text>
+  const diaY = isIn ? 134 : 116;
+  const diaCurve = isIn ? 138 : 98;
+  return `<svg width="380" height="178" viewBox="0 0 380 178" role="img" aria-label="${isIn ? 'Inspiração' : 'Expiração'}">
+    <rect x="182" y="12" width="16" height="36" rx="6" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+    <path d="M190 48 L154 68 M190 48 L226 68" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="150" cy="86" rx="${lungRx}" ry="${lungRy}" fill="${isIn ? '#bae6fd' : '#e0f2fe'}" stroke="#0284c7" stroke-width="3"/>
+    <ellipse cx="230" cy="86" rx="${lungRx}" ry="${lungRy}" fill="${isIn ? '#bae6fd' : '#e0f2fe'}" stroke="#0284c7" stroke-width="3"/>
+    <path d="M110 ${diaY} Q190 ${diaCurve} 270 ${diaY}" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/>
+    <text x="190" y="162" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">${isIn ? 'Diafragma contrai e desce • Ar ENTRA' : 'Diafragma relaxa e sobe • Ar SAI'}</text>
+    <text x="310" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">${isIn ? '↓ Ar entra' : '↑ Ar sai'}</text>
   </svg>`;
 }
 
@@ -3272,10 +3284,10 @@ function renderQuiz() {
       <button class="big green mt12" onclick="checkTypeAnswer()">Verificar ✓</button>`;
     }
   } else if (q.type === 'order') {
-    html += `<div class="placed-row">${V.ordPlaced.length ? V.ordPlaced.map((t, i) => {
+    html += `<div class="placed-row placed-order">${V.ordPlaced.length ? V.ordPlaced.map((t, i) => {
       let cls = 'ord-tile';
       if (V.ordStatus) { if (V.ordStatus.firstWrong === -1 || i < V.ordStatus.firstWrong) cls += ' ok'; else if (i === V.ordStatus.firstWrong) cls += ' try'; }
-      return `<button class="${cls}" onclick="removeOrderTile(${i})">${esc(t.txt)}</button>`;
+      return `<button class="${cls}" onclick="removeOrderTile(${i})"><span class="ord-num">${i + 1}</span><span>${esc(t.txt)}</span></button>`;
     }).join('') : '<span class="muted">Toca nos blocos abaixo pela ordem certa</span>'}</div>
     <div class="tile-bank">${V.tileBank.map(t => t.used ? '' : `<button class="ord-tile" onclick="pickOrderTile(${t.id})">${esc(t.txt)}</button>`).join('')}</div>`;
     if (!V.curDone) html += `<button class="big green mt12" onclick="checkOrderAnswer()">Verificar ordem ✓</button>`;

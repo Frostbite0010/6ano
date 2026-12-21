@@ -353,7 +353,7 @@
       <!-- Clock face -->
       <circle cx="72" cy="96" r="46" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
       <text x="72" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9a3412">12</text>
-      <text x="106" y="99" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">y cuarto</text>
+      <text x="100" y="99" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f766e">+ ¼</text>
       <text x="72" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9a3412">y media</text>
       <text x="45" y="99" text-anchor="middle" font-size="8.5" font-weight="800" fill="#dc2626">- ¼</text>
       <line x1="72" y1="96" x2="72" y2="74" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
@@ -368,7 +368,7 @@
       <rect x="126" y="96" width="106" height="46" rx="8" fill="#ea580c"/>
       <text x="179" y="114" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">menos cuarto</text>
       <text x="179" y="129" text-anchor="middle" font-size="9" font-weight="600" fill="#ffedd5">(= um quarto para)</text>
-      <text x="125" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c2d12">y media (meia) • en punto</text>
+      <text x="125" y="170" text-anchor="middle" font-size="9" font-weight="700" fill="#7c2d12">+ ¼: y cuarto • y media • en punto</text>
 
       <!-- Right: Phone -->
       <rect x="252" y="10" width="212" height="178" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>

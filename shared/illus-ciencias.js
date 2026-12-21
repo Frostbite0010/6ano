@@ -820,7 +820,7 @@
       <rect x="6" y="6" width="456" height="96" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
       <path d="M72 50 H360" stroke="#fdba74" stroke-width="4" stroke-dasharray="7 6"/>
       <circle cx="52" cy="50" r="23" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-      <text x="52" y="58" text-anchor="middle" font-size="24">🍎</text>
+      <text x="52" y="57" text-anchor="middle" font-size="20">🍎</text>
       <rect x="102" y="30" width="96" height="38" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
       <text x="150" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Boca</text>
       <text x="150" y="60" text-anchor="middle" font-size="8.8" font-weight="600" fill="#334155">bolo alimentar</text>

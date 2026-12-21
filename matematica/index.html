@@ -739,7 +739,7 @@ details[open] summary::after { content: '▴'; }
   align-items: center;
   overflow-x: auto;
 }
-.vis-box svg { max-width: 100%; height: auto; display: block; }
+.vis-box svg { width: 100%; max-width: 520px; height: auto; display: block; }
 
 /* Lesson & Rule boxes */
 .rule {
@@ -894,6 +894,18 @@ details[open] summary::after { content: '▴'; }
 .ord-tile:active { transform: translateY(2px); box-shadow: none; }
 .ord-tile.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 .ord-tile.try { background: var(--try-soft); border-color: var(--try); color: var(--try); }
+.placed-row.placed-order { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; }
+.placed-row.placed-order .ord-tile {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 14px;
+}
+.ord-num {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent, #fff);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 15px;
+}
+.ord-tile.ok .ord-num { background: var(--green); color: var(--on-green, #fff); }
+.ord-tile.try .ord-num { background: var(--try); color: #fff; }
 
 /* Feedback & Sticky Next */
 .fb {
@@ -1270,7 +1282,7 @@ body.tour-open { padding-bottom: 300px; }
   .qhead { margin-bottom: 8px; }
   .qtxt { font-size: 19px; margin: 6px 0 10px; }
   .vis-box { padding: 8px; margin: 8px 0; }
-  .vis-box svg { max-height: 130px; width: auto; }
+  .vis-box svg { max-height: 240px; width: auto; max-width: 100%; }
   .preview-sticky { position: static; }
   .wheel-svg { width: 170px; height: 170px; }
   .sticky-next { bottom: 4px; padding: 4px; margin-top: 8px; }
@@ -2329,14 +2341,14 @@ function roomSVG(owned) {
 
 // --- Custom Math SVG Visualizers ---
 function svgPowerGrid(n) {
-  const cell = 24, pad = 12, W = n * cell + pad * 2, H = n * cell + 38;
+  const cell = 24, pad = 12, gw = n * cell, W = Math.max(176, gw + pad * 2), ox = Math.round((W - gw) / 2), H = n * cell + 42;
   let rects = '';
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
-      rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell - 2}" height="${cell - 2}" rx="4" fill="#4454c7" opacity="${0.72 + ((r + c) % 2) * 0.18}"/>`;
+      rects += `<rect x="${ox + c * cell}" y="${pad + r * cell}" width="${cell - 2}" height="${cell - 2}" rx="4" fill="#4454c7" opacity="${0.72 + ((r + c) % 2) * 0.18}"/>`;
     }
   }
-  return `<div class="vis-box"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="Grelha ${n} por ${n}">${rects}<text x="${W / 2}" y="${H - 8}" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">${n} × ${n} = ${n}² = ${n * n}</text></svg></div>`;
+  return `<div class="vis-box"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grelha ${n} por ${n}">${rects}<text x="${W / 2}" y="${H - 10}" text-anchor="middle" font-size="14.5" font-weight="800" fill="currentColor">${n} × ${n} = ${n}² = ${n * n}</text></svg></div>`;
 }
 
 function svgFactorTree(top, l1, r1, l2, r2, l3, r3) {
@@ -2408,13 +2420,13 @@ function svgAnglePair(a, b, mode, drawDeg = null) {
 }
 
 function svgTriangle(a, b, c, extLabel) {
-  return `<div class="vis-box"><svg width="260" height="145" viewBox="0 0 260 145" aria-label="Triângulo com ângulos ${a}, ${b}, ${c}">
-    <polygon points="36,122 184,122 106,24" fill="#dfe4ff" stroke="#4454c7" stroke-width="3.5" stroke-linejoin="round"/>
-    ${extLabel ? `<line x1="184" y1="122" x2="246" y2="122" stroke="#ea7528" stroke-width="3.5" stroke-dasharray="5 3"/>
-                  <text x="208" y="108" font-size="16" font-weight="800" fill="#ea7528">${extLabel}</text>` : ''}
-    <text x="54" y="112" font-size="15" font-weight="800" fill="#1d8a52">${a}</text>
-    <text x="148" y="112" text-anchor="end" font-size="15" font-weight="800" fill="#4454c7">${b}</text>
-    <text x="106" y="56" text-anchor="middle" font-size="15" font-weight="800" fill="#ea7528">${c}</text>
+  return `<div class="vis-box"><svg width="280" height="150" viewBox="0 0 280 150" role="img" aria-label="Triângulo com ângulos ${a}, ${b}, ${c}">
+    <polygon points="24,124 196,124 110,20" fill="#dfe4ff" stroke="#4454c7" stroke-width="3.5" stroke-linejoin="round"/>
+    ${extLabel ? `<line x1="196" y1="124" x2="262" y2="124" stroke="#ea7528" stroke-width="3.5" stroke-dasharray="5 3"/>
+                  <text x="224" y="109" font-size="15" font-weight="800" fill="#ea7528">${extLabel}</text>` : ''}
+    <text x="58" y="113" font-size="14" font-weight="800" fill="#1d8a52">${a}</text>
+    <text x="164" y="113" text-anchor="end" font-size="14" font-weight="800" fill="#4454c7">${b}</text>
+    <text x="110" y="58" text-anchor="middle" font-size="14.5" font-weight="800" fill="#ea7528">${c}</text>
   </svg></div>`;
 }
 
@@ -2441,13 +2453,13 @@ function svgRosette(petals, hasMirror = true, showAxes = false) {
 }
 
 function svgReflection() {
-  return `<div class="vis-box"><svg width="240" height="110" viewBox="0 0 240 110" aria-label="Reflexão axial num espelho">
-    <polygon points="36,84 94,84 82,28" fill="#5a6be0" opacity="0.88" stroke="#22263a" stroke-width="2"/>
-    <line x1="120" y1="10" x2="120" y2="100" stroke="#ea7528" stroke-width="3" stroke-dasharray="5 4"/>
-    <polygon points="204,84 146,84 158,28" fill="#1d8a52" opacity="0.88" stroke="#22263a" stroke-width="2"/>
-    <text x="64" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Original</text>
-    <text x="120" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#ea7528">Espelho</text>
-    <text x="176" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Reflexo</text>
+  return `<div class="vis-box"><svg width="260" height="122" viewBox="0 0 260 122" role="img" aria-label="Reflexão axial num espelho">
+    <polygon points="38,84 96,84 84,26" fill="#5a6be0" opacity="0.88" stroke="#22263a" stroke-width="2"/>
+    <line x1="130" y1="10" x2="130" y2="96" stroke="#ea7528" stroke-width="3" stroke-dasharray="5 4"/>
+    <polygon points="222,84 164,84 176,26" fill="#1d8a52" opacity="0.88" stroke="#22263a" stroke-width="2"/>
+    <text x="67" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Original</text>
+    <text x="130" y="110" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ea7528">Espelho</text>
+    <text x="193" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Reflexo</text>
   </svg></div>`;
 }
 
@@ -4987,13 +4999,13 @@ function renderQuiz() {
   }
   // Question Type 2: Ordering
   else if (q.type === 'order') {
-    html += `<div class="placed-row">${V.ordPlaced.length ? V.ordPlaced.map((t, i) => {
+    html += `<div class="placed-row placed-order">${V.ordPlaced.length ? V.ordPlaced.map((t, i) => {
       let cls = 'ord-tile';
       if (V.ordStatus) {
         if (V.ordStatus.firstWrong === -1 || i < V.ordStatus.firstWrong) cls += ' ok';
         else if (i === V.ordStatus.firstWrong) cls += ' try';
       }
-      return `<button class="${cls}" onclick="removeOrderTile(${i})">${esc(t.txt)}</button>`;
+      return `<button class="${cls}" onclick="removeOrderTile(${i})"><span class="ord-num">${i + 1}</span><span>${esc(t.txt)}</span></button>`;
     }).join('') : '<span class="muted">Toca nos blocos abaixo pela ordem certa</span>'}</div>
     <div class="tile-bank">${V.tileBank.map(t => t.used ? '' : `<button class="ord-tile" onclick="pickOrderTile(${t.id})">${esc(t.txt)}</button>`).join('')}</div>`;
     if (!V.curDone) {

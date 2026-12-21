@@ -355,7 +355,7 @@ details[open] summary::after { content: '▴'; }
   background: var(--bg); border: 2px solid var(--line); border-radius: 16px;
   padding: 12px; margin: 12px 0; display: flex; justify-content: center; align-items: center; overflow-x: auto;
 }
-.vis-box svg { max-width: 100%; height: auto; display: block; }
+.vis-box svg { width: 100%; max-width: 520px; height: auto; display: block; }
 
 .rule { background: var(--yellow-soft); border-left: 5px solid var(--yellow); border-radius: 14px; padding: 12px 14px; margin: 12px 0; font-size: 17px; }
 .rule.warn { background: var(--try-soft); border-left-color: var(--try); }
@@ -415,6 +415,18 @@ details[open] summary::after { content: '▴'; }
 .ord-tile:active { transform: translateY(2px); box-shadow: none; }
 .ord-tile.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 .ord-tile.try { background: var(--try-soft); border-color: var(--try); color: var(--try); }
+.placed-row.placed-order { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; }
+.placed-row.placed-order .ord-tile {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 14px;
+}
+.ord-num {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent, #fff);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 15px;
+}
+.ord-tile.ok .ord-num { background: var(--green); color: var(--on-green, #fff); }
+.ord-tile.try .ord-num { background: var(--try); color: #fff; }
 
 .fb { border-radius: 16px; padding: 14px 16px; margin-top: 12px; font-size: 18px; }
 .fb.ok { background: var(--green-soft); border: 2px solid var(--green); }
@@ -564,7 +576,7 @@ body.tour-open { padding-bottom: 300px; }
   .qhead { margin-bottom: 8px; }
   .qtxt { font-size: 19px; margin: 6px 0 10px; }
   .vis-box { padding: 8px; margin: 8px 0; }
-  .vis-box svg { max-height: 130px; width: auto; }
+  .vis-box svg { max-height: 240px; width: auto; max-width: 100%; }
   .preview-sticky { position: static; }
   .wheel-svg { width: 170px; height: 170px; }
   .sticky-next { bottom: 4px; padding: 4px; margin-top: 8px; }
@@ -863,6 +875,32 @@ function chime(good) {
     });
   } catch (e) {}
 }
+function fanfare(level = 3) {
+  if (!S.opts.sfx) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.05;
+    const N = (f, t, d, g, type = 'triangle') => {
+      const o = ctx.createOscillator(), gn = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, now + t);
+      gn.gain.setValueAtTime(0.0001, now + t);
+      gn.gain.exponentialRampToValueAtTime(g, now + t + 0.02);
+      gn.gain.exponentialRampToValueAtTime(0.0001, now + t + d);
+      o.connect(gn).connect(ctx.destination);
+      o.start(now + t); o.stop(now + t + d + 0.05);
+    };
+    if (level >= 3) {
+      [[392, 0], [523, 0.12], [659, 0.24], [784, 0.36]].forEach(([f, t]) => N(f, t, 0.22, 0.12));
+      N(1047, 0.56, 0.75, 0.11);
+    } else if (level === 2) {
+      [[523, 0], [659, 0.12], [784, 0.24]].forEach(([f, t]) => N(f, t, 0.22, 0.11));
+      N(1047, 0.38, 0.6, 0.10);
+    } else {
+      N(523, 0, 0.28, 0.09, 'sine'); N(659, 0.16, 0.28, 0.09, 'sine'); N(784, 0.32, 0.5, 0.09, 'sine');
+    }
+  } catch (e) {}
+}
 function popSfx() {
   if (!S.opts.sfx) return;
   try {
@@ -904,6 +942,7 @@ async function toggleRecord() {
    3. HELPERS, CONFETTI & INLINE UI ICONS
    ========================================================== */
 function launchConfetti(count = 26) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const root = document.getElementById('fx-root'); if (!root) return;
   const cols = ['#58cc02', '#e11d74', '#ffc800', '#ff9600', '#1cb0f6', '#ef4444'];
   let html = '';
@@ -914,6 +953,7 @@ function launchConfetti(count = 26) {
   root.innerHTML = html; clearTimeout(root._t);
   root._t = setTimeout(() => { if (root) root.innerHTML = ''; }, 1900);
 }
+const spawnConfetti = launchConfetti;
 
 function iconSVG(name, size = 20) {
   const s = `<span class="ui-ic" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">`;
@@ -1118,15 +1158,15 @@ function roomSVG(owned) {
 }
 
 function svgNewsPyramid() {
-  return `<div class="vis-box"><svg width="275" height="165" viewBox="0 0 275 165" aria-label="Pirâmide invertida da notícia">
-    <polygon points="22,14 253,14 218,62 57,62" fill="#fce7f3" stroke="#e11d74" stroke-width="2.4"/>
-    <text x="137.5" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#9d174d">Título + Lead (1.º parágrafo)</text>
-    <text x="137.5" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be185d">Quem? O quê? Onde? Quando?</text>
-    <polygon points="57,66 218,66 184,112 91,112" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-    <text x="137.5" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Corpo da notícia</text>
-    <text x="137.5" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Como? Porquê?</text>
-    <polygon points="91,116 184,116 137.5,156" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
-    <text x="137.5" y="135" text-anchor="middle" font-size="10.5" font-weight="800" fill="#075985">Pormenores</text>
+  return `<div class="vis-box"><svg width="470" height="206" viewBox="0 0 470 206" role="img" aria-label="Pirâmide invertida da notícia">
+    <polygon points="35,12 435,12 375,74 95,74" fill="#fce7f3" stroke="#e11d74" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="235" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9d174d">Título + Lead (1.º parágrafo)</text>
+    <text x="235" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be185d">Quem? O quê? Onde? Quando?</text>
+    <polygon points="95,80 375,80 315,140 155,140" fill="#fef3c7" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round"/>
+    <text x="235" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">Corpo da notícia</text>
+    <text x="235" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Como? Porquê?</text>
+    <polygon points="155,146 315,146 258,196 212,196" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4" stroke-linejoin="round"/>
+    <text x="235" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#075985">Pormenores</text>
   </svg></div>`;
 }
 
@@ -2891,10 +2931,10 @@ function renderQuiz() {
       <button class="big green mt12" onclick="checkTypeAnswer()">Verificar ✓</button>`;
     }
   } else if (q.type === 'order') {
-    html += `<div class="placed-row">${V.ordPlaced.length ? V.ordPlaced.map((t, i) => {
+    html += `<div class="placed-row placed-order">${V.ordPlaced.length ? V.ordPlaced.map((t, i) => {
       let cls = 'ord-tile';
       if (V.ordStatus) { if (V.ordStatus.firstWrong === -1 || i < V.ordStatus.firstWrong) cls += ' ok'; else if (i === V.ordStatus.firstWrong) cls += ' try'; }
-      return `<button class="${cls}" onclick="removeOrderTile(${i})">${esc(t.txt)}</button>`;
+      return `<button class="${cls}" onclick="removeOrderTile(${i})"><span class="ord-num">${i + 1}</span><span>${esc(t.txt)}</span></button>`;
     }).join('') : '<span class="muted">Toca nos blocos abaixo pela ordem certa</span>'}</div>
     <div class="tile-bank">${V.tileBank.map(t => t.used ? '' : `<button class="ord-tile" onclick="pickOrderTile(${t.id})">${esc(t.txt)}</button>`).join('')}</div>`;
     if (!V.curDone) html += `<button class="big green mt12" onclick="checkOrderAnswer()">Verificar ordem ✓</button>`;

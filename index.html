@@ -997,10 +997,10 @@ function render() {
       <div class="hero-info">
         <h1 id="heroHello">${hello}</h1>
         <p>Escolhe a disciplina que queres praticar hoje — sem pressas e sem temporizadores.</p>
-        <div class="name-inline">
-          <input type="text" id="hubName" maxlength="24" autocomplete="given-name" placeholder="O teu nome (opcional)" value="${esc(prof.studentName)}" aria-label="O teu nome">
+        ${prof.studentName ? '' : `<div class="name-inline">
+          <input type="text" id="hubName" maxlength="24" autocomplete="given-name" placeholder="O teu nome (opcional)" value="" aria-label="O teu nome">
           <button type="button" class="sm-btn" id="saveHubName">Guardar nome</button>
-        </div>
+        </div>`}
       </div>
     </div>
 
@@ -1046,6 +1046,13 @@ function render() {
     <details class="optdrawer" id="optDrawer">
       <summary>⚙️ Opções partilhadas (todas as disciplinas)</summary>
       <div class="opt-body">
+        <div class="opt-row">
+          <span>👤 O teu nome</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input type="text" id="optName" maxlength="24" autocomplete="given-name" placeholder="O teu nome (opcional)" value="${esc(prof.studentName)}" aria-label="Alterar o teu nome" style="width:155px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:15px">
+            <button type="button" class="sm-btn" id="saveOptName">Guardar</button>
+          </div>
+        </div>
         <div class="opt-row">
           <span>🐢 Velocidade da voz</span>
           <button type="button" class="sm-btn ${prof.slow ? 'on' : ''}" data-opt="slow">${prof.slow ? 'Lenta' : 'Normal'}</button>
@@ -1186,9 +1193,17 @@ function bindEvents() {
     const inp = $('#hubName');
     if (!inp) return;
     const p = window.Ano6Profile.set({ studentName: inp.value });
-    const h = $('#heroHello');
-    if (h) h.textContent = p.studentName ? `Olá, ${p.studentName}!` : 'Olá! Vamos estudar!';
-    inp.value = p.studentName;
+    render();
+    showToast(p.studentName ? `Nome guardado: ${p.studentName}` : 'Nome limpo.');
+  };
+
+  const saveOptName = () => {
+    const inp = $('#optName');
+    if (!inp) return;
+    const p = window.Ano6Profile.set({ studentName: inp.value });
+    render();
+    const d = $('#optDrawer');
+    if (d) d.open = true;
     showToast(p.studentName ? `Nome guardado: ${p.studentName}` : 'Nome limpo.');
   };
 
@@ -1198,6 +1213,14 @@ function bindEvents() {
   if (nameInp) {
     nameInp.onkeydown = (e) => {
       if (e.key === 'Enter') { e.preventDefault(); saveName(); }
+    };
+  }
+  const saveOptBtn = $('#saveOptName');
+  if (saveOptBtn) saveOptBtn.onclick = saveOptName;
+  const optNameInp = $('#optName');
+  if (optNameInp) {
+    optNameInp.onkeydown = (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); saveOptName(); }
     };
   }
 
@@ -1382,6 +1405,10 @@ function showHubTutorial() {
     const p = window.Ano6Profile.set({ studentName: inp.value });
     const h = $('#heroHello');
     if (h) h.textContent = p.studentName ? `Olá, ${p.studentName}!` : 'Olá! Vamos estudar!';
+    const optInp = $('#optName');
+    if (optInp) optInp.value = p.studentName;
+    const nameRow = document.querySelector('.card.hero .name-inline');
+    if (nameRow && p.studentName) nameRow.remove();
     const hubInp = $('#hubName');
     if (hubInp) hubInp.value = p.studentName;
   };
